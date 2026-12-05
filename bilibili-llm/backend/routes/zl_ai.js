@@ -1,0 +1,12 @@
+/**
+ * 姓名：周丽 | 学号：24001010532
+ * 时间：2026-12-05 | 大模型：GLM-5.3-Flash
+ * routes/zl_ai.js - AI 对话路由
+ */
+const router = require('express').Router();
+const ctrl = require('../controllers/zl_aiController');
+
+router.post('/chat', ctrl.zlChat);              // 非流式对话
+router.post('/chat/stream', ctrl.zlChatStream); // SSE 流式对话
+
+module.exports = router;

@@ -1,0 +1,476 @@
+/**
+ * 学号：24001010532
+ * 姓名：周丽
+ * global.css - 哔哩哔哩移动端全站共享样式
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue",
+        "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    color: #333;
+    background-color: #f5f5f5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    border: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+input {
+    border: none;
+    outline: none;
+    font-family: inherit;
+}
+
+/* 主题色 */
+:root {
+    --bili-pink: #fb7299;
+    --bili-pink-dark: #f25d87;
+    --bili-blue: #00a1d6;
+    --text-primary: #18191c;
+    --text-regular: #61666d;
+    --text-secondary: #9499a0;
+    --border-light: #f1f2f3;
+    --bg-gray: #f5f5f5;
+}
+
+/* ===== 状态栏 ===== */
+.zhouli-status-bar {
+    height: 24px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    background-color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+}
+
+.zhouli-status-left,
+.zhouli-status-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.zhouli-status-right {
+    font-size: 11px;
+    color: #333;
+}
+
+.zhouli-status-right .signal-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #333;
+}
+
+/* ===== 通用顶部搜索栏（首页/热门用） ===== */
+.zhouli-top-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background-color: #fff;
+    position: sticky;
+    top: 24px;
+    z-index: 150;
+}
+
+.zhouli-header-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb347 0%, #ffcc70 100%);
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.zhouli-search-box {
+    flex: 1;
+    height: 32px;
+    background-color: #f5f5f5;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 6px;
+}
+
+.zhouli-search-box svg {
+    width: 14px;
+    height: 14px;
+    color: #999;
+    flex-shrink: 0;
+}
+
+.zhouli-search-box input {
+    flex: 1;
+    background: transparent;
+    font-size: 13px;
+    color: #333;
+}
+
+.zhouli-search-box input::placeholder {
+    color: #bbb;
+}
+
+.zhouli-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.zhouli-user-mini {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.zhouli-user-mini img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.zhouli-red-dot {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #fb7299;
+    border: 1.5px solid #fff;
+}
+
+.zhouli-msg-btn {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+}
+
+/* ===== 频道分类 Tabs ===== */
+.zhouli-channel-tabs {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 14px;
+    height: 40px;
+    background-color: #fff;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+}
+
+.zhouli-channel-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.zhouli-channel-tab {
+    font-size: 15px;
+    color: #61666d;
+    position: relative;
+    padding: 2px 0;
+    flex-shrink: 0;
+}
+
+.zhouli-channel-tab.zhouli-active {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.zhouli-channel-tab.zhouli-active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--bili-pink);
+}
+
+.zhouli-channel-more {
+    margin-left: auto;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #61666d;
+    flex-shrink: 0;
+}
+
+/* ===== 底部导航栏 ===== */
+.zhouli-footer-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-light);
+    z-index: 300;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.zhouli-nav-link {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #9499a0;
+    font-size: 11px;
+    line-height: 1.2;
+    position: relative;
+}
+
+.zhouli-nav-link .zhouli-nav-icon {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.zhouli-nav-link .zhouli-nav-icon svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.zhouli-nav-link .zhouli-nav-icon .iconfont {
+    display: block;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.zhouli-nav-link.zhouli-active {
+    color: var(--bili-pink);
+}
+
+.zhouli-nav-link .zhouli-nav-icon.zhouli-nav-center-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ff9eb5 0%, #fb7299 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    margin-top: -8px;
+    box-shadow: 0 2px 8px rgba(251, 114, 153, 0.4);
+    flex-shrink: 0;
+}
+
+.zhouli-nav-link .zhouli-nav-center-btn svg {
+    width: 26px;
+    height: 26px;
+}
+
+.zhouli-nav-badge {
+    position: absolute;
+    top: 5px;
+    left: calc(50% + 7px);
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background-color: #fb7299;
+    color: #fff;
+    font-size: 10px;
+    line-height: 16px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.zhouli-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* 页面主内容区底部留白，避免被底部导航遮挡 */
+.zhouli-content-main {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    min-height: calc(100vh - 24px);
+}
+
+/* ===== 通用视频卡片（两列瀑布流） ===== */
+.zhouli-video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px;
+}
+
+.zhouli-grid-card {
+    background-color: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.zhouli-grid-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: #e5e5e5;
+    overflow: hidden;
+}
+
+.zhouli-grid-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.zhouli-cover-duration {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 11px;
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+.zhouli-cover-stats {
+    position: absolute;
+    left: 6px;
+    bottom: 4px;
+    display: flex;
+    gap: 8px;
+    color: #fff;
+    font-size: 11px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.zhouli-grid-info {
+    padding: 6px 8px 8px;
+}
+
+.zhouli-grid-title {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--text-primary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 6px;
+    min-height: 35px;
+}
+
+.zhouli-grid-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.zhouli-grid-up {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.zhouli-grid-views {
+    flex-shrink: 0;
+}
+
+.zhouli-like-badge {
+    display: inline-block;
+    background-color: #fff0f3;
+    color: var(--bili-pink);
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.zhouli-followed-tag {
+    display: inline-block;
+    color: var(--bili-pink);
+    font-size: 11px;
+}
+
+/* ===== 图标（内联 SVG 辅助） ===== */
+.zhouli-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: middle;
+}

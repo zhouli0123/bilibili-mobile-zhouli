@@ -1,0 +1,15 @@
+{
+  "name": "bilibili-llm-backend",
+  "version": "1.0.0",
+  "description": "哔哩哔哩 AI 助手后端 - LLM应用设计实验（基础AI聊天）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "mysql2": "^3.26.1"
+  }
+}

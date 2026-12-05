@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>热门 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="images/icon/download/font_5238920_k1kvckq2fr/iconfont.css">
+    <style>
+        /**
+* 学号：24001010532
+* 姓名：周丽
+* hot.html 热门页样式
+*/
+        .zhouli-hot-body {
+            background-color: #f5f5f5;
+        }
+        .zhouli-hot-body .zhouli-status-bar {
+            height: 32px;
+            padding: 0 20px;
+        }
+        .zhouli-hot-body .zhouli-top-header {
+            top: 32px;
+            gap: 10px;
+            padding: 8px 20px;
+        }
+        .zhouli-hot-body .zhouli-header-avatar {
+            width: 40px;
+            height: 40px;
+        }
+        .zhouli-hot-body .zhouli-header-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .zhouli-hot-body .zhouli-search-box {
+            height: 36px;
+            border-radius: 18px;
+        }
+        .zhouli-hot-body .zhouli-user-mini {
+            width: 36px;
+            height: 36px;
+        }
+        /* 快捷入口圆标 */
+        .zhouli-shortcuts {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding: 13px 8px 17px;
+            background-color: #fff;
+        }
+        .zhouli-shortcut {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+            position: relative;
+        }
+        .zhouli-update-tip {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 2px 5px;
+            border-radius: 10px;
+            background-color: #fb7299;
+            color: #fff;
+            font-size: 10px;
+            line-height: 1.2;
+            white-space: nowrap;
+            z-index: 1;
+        }
+        .zhouli-shortcut-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .zhouli-shortcut-circle svg {
+            width: 24px;
+            height: 24px;
+        }
+        .zhouli-shortcut-label {
+            font-size: 11px;
+            color: #18191c;
+        }
+        .zhouli-sc-pink {
+            background-color: #fb7299;
+        }
+        .zhouli-sc-yellow {
+            background-color: #ffc83d;
+        }
+        .zhouli-sc-orange {
+            background-color: #ff7f24;
+        }
+        .zhouli-sc-coral {
+            background-color: #ff6b81;
+        }
+        .zhouli-sc-blue {
+            background-color: #4d9bff;
+        }
+        /* 热门视频列表（横排） */
+        .zhouli-hot-list {
+            background-color: #fff;
+            margin-top: 8px;
+        }
+        .zhouli-hot-item {
+            display: flex;
+            gap: 10px;
+            padding: 12px;
+            border-bottom: 1px solid #f1f2f3;
+        }
+        .zhouli-hot-item:last-child {
+            border-bottom: none;
+        }
+        .zhouli-hot-thumb {
+            position: relative;
+            width: 49.5%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: #e5e5e5;
+            flex-shrink: 0;
+        }
+        .zhouli-hot-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .zhouli-hot-duration {
+            position: absolute;
+            right: 4px;
+            bottom: 4px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font-size: 11px;
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+        .zhouli-hot-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .zhouli-hot-title {
+            font-size: 14px;
+            line-height: 1.35;
+            color: #18191c;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .zhouli-hot-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #9499a0;
+            gap: 8px;
+        }
+        .zhouli-hot-meta-left {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            overflow: hidden;
+        }
+        .zhouli-hot-up {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+        .zhouli-hot-views {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .zhouli-hot-like {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            background-color: #fff;
+            border: 1px solid #f0c5ad;
+            color: #eb8b68;
+            font-size: 10px;
+            padding: 0 5px;
+            border-radius: 3px;
+            font-weight: 600;
+            margin-right: 6px;
+            white-space: nowrap;
+        }
+        .zhouli-hot-up-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 0 2px;
+            border: 1px solid #c7cbd1;
+            border-radius: 3px;
+            color: #9499a0;
+            font-size: 8px;
+            line-height: 12px;
+        }
+        .zhouli-hot-more {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9499a0;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="zhouli-hot-body">
+    <!-- 状态栏 -->
+    <div class="zhouli-status-bar">
+        <span class="zhouli-status-left">12:24</span>
+        <span class="zhouli-status-right">
+            <span>26.1 KB/s</span>
+            <span>5G</span>
+            <span class="signal-dot"></span>
+            <span>33</span>
+        </span>
+    </div>
+    <!-- 顶部搜索栏 -->
+    <header class="zhouli-top-header">
+        <a class="zhouli-header-avatar" href="personal.html">
+            <img src="images/picture/sou11.jpg" alt="头像">
+        </a>
+        <div class="zhouli-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" placeholder="星辰阳光">
+        </div>
+        <div class="zhouli-header-actions">
+            <a class="zhouli-user-mini" href="personal.html">
+                <img src="images/picture/sou22.jpg" alt="用户头像">
+                <span class="zhouli-red-dot"></span>
+            </a>
+            <button class="zhouli-msg-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 7 9-7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+    <!-- 频道分类 -->
+    <nav class="zhouli-channel-tabs">
+        <a class="zhouli-channel-tab" href="#">直播</a>
+        <a class="zhouli-channel-tab" href="index.html">推荐</a>
+        <a class="zhouli-channel-tab zhouli-active" href="#">热门</a>
+        <a class="zhouli-channel-tab" href="#">动画</a>
+        <a class="zhouli-channel-tab" href="#">影视</a>
+        <a class="zhouli-channel-tab" href="#">S16</a>
+        <button class="zhouli-channel-more">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+        </button>
+    </nav>
+    <main class="zhouli-content-main">
+        <!-- 更新提示 -->
+        <!-- 快捷入口：内联SVG图标 -->
+        <div class="zhouli-shortcuts">
+            <a href="#" class="zhouli-shortcut">
+                <div class="zhouli-shortcut-circle zhouli-sc-pink">
+                    <!-- 排行榜 -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff">
+                        <rect x="3" y="12" width="4" height="8" rx="1"/>
+                        <rect x="9" y="6" width="4" height="14" rx="1"/>
+                        <rect x="15" y="10" width="4" height="10" rx="1"/>
+                    </svg>
+                </div>
+                <span class="zhouli-shortcut-label">排行榜</span>
+            </a>
+            <a href="#" class="zhouli-shortcut zhouli-shortcut-update">
+                <div class="zhouli-shortcut-circle zhouli-sc-yellow">
+                    <!-- 每周必看 -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff">
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                        <circle cx="8" cy="10" r="2" fill="#fff"/>
+                        <line x1="13" y1="10" x2="18" y2="10" stroke="#fff" stroke-width="2"/>
+                        <line x1="13" y1="14" x2="18" y2="14" stroke="#fff" stroke-width="2"/>
+                        <line x1="13" y1="18" x2="18" y2="18" stroke="#fff" stroke-width="2"/>
+                        <line x1="6" y1="2" x2="6" y2="6" stroke="#fff" stroke-width="2"/>
+                        <line x1="18" y1="2" x2="18" y2="6" stroke="#fff" stroke-width="2"/>
+                    </svg>
+                </div>
+                <span class="zhouli-update-tip">更新啦</span>
+                <span class="zhouli-shortcut-label">每周必看</span>
+            </a>
+            <a href="#" class="zhouli-shortcut">
+                <div class="zhouli-shortcut-circle zhouli-sc-orange">
+                    <!-- 入站必刷 -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff">
+                        <circle cx="12" cy="12" r="8"/>
+                        <path d="M12 7l1.5 3.2L17 11l-2.8 2.2L15 16.5 12 14.8 9 16.5l0.8-3.3L7 11l3.5-0.8L12 7z" fill="#ff7f24"/>
+                        <path d="M8 4l-2 4M16 4l2 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="zhouli-shortcut-label">入站必刷</span>
+            </a>
+            <a href="#" class="zhouli-shortcut">
+                <div class="zhouli-shortcut-circle zhouli-sc-coral">
+                    <!-- 每日有料 -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff">
+                        <text x="1" y="18" font-size="18">有料</text>
+                    </svg>
+                </div>
+                <span class="zhouli-shortcut-label">每日有料</span>
+            </a>
+            <a href="#" class="zhouli-shortcut">
+                <div class="zhouli-shortcut-circle zhouli-sc-blue">
+                    <!-- AI推荐 -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff">
+                        <path d="M4,12 A8,8 0 0,1 12,4 L12,12 Z"/>
+                        <rect x="12" y="10" width="8" height="4" rx="1"/>
+                    </svg>
+                </div>
+                <span class="zhouli-shortcut-label">AI推荐</span>
+            </a>
+        </div>
+        <!-- 热门视频列表 -->
+        <section class="zhouli-hot-list">
+            <!-- 1 -->
+            <article class="zhouli-hot-item">
+                <div class="zhouli-hot-thumb">
+                    <img src="images/picture/hot1.jpg" alt="凡人修仙传">
+                    <div class="zhouli-hot-duration">21:31</div>
+                </div>
+                <div class="zhouli-hot-info">
+                    <div class="zhouli-hot-title">凡人修仙传：第196话 慕兰之战20</div>
+                    <div class="zhouli-hot-meta">
+                        <div class="zhouli-hot-meta-left">
+                            <div class="zhouli-hot-up">
+                                <span class="zhouli-hot-up-badge">UP</span>
+                                哔哩哔哩国创
+                            </div>
+                            <div class="zhouli-hot-views">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9499a0"
+                                    stroke-width="2">
+                                    <rect x="2" y="5" width="20" height="14" rx="3" />
+                                    <path d="m10 9 5 3-5 3z" />
+                                </svg>
+                                120.5万播放 · 1小…
+                            </div>
+                        </div>
+                        <button class="zhouli-hot-more">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="5" cy="12" r="2" />
+                                <circle cx="12" cy="12" r="2" />
+                                <circle cx="19" cy="12" r="2" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <!-- 2 -->
+            <article class="zhouli-hot-item">
+                <div class="zhouli-hot-thumb">
+                    <img src="images/picture/hot2.jpg" alt="光速塌房">
+                    <div class="zhouli-hot-duration">10:02</div>
+                </div>
+                <div class="zhouli-hot-info">
+                    <div class="zhouli-hot-title">火爆全网 光速塌房 老赖之女也能洗白？</div>
+                    <div class="zhouli-hot-meta">
+                        <div class="zhouli-hot-meta-left">
+                            <div class="zhouli-hot-up">
+                                <span class="zhouli-hot-up-badge">UP</span>
+                                三代鹿人
+                            </div>
+                            <div class="zhouli-hot-views">
+                                <span class="zhouli-hot-like">5万点赞</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9499a0"
+                                    stroke-width="2">
+                                    <rect x="2" y="5" width="20" height="14" rx="3" />
+                                    <path d="m10 9 5 3-5 3z" />
+                                </svg>
+                                74.5万播放 · 17小…
+                            </div>
+                        </div>
+                        <button class="zhouli-hot-more">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="5" cy="12" r="2" />
+                                <circle cx="12" cy="12" r="2" />
+                                <circle cx="19" cy="12" r="2" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <!-- 3 -->
+            <article class="zhouli-hot-item">
+                <div class="zhouli-hot-thumb">
+                    <img src="images/picture/hot3.jpg" alt="シャルル">
+                    <div class="zhouli-hot-duration">3:49</div>
+                </div>
+                <div class="zhouli-hot-info">
+                    <div class="zhouli-hot-title">シャルル / flower</div>
+                    <div class="zhouli-hot-meta">
+                        <div class="zhouli-hot-meta-left">
+                            <div class="zhouli-hot-up">
+                                <span class="zhouli-hot-up-badge">UP</span>
+                                須田景凪_balloon
+                            </div>
+                            <div class="zhouli-hot-views">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9499a0"
+                                    stroke-width="2">
+                                    <rect x="2" y="5" width="20" height="14" rx="3" />
+                                    <path d="m10 9 5 3-5 3z" />
+                                </svg>
+                                8.4万播放 · 2天前
+                            </div>
+                        </div>
+                        <button class="zhouli-hot-more">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="5" cy="12" r="2" />
+                                <circle cx="12" cy="12" r="2" />
+                                <circle cx="19" cy="12" r="2" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <!-- 4 -->
+            <article class="zhouli-hot-item">
+                <div class="zhouli-hot-thumb">
+                    <img src="images/picture/hot4.jpg" alt="睡觉视频">
+                    <div class="zhouli-hot-duration">0:41</div>
+                </div>
+                <div class="zhouli-hot-info">
+                    <div class="zhouli-hot-title">我在5:20睡觉，13:14准时起床</div>
+                    <div class="zhouli-hot-meta">
+                        <div class="zhouli-hot-meta-left">
+                            <div class="zhouli-hot-up">
+                                <span class="zhouli-hot-up-badge">UP</span>
+                                我不叫流星yu
+                            </div>
+                            <div class="zhouli-hot-views">
+                                <span class="zhouli-hot-like">12万点赞</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9499a0"
+                                    stroke-width="2">
+                                    <rect x="2" y="5" width="20" height="14" rx="3" />
+                                    <path d="m10 9 5 3-5 3z" />
+                                </svg>
+                                37.5万播放 · 10月1…
+                            </div>
+                        </div>
+                        <button class="zhouli-hot-more">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="5" cy="12" r="2" />
+                                <circle cx="12" cy="12" r="2" />
+                                <circle cx="19" cy="12" r="2" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <!-- 5 -->
+            <article class="zhouli-hot-item">
+                <div class="zhouli-hot-thumb">
+                    <img src="images/picture/hot5.jpg" alt="朋友的酒">
+                    <div class="zhouli-hot-duration">15:26</div>
+                </div>
+                <div class="zhouli-hot-info">
+                    <div class="zhouli-hot-title">朋友的酒丨变成游戏了？！【Bilibili Toy】</div>
+                    <div class="zhouli-hot-meta">
+                        <div class="zhouli-hot-meta-left">
+                            <div class="zhouli-hot-up">
+                                <span class="zhouli-hot-up-badge">UP</span>
+                                官方频道
+                            </div>
+                            <div class="zhouli-hot-views">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9499a0"
+                                    stroke-width="2">
+                                    <rect x="2" y="5" width="20" height="14" rx="3" />
+                                    <path d="m10 9 5 3-5 3z" />
+                                </svg>
+                                56.2万播放 · 3天前
+                            </div>
+                        </div>
+                        <button class="zhouli-hot-more">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="5" cy="12" r="2" />
+                                <circle cx="12" cy="12" r="2" />
+                                <circle cx="19" cy="12" r="2" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+    <!-- 底部导航栏 -->
+    <nav class="zhouli-footer-nav" aria-label="主导航">
+        <a href="index.html" class="zhouli-nav-link">
+            <div class="zhouli-nav-icon">
+                <i class="iconfont icon-shouye" aria-hidden="true"></i>
+            </div>
+            <span>首页</span>
+        </a>
+        <a href="#" class="zhouli-nav-link" aria-label="关注">
+            <div class="zhouli-nav-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+            </div>
+            <span>关注</span>
+        </a>
+        <a href="#" class="zhouli-nav-link" aria-label="投稿">
+            <div class="zhouli-nav-icon zhouli-nav-center-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+            </div>
+            <span class="zhouli-visually-hidden">投稿</span>
+        </a>
+        <a href="#" class="zhouli-nav-link" aria-label="会员购">
+            <div class="zhouli-nav-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+            </div>
+            <span>会员购</span>
+        </a>
+        <a href="personal.html" class="zhouli-nav-link" aria-label="我的">
+            <div class="zhouli-nav-icon">
+                <i class="iconfont icon-bzhan-wode" aria-hidden="true"></i>
+            </div>
+            <span>我的</span>
+        </a>
+    </nav>
+</body>
+</html>

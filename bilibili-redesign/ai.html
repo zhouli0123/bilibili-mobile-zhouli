@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  姓名：周丽 | 学号：24001010532
+  时间：2026-12-05 | 大模型：GLM-5.3-Flash
+  ai.html - AI 助手聊天页（手机端B站风格，多轮对话 + 会话管理 + 历史压缩）
+  需配合后端 bilibili-llm/backend 使用：npm start 后访问 http://localhost:8532/ai.html
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>AI 助手 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/ai.css">
+    <link rel="stylesheet" href="images/icon/download/font_5238920_k1kvckq2fr/iconfont.css">
+    <style>
+        .zhouli-ai-body .zhouli-status-bar {
+            height: 32px;
+            padding: 0 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body class="zhouli-ai-body">
+    <!-- 状态栏 -->
+    <div class="zhouli-status-bar">
+        <span class="zhouli-status-left">12:25</span>
+        <span class="zhouli-status-right">
+            <span>5G</span>
+            <span class="signal-dot"></span>
+            <span>33</span>
+        </span>
+    </div>
+
+    <!-- 顶部栏 -->
+    <header class="zhouli-ai-header">
+        <a class="zhouli-ai-back" href="personal.html" aria-label="返回我的页">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </a>
+        <div class="zhouli-ai-title">
+            AI 助手「小哔」
+            <span class="zhouli-ai-title-sub">DeepSeek-V4-Flash · 多轮对话 · 历史自动压缩</span>
+        </div>
+        <button class="zhouli-ai-sessions-btn" id="zlBtnSheet">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            会话
+        </button>
+    </header>
+
+    <!-- 消息列表 -->
+    <main class="zhouli-ai-msgs" id="zlMsgList">
+        <div class="zhouli-ai-empty" id="zlEmptyTip">
+            <div class="zhouli-ai-empty-face">(゜-゜)つロ</div>
+            你好，我是B站智能助手「小哔」～<br>
+            可以问我：B站功能怎么用 · 社区规范 · 投稿技巧 · 日常闲聊
+        </div>
+    </main>
+
+    <!-- 输入区 -->
+    <div class="zhouli-ai-input-area">
+        <div class="zhouli-ai-input-row">
+            <textarea class="zhouli-ai-input-box" id="zlInputBox" placeholder="输入消息，向小哔提问…" rows="1"></textarea>
+            <button class="zhouli-ai-send-btn" id="zlBtnSend">发送</button>
+        </div>
+    </div>
+
+    <!-- 会话抽屉 -->
+    <div class="zhouli-ai-mask" id="zlSheetMask"></div>
+    <div class="zhouli-ai-sheet" id="zlSheet">
+        <div class="zhouli-ai-sheet-head">
+            <span class="zhouli-ai-sheet-title">历史会话</span>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <button class="zhouli-ai-sheet-new" id="zlBtnNewSession">＋ 新建</button>
+                <button class="zhouli-ai-sheet-close" id="zlBtnSheetClose" aria-label="关闭">✕</button>
+            </div>
+        </div>
+        <div class="zhouli-ai-session-list" id="zlSessionList"></div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="zhouli-footer-nav" aria-label="主导航">
+        <a href="index.html" class="zhouli-nav-link">
+            <div class="zhouli-nav-icon">
+                <i class="iconfont icon-shouye" aria-hidden="true"></i>
+            </div>
+            <span>首页</span>
+        </a>
+        <a href="#" class="zhouli-nav-link" aria-label="关注">
+            <div class="zhouli-nav-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+            </div>
+            <span>关注</span>
+        </a>
+        <a href="#" class="zhouli-nav-link" aria-label="投稿">
+            <div class="zhouli-nav-icon zhouli-nav-center-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </div>
+            <span class="zhouli-visually-hidden">投稿</span>
+        </a>
+        <a href="#" class="zhouli-nav-link" aria-label="会员购">
+            <div class="zhouli-nav-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+            </div>
+            <span>会员购</span>
+        </a>
+        <a href="personal.html" class="zhouli-nav-link" aria-label="我的">
+            <div class="zhouli-nav-icon">
+                <i class="iconfont icon-bzhan-wode" aria-hidden="true"></i>
+            </div>
+            <span>我的</span>
+        </a>
+    </nav>
+
+    <script src="js/zl_markdown.js"></script>
+    <script src="js/zl_ai.js"></script>
+</body>
+
+</html>

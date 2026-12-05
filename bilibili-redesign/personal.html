@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>我的 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="images/icon/download/font_5238920_k1kvckq2fr/iconfont.css">
+    <style>
+        /**
+     * 学号：24001010532
+     * 姓名：周丽
+     * personal.html 我的页样式
+     */
+
+        .zhouli-personal-body {
+            background-color: #f5f5f5;
+        }
+
+        /* 顶部工具栏（投屏/分屏/主题/夜间） */
+        .zhouli-personal-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 18px;
+            padding: 6px 16px 4px;
+            background-color: #fff;
+            position: sticky;
+            top: 24px;
+            z-index: 150;
+        }
+
+        .zhouli-toolbar-icon {
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #61666d;
+        }
+
+        /* 用户信息卡 */
+        .zhouli-user-card {
+            background-color: #fff;
+            padding: 12px 16px 14px;
+        }
+
+        .zhouli-user-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .zhouli-user-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd194 0%, #ff9a8b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 2px solid #fff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .zhouli-user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .zhouli-user-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .zhouli-nickname-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .zhouli-nickname {
+            font-size: 17px;
+            font-weight: 700;
+            color: #18191c;
+        }
+
+        .zhouli-edit-btn {
+            color: #9499a0;
+            display: flex;
+            align-items: center;
+        }
+
+        .zhouli-level-tag {
+            display: inline-flex;
+            align-items: center;
+            background-color: #fb7299;
+            color: #fff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-weight: 700;
+        }
+
+        .zhouli-member-tag {
+            display: inline-flex;
+            align-items: center;
+            background-color: #fff0f3;
+            color: #fb7299;
+            font-size: 11px;
+            padding: 1px 8px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .zhouli-asset-row {
+            font-size: 12px;
+            color: #61666d;
+            margin-top: 6px;
+        }
+
+        .zhouli-asset-row span {
+            margin-right: 10px;
+        }
+
+        .zhouli-space-link {
+            font-size: 12px;
+            color: #61666d;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        /* 用户统计 */
+        .zhouli-user-stats {
+            display: flex;
+            background-color: #fff;
+            padding: 12px 0;
+            border-top: 1px solid #f1f2f3;
+        }
+
+        .zhouli-stat-item {
+            flex: 1;
+            text-align: center;
+            border-right: 1px solid #f1f2f3;
+        }
+
+        .zhouli-stat-item:last-child {
+            border-right: none;
+        }
+
+        .zhouli-stat-value {
+            font-size: 17px;
+            font-weight: 700;
+            color: #18191c;
+        }
+
+        .zhouli-stat-label {
+            font-size: 12px;
+            color: #9499a0;
+            margin-top: 2px;
+        }
+
+        /* 大会员横幅 */
+        .zhouli-vip-banner {
+            margin: 10px 12px;
+            border-radius: 10px;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffb6c1 100%);
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .zhouli-vip-banner-text {
+            flex: 1;
+        }
+
+        .zhouli-vip-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .zhouli-vip-star {
+            color: #fb7299;
+            margin-right: 2px;
+        }
+
+        .zhouli-vip-desc {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .zhouli-vip-btn {
+            background-color: #fb7299;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 14px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* 快捷功能四宫格 */
+        .zhouli-quick-grid {
+            display: flex;
+            justify-content: space-around;
+            background-color: #fff;
+            padding: 16px 0 18px;
+            margin-bottom: 10px;
+        }
+
+        .zhouli-quick-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .zhouli-quick-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #61666d;
+        }
+
+        .zhouli-quick-label {
+            font-size: 12px;
+            color: #61666d;
+        }
+
+        /* UP 主横幅 */
+        .zhouli-up-banner {
+            margin: 0 12px 10px;
+            border-radius: 10px;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #ffd9e8 0%, #ffe8f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .zhouli-up-text {
+            flex: 1;
+        }
+
+        .zhouli-up-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .zhouli-up-desc {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .zhouli-up-btn {
+            position: relative;
+            background-color: #fb7299;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 14px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .zhouli-up-dot {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #fb7299;
+            border: 1.5px solid #fff;
+        }
+
+        /* 我的服务 */
+        .zhouli-service-wrap {
+            background-color: #fff;
+            padding: 14px 12px 18px;
+        }
+
+        .zhouli-service-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #18191c;
+            margin-bottom: 14px;
+            padding-left: 4px;
+        }
+
+        .zhouli-service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px 8px;
+        }
+
+        .zhouli-service-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .zhouli-service-icon {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fb7299;
+        }
+
+        .zhouli-service-name {
+            font-size: 11px;
+            color: #61666d;
+            text-align: center;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+
+<body class="zhouli-personal-body">
+    <!-- 状态栏 -->
+    <div class="zhouli-status-bar">
+        <span class="zhouli-status-left">13:59</span>
+        <span class="zhouli-status-right">
+            <span>53.8</span>
+            <span>KB/s</span>
+            <span>5G</span>
+            <span class="signal-dot"></span>
+            <span class="zhouli-status-battery">
+                <svg width="20" height="12" viewBox="0 0 25 12" fill="none" role="img" aria-label="电量">
+                    <rect x="1" y="1" width="20" height="10" rx="2" stroke="currentColor" stroke-width="1.5"></rect>
+                    <rect x="3" y="3" width="13" height="6" rx="1" fill="currentColor"></rect>
+                    <rect x="22.5" y="4" width="2" height="4" rx="1" fill="currentColor"></rect>
+                </svg>
+            </span>
+        </span>
+    </div>
+
+    <!-- 顶部工具栏 -->
+    <div class="zhouli-personal-toolbar">
+        <button class="zhouli-toolbar-icon" title="投屏">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+        </button>
+        <button class="zhouli-toolbar-icon" title="分屏">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="18" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="18" rx="1"></rect>
+            </svg>
+        </button>
+        <button class="zhouli-toolbar-icon" title="主题">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                    d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z">
+                </path>
+            </svg>
+        </button>
+        <button class="zhouli-toolbar-icon" title="夜间">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </div>
+
+    <main class="zhouli-content-main">
+        <!-- 用户信息卡 -->
+        <section class="zhouli-user-card">
+            <div class="zhouli-user-row">
+                <div class="zhouli-user-avatar">
+                    <img src="images/picture/sou11.jpg" alt="用户头像">
+                </div>
+                <div class="zhouli-user-main">
+                    <div class="zhouli-nickname-row">
+                        <span class="zhouli-nickname" style="font-weight: normal;">点击设置昵称&gt;</span>
+                        <span class="zhouli-edit-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path>
+                            </svg>
+                        </span>
+                        <span class="zhouli-level-tag">LV3</span>
+                        <span class="zhouli-member-tag">正式会员</span>
+                    </div>
+                    <div class="zhouli-asset-row">
+                        <span>B币: 0.0</span>
+                        <span>硬币: 435</span>
+                    </div>
+                </div>
+                <a href="#" class="zhouli-space-link">
+                    空间
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- 用户统计 -->
+        <section class="zhouli-user-stats">
+            <div class="zhouli-stat-item">
+                <div class="zhouli-stat-value">0</div>
+                <div class="zhouli-stat-label">动态</div>
+            </div>
+            <div class="zhouli-stat-item">
+                <div class="zhouli-stat-value">85</div>
+                <div class="zhouli-stat-label">关注</div>
+            </div>
+            <div class="zhouli-stat-item">
+                <div class="zhouli-stat-value">0</div>
+                <div class="zhouli-stat-label">粉丝</div>
+            </div>
+        </section>
+
+        <!-- 大会员横幅 -->
+        <div class="zhouli-vip-banner">
+            <div class="zhouli-vip-banner-text">
+                <div class="zhouli-vip-title">
+                    <span class="zhouli-vip-star">★</span>买大会员赢pocket4
+                </div>
+                <div class="zhouli-vip-desc">100%中奖 超多奖品等级来拿 〉</div>
+            </div>
+            <button class="zhouli-vip-btn">大会员中心</button>
+        </div>
+
+        <!-- 快捷功能四宫格 -->
+        <div class="zhouli-quick-grid">
+            <a href="#" class="zhouli-quick-item">
+                <div class="zhouli-quick-icon">
+                    <img src="images/icon/icon-offline-cache.png" alt="离线缓存" width="24" height="24">
+                </div>
+                <span class="zhouli-quick-label">离线缓存</span>
+            </a>
+            <a href="#" class="zhouli-quick-item">
+                <div class="zhouli-quick-icon">
+                    <img src="images/icon/icon-history.png" alt="历史记录" width="24" height="24">
+                </div>
+                <span class="zhouli-quick-label">历史记录</span>
+            </a>
+            <a href="#" class="zhouli-quick-item">
+                <div class="zhouli-quick-icon">
+                    <img src="images/icon/icon-favorite.png" alt="我的收藏" width="24" height="24">
+                </div>
+                <span class="zhouli-quick-label">我的收藏</span>
+            </a>
+            <a href="#" class="zhouli-quick-item">
+                <div class="zhouli-quick-icon">
+                    <img src="images/icon/icon-watch-later.png" alt="稍后再看" width="24" height="24">
+                </div>
+                <span class="zhouli-quick-label">稍后再看</span>
+            </a>
+        </div>
+
+        <!-- UP 主横幅 -->
+        <div class="zhouli-up-banner">
+            <div class="zhouli-up-text">
+                <div class="zhouli-up-title">UP 发布你的第一个视频</div>
+                <div class="zhouli-up-desc">领限定头像挂件，赢活动奖金</div>
+            </div>
+            <button class="zhouli-up-btn">
+                有奖发布
+                <span class="zhouli-up-dot"></span>
+            </button>
+        </div>
+
+        <!-- 我的服务 -->
+        <section class="zhouli-service-wrap">
+            <h2 class="zhouli-service-title">我的服务</h2>
+            <div class="zhouli-service-grid">
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-course.png" alt="我的课程" width="26" height="26"
+                            style="width: 30.6667px; height: 32px; transform: matrix(1, 0, 0, 1, 2.33333, 3);">
+                    </div>
+                    <span class="zhouli-service-name">我的课程</span>
+                </a>
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-data-free.png" alt="免流量服务" width="26" height="26"
+                            style="width: 32.6667px; height: 29.3334px; transform: matrix(1, 0, 0, 1, 3.33333, 1.66669);">
+                    </div>
+                    <span class="zhouli-service-name">免流量服务</span>
+                </a>
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-dressup.png" alt="个性装扮" width="26" height="26">
+                    </div>
+                    <span class="zhouli-service-name">个性装扮</span>
+                </a>
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-wallet.png" alt="我的钱包" width="26" height="26">
+                    </div>
+                    <span class="zhouli-service-name">我的钱包</span>
+                </a>
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-game.png" alt="游戏中心" width="26" height="26"
+                            style="width: 34.6667px; height: 33.3333px; transform: matrix(1, 0, 0, 1, 4.33333, 3.66666);">
+                    </div>
+                    <span class="zhouli-service-name">游戏中心</span>
+                </a>
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-order.png" alt="会员购订单" width="26" height="26">
+                    </div>
+                    <span class="zhouli-service-name">会员购订单</span>
+                </a>
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-live.png" alt="我的直播" width="26" height="26">
+                    </div>
+                    <span class="zhouli-service-name">我的直播</span>
+                </a>
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-comic.png" alt="漫画" width="26" height="26">
+                    </div>
+                    <span class="zhouli-service-name">漫画</span>
+                </a>
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-promote.png" alt="必火推广" width="26" height="26">
+                    </div>
+                    <span class="zhouli-service-name">必火推广</span>
+                </a>
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-create.png" alt="创作中心" width="26" height="26">
+                    </div>
+                    <span class="zhouli-service-name">创作中心</span>
+                </a>
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-community.png" alt="社区中心" width="26" height="26">
+                    </div>
+                    <span class="zhouli-service-name">社区中心</span>
+                </a>
+                <a href="#" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-charity.png" alt="哔哩哔哩公益" width="26" height="26">
+                    </div>
+                    <span class="zhouli-service-name">哔哩哔哩公益</span>
+                </a>
+                <a href="ai.html" class="zhouli-service-item">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-ai.png" alt="AI助手" width="26" height="26">
+                    </div>
+                    <span class="zhouli-service-name">AI 助手</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="zhouli-footer-nav" aria-label="主导航">
+        <a href="index.html" class="zhouli-nav-link">
+            <div class="zhouli-nav-icon">
+                <i class="iconfont icon-shouye" aria-hidden="true"></i>
+            </div>
+            <span>首页</span>
+        </a>
+        <a href="#" class="zhouli-nav-link" aria-label="关注，有2条更新">
+            <div class="zhouli-nav-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span class="zhouli-nav-badge">2</span>
+            </div>
+            <span>关注</span>
+        </a>
+        <a href="#" class="zhouli-nav-link" aria-label="投稿">
+            <div class="zhouli-nav-icon zhouli-nav-center-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </div>
+            <span class="zhouli-visually-hidden">投稿</span>
+        </a>
+        <a href="#" class="zhouli-nav-link" aria-label="会员购">
+            <div class="zhouli-nav-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+            </div>
+            <span>会员购</span>
+        </a>
+        <a href="personal.html" class="zhouli-nav-link zhouli-active" aria-current="page">
+            <div class="zhouli-nav-icon">
+                <i class="iconfont icon-bzhan-wode" aria-hidden="true"></i>
+            </div>
+            <span>我的</span>
+        </a>
+    </nav>
+
+
+
+
+
+
+</body>
+
+</html>
