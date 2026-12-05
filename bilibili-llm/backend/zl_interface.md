@@ -129,3 +129,7 @@
 | 请求示例 | 前端 MediaRecorder 录音生成 Blob 后 `fd.append('file', blob, 'voice.webm')` 上传 |
 | 响应示例 | `{ "code": 0, "msg": "ok", "data": { "text": "问B站大会员有什么权益？" } }` |
 | 说明 | 后端用 multer 内存存储接收音频，再以 Node 内置 FormData/Blob 转发硅基流动 `POST /audio/transcriptions`（模型 FunAudioLLM/SenseVoiceSmall，.env 可用 LLM_ASR_MODEL 覆盖），返回识别文本；前端将文本填入输入框并自动发送给 AI。错误码：4003 未收到文件 / 5002 超时 / 5003 识别失败。实测：SAPI 合成中文 wav → 识别"问B站大会员有什么权益？"；浏览器真实录音端到端通过 |
+
+2026-12-05 | 接口 12 补充说明 | 修改时间：2026-12-05
+
+> 前端录音格式调整：原 MediaRecorder 产生的 webm/opus 被语音识别服务解码不完整（识别成"Yeah."），已改为 Web Audio API 直接采集 PCM 并在前端合成 16kHz 单声道 16-bit WAV 上传（字段仍为 file，文件名 voice.wav，Content-Type audio/wav）。实测 SAPI 合成中文 WAV 识别准确；静音返回 { text: "" }，前端给出可见提示。

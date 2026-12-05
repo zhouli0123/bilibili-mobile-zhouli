@@ -9,3 +9,4 @@
 2026-12-05 | 我的AI符不符合我的项目要求需不需要加几个功能（经审计确认指导书硬性项已全部达标后，按用户选定新增：SSE流式输出接口/api/ai/chat/stream+前端逐字渲染、Token用量统计（usage+会话累计totalTokens+气泡下统计行）、会话导出GET /api/zl_sessions/:id/export+抽屉⤓按钮下载txt、大模型60秒超时控制AbortSignal.timeout，另按要求git init首次提交） | GLM-5.3-Flash
 2026-12-05 | 取消这个会话导出功能（移除 GET /api/zl_sessions/:id/export 接口及前端⤓导出按钮与相关样式，流式输出与Token统计保留） | GLM-5.3-Flash
 2026-12-05 | 可以实现发送语音询问AI助手（对照指导书自选题目方向'录音和语音识别'：前端新增麦克风按钮，MediaRecorder录音最长30秒→新增POST /api/ai/asr接口（multer内存接收+转发硅基流动audio/transcriptions，SenseVoiceSmall模型）→识别文字自动填入输入框并发送，.env新增LLM_ASR_MODEL，依赖新增multer） | GLM-5.3-Flash
+2026-12-05 | 为什么我说的话不能识别进去（排查：后端日志显示录音已送达但MediaRecorder的webm/opus格式被SenseVoiceSmall解码不完整识别成'Yeah.'；修复：前端改为Web Audio直接采集PCM降采样合成16kHz单声道WAV上传，录音仍限30秒，太短/空文本给出可见提示） | GLM-5.3-Flash

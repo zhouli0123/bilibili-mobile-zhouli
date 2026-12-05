@@ -3,7 +3,7 @@
  * 时间：2026-12-05 | 大模型：GLM-5.3-Flash
  * js/zl_ai.js - AI 聊天页交互逻辑（手机端B站风格，原生 JavaScript）
  * 功能：会话抽屉/新建/重命名/删除、历史回放、SSE 流式逐字渲染、
- *       Token 用量统计显示、语音提问（录音→语音识别→自动发送）、加载状态、中断、控制台留证
+ *       Token 用量统计显示、语音提问（Web Audio 采集 PCM 合成 16kHz WAV → 语音识别 → 自动发送）、加载状态、中断、控制台留证
  */
 (function () {
     'use strict';
@@ -339,34 +339,46 @@
         if (zlState.abortCtrl) zlState.abortCtrl.abort();
     }
 
-    // ===== 语音提问：MediaRecorder 录音 → POST /api/ai/asr 识别 → 填入输入框并自动发送 =====
-    var zlVoice = { stream: null, recorder: null, chunks: [], timer: null, seconds: 0 };
-    var ZL_VOICE_MAX = 30; // 单段录音上限（秒），SenseVoiceSmall 支持时长内识别
+    // ===== 语音提问：Web Audio 采集 PCM 合成 16kHz WAV → POST /api/ai/asr 识别 → 填入输入框并自动发送 =====
+    // 说明：不用 MediaRecorder 的 webm/opus，部分语音识别服务对 webm 容器解码不完整导致识别失败，WAV 格式识别准确
+    var zlVoice = { ctx: null, stream: null, source: null, processor: null, chunks: [], sampleCount: 0, rate: 0, timer: null, seconds: 0 };
+    var ZL_VOICE_MAX = 30;    // 单段录音上限（秒）
+    var ZL_VOICE_RATE = 16000; // 目标采样率（16kHz 单声道，SenseVoiceSmall 推荐）
 
     function zlMicClick() {
         // 录音中再次点击 = 结束录音
-        if (zlVoice.recorder) {
+        if (zlVoice.ctx) {
             zlVoiceStop();
             return;
         }
         if (zlState.sending) return;
-        if (!navigator.mediaDevices || !window.MediaRecorder) {
+        if (!navigator.mediaDevices || !window.AudioContext) {
             zlAppendMessage('assistant', '⚠️ 当前浏览器不支持录音，请使用 Chrome / Edge 浏览器', false);
             return;
         }
         navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
             zlVoice.stream = stream;
+            zlVoice.ctx = new AudioContext();
+            zlVoice.rate = zlVoice.ctx.sampleRate;
             zlVoice.chunks = [];
-            zlVoice.recorder = new MediaRecorder(stream);
-            zlVoice.recorder.ondataavailable = function (e) {
-                if (e.data && e.data.size) zlVoice.chunks.push(e.data);
+            zlVoice.sampleCount = 0;
+            var maxSamples = ZL_VOICE_RATE * ZL_VOICE_MAX;
+
+            zlVoice.source = zlVoice.ctx.createMediaStreamSource(stream);
+            zlVoice.processor = zlVoice.ctx.createScriptProcessor(4096, 1, 1);
+            zlVoice.processor.onaudioprocess = function (e) {
+                var data = e.inputBuffer.getChannelData(0);
+                zlVoice.chunks.push(new Float32Array(data));
+                zlVoice.sampleCount += data.length;
+                if (zlVoice.sampleCount >= maxSamples) zlVoiceStop();
             };
-            zlVoice.recorder.onstop = zlVoiceOnStop;
-            zlVoice.recorder.start();
+            zlVoice.source.connect(zlVoice.processor);
+            zlVoice.processor.connect(zlVoice.ctx.destination);
+
             zlVoice.seconds = 0;
             zlBtnMic.classList.add('zhouli-rec');
             zlInputBox.placeholder = '正在录音… 再次点击麦克风结束（最长 ' + ZL_VOICE_MAX + ' 秒）';
-            console.log('【语音】开始录音');
+            console.log('【语音】开始录音，采样率', zlVoice.rate, 'Hz，最长', ZL_VOICE_MAX, '秒');
             zlVoice.timer = setInterval(function () {
                 zlVoice.seconds++;
                 if (zlVoice.seconds >= ZL_VOICE_MAX) zlVoiceStop();
@@ -382,44 +394,91 @@
             clearInterval(zlVoice.timer);
             zlVoice.timer = null;
         }
-        if (zlVoice.recorder && zlVoice.recorder.state !== 'inactive') {
-            zlVoice.recorder.stop();
+        if (zlVoice.processor) {
+            try {
+                zlVoice.processor.disconnect();
+                zlVoice.source.disconnect();
+            } catch (e) { /* 忽略 */ }
+            zlVoice.processor = null;
+            zlVoice.source = null;
+        }
+        if (zlVoice.ctx) {
+            var ctx = zlVoice.ctx;
+            zlVoice.ctx = null;
+            ctx.close();
+            zlVoiceOnStop();
         }
     }
 
+    // 将 Float32 采样降采样到 16kHz 并转为 16-bit PCM 单声道
+    function zlToWavBlob(merged, sampleRate) {
+        var ratio = sampleRate / ZL_VOICE_RATE;
+        var outLen = Math.floor(merged.length / ratio);
+        var pcm = new Int16Array(outLen);
+        for (var i = 0; i < outLen; i++) {
+            var v = merged[Math.floor(i * ratio)];
+            pcm[i] = Math.max(-32768, Math.min(32767, v < 0 ? v * 32768 : v * 32767));
+        }
+        var buf = new ArrayBuffer(44 + outLen * 2);
+        var view = new DataView(buf);
+        var zlWriteStr = function (offset, s) {
+            for (var j = 0; j < s.length; j++) view.setUint8(offset + j, s.charCodeAt(j));
+        };
+        zlWriteStr(0, 'RIFF');
+        view.setUint32(4, 36 + outLen * 2, true);
+        zlWriteStr(8, 'WAVE');
+        zlWriteStr(12, 'fmt ');
+        view.setUint32(16, 16, true);      // fmt 块长度
+        view.setUint16(20, 1, true);       // PCM
+        view.setUint16(22, 1, true);       // 单声道
+        view.setUint32(24, ZL_VOICE_RATE, true);
+        view.setUint32(28, ZL_VOICE_RATE * 2, true); // 字节率
+        view.setUint16(32, 2, true);       // 块对齐
+        view.setUint16(34, 16, true);      // 位深
+        zlWriteStr(36, 'data');
+        view.setUint32(40, outLen * 2, true);
+        new Int16Array(buf, 44).set(pcm);
+        return new Blob([view], { type: 'audio/wav' });
+    }
+
     function zlVoiceOnStop() {
-        var mime = zlVoice.recorder.mimeType || 'audio/webm';
-        zlVoice.recorder = null;
         zlBtnMic.classList.remove('zhouli-rec');
         zlInputBox.placeholder = '输入消息，向小哔提问…';
         if (zlVoice.stream) {
             zlVoice.stream.getTracks().forEach(function (t) { t.stop(); });
             zlVoice.stream = null;
         }
-        var blob = new Blob(zlVoice.chunks, { type: mime });
+        var rate = zlVoice.rate || ZL_VOICE_RATE;
+        var total = 0;
+        zlVoice.chunks.forEach(function (c) { total += c.length; });
+        var merged = new Float32Array(total);
+        var off = 0;
+        zlVoice.chunks.forEach(function (c) { merged.set(c, off); off += c.length; });
         zlVoice.chunks = [];
-        if (blob.size < 2000) {
-            console.log('【语音】录音太短，已忽略');
+        var seconds = total / rate;
+        if (seconds < 1) {
+            console.log('【语音】录音太短（', seconds.toFixed(1), '秒），已忽略');
+            zlAppendMessage('assistant', '⚠️ 录音太短，请点击麦克风后正常说话，说完再点一次结束', false);
             return;
         }
-        console.log('【语音】录音结束：', mime, blob.size, '字节，上传识别中…');
+        console.log('【语音】录音结束：', seconds.toFixed(1), '秒，', rate, 'Hz，合成 WAV 上传识别中…');
 
-        var ext = mime.indexOf('mp4') > -1 ? 'mp4' : (mime.indexOf('ogg') > -1 ? 'ogg' : 'webm');
+        var blob = zlToWavBlob(merged, rate);
         var fd = new FormData();
-        fd.append('file', blob, 'voice.' + ext);
+        fd.append('file', blob, 'voice.wav');
 
         fetch(ZL_API_BASE + '/api/ai/asr', { method: 'POST', body: fd })
             .then(function (resp) { return resp.json(); })
             .then(function (r) {
                 console.log('【语音识别响应】', r);
-                if (r.code !== 0 || !r.data || !r.data.text) {
+                if (r.code !== 0 || !r.data) {
                     console.error('【语音识别失败】', r.msg);
-                    zlAppendMessage('assistant', '⚠️ 语音识别失败：' + (r.msg || '未识别到内容，请重试'), false);
+                    zlAppendMessage('assistant', '⚠️ 语音识别失败：' + (r.msg || '请重试'), false);
                     return;
                 }
-                var text = r.data.text.trim();
+                var text = (r.data.text || '').trim();
                 if (!text) {
-                    zlAppendMessage('assistant', '⚠️ 没有识别到语音内容，请靠近麦克风再说一次', false);
+                    zlAppendMessage('assistant', '⚠️ 没有识别到语音内容，请靠近麦克风、确认浏览器选对了麦克风设备后再说一次', false);
                     return;
                 }
                 console.log('【语音识别】识别文字：', text);
