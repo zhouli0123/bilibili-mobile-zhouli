@@ -474,14 +474,15 @@
         zlVoice.chunks.forEach(function (c) { merged.set(c, off); off += c.length; });
         zlVoice.chunks = [];
         var seconds = total / rate;
-        console.log('【语音】录音结束：', seconds.toFixed(1), '秒，最大音量(RMS)：', zlVoice.maxLevel.toFixed(4));
+        var maxLevel = zlVoice.maxLevel;
         zlVoice.maxLevel = 0;
+        console.log('【语音】录音结束：', seconds.toFixed(1), '秒，最大音量(RMS)：', maxLevel.toFixed(4));
         if (seconds < 1) {
             console.log('【语音】录音太短，已忽略');
             zlAppendMessage('assistant', '⚠️ 录音太短，请点击麦克风后正常说话，说完再点一次结束', false);
             return;
         }
-        if (zlVoice.maxLevel < 0.005) {
+        if (maxLevel < 0.005) {
             // 采到的声音接近静音：基本可判定为选错输入设备或设备音量为0
             console.warn('【语音】麦克风采集的声音接近静音，很可能是浏览器选错了输入设备');
             if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
