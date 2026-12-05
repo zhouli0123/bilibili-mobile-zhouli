@@ -11,6 +11,7 @@
 - 会话管理：新建、重命名（双击会话名）、删除（级联删除消息）、历史消息回放
 - 上下文压缩：历史消息超出 Token 预算（3000）时，早期消息自动压缩为摘要写入会话表，后续请求以「摘要 + 最近原文」组装上下文
 - 语音提问（自选扩展）：点输入框旁麦克风开始录音（最长 30 秒），录音经后端转发硅基流动 SenseVoiceSmall 语音识别，识别文字自动填入输入框并发送
+- 图片识别找同款（自选扩展）：点输入框旁图片按钮上传图片（≤5MB），后端转发硅基流动视觉模型 Qwen3-VL 识别内容与出处，给出可点击的B站搜索同款关键词链接
 - 流式输出（SSE）：`POST /api/ai/chat/stream` 逐字转发模型增量，前端 ReadableStream 逐字渲染，回复更即时
 - Token 用量统计：每轮回复展示「本次消耗 X tokens · 会话累计 Y tokens」（真实用量来自模型 usage，会话累计为 zl_message.zl_tokens 求和）
 - 超时控制：大模型请求 60 秒超时（AbortSignal.timeout），超时返回明确错误码 5002
@@ -89,6 +90,7 @@ npm start
 | LLM_BASE_URL | 默认 https://api.siliconflow.cn/v1 |
 | LLM_MODEL | 默认 deepseek-ai/DeepSeek-V4-Flash |
 | LLM_ASR_MODEL | 语音识别模型，默认 FunAudioLLM/SenseVoiceSmall |
+| LLM_VLM_MODEL | 视觉识别模型，默认 Qwen/Qwen3-VL-8B-Instruct |
 | PORT | 后端端口，固定 8532 |
 
 ## 安全说明

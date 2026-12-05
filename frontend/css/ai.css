@@ -230,6 +230,31 @@
     opacity: 0.6;
 }
 
+/* ===== 图片上传按钮（与麦克风按钮同款风格） ===== */
+.zhouli-ai-img-btn {
+    height: 40px;
+    width: 44px;
+    border-radius: 20px;
+    background-color: var(--bg-gray);
+    color: var(--text-regular);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.zhouli-ai-img-btn:active {
+    transform: scale(0.94);
+}
+
+/* 用户上传的图片缩略图 */
+.zhouli-ai-upimg {
+    display: block;
+    max-width: 180px;
+    max-height: 180px;
+    border-radius: 8px;
+}
+
 /* ===== 语音提问麦克风按钮 ===== */
 .zhouli-ai-mic-btn {
     height: 40px;

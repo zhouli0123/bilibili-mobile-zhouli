@@ -8,6 +8,7 @@ const ctrl = require('../controllers/zl_aiController');
 
 router.post('/chat', ctrl.zlChat);              // 非流式对话
 router.post('/chat/stream', ctrl.zlChatStream); // SSE 流式对话
-router.post('/asr', ctrl.zlUpload.single('file'), ctrl.zlAsr); // 语音识别（录音转文字）
+router.post('/asr', ctrl.zlUpload.single('file'), ctrl.zlAsr);     // 语音识别（录音转文字）
+router.post('/vision', ctrl.zlUpload.single('file'), ctrl.zlVision); // 图像识别（图片找同款）
 
 module.exports = router;

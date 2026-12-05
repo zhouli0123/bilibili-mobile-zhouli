@@ -133,3 +133,16 @@
 2026-12-05 | 接口 12 补充说明 | 修改时间：2026-12-05
 
 > 前端录音格式调整：原 MediaRecorder 产生的 webm/opus 被语音识别服务解码不完整（识别成"Yeah."），已改为 Web Audio API 直接采集 PCM 并在前端合成 16kHz 单声道 16-bit WAV 上传（字段仍为 file，文件名 voice.wav，Content-Type audio/wav）。实测 SAPI 合成中文 WAV 识别准确；静音返回 { text: "" }，前端给出可见提示。
+
+2026-12-05 | 第四批接口（新增 1 个：图像识别） | 修改时间：2026-12-05
+
+## 13. 图像识别·图片找同款（新增，自选扩展：图像识别）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/ai/vision |
+| HTTP 方法 | POST |
+| 请求格式 | multipart/form-data，字段 `file` = 图片文件（jpg/png/gif/webp，上限 10MB），可选字段 `sessionId` |
+| 请求示例 | 前端 `fd.append('file', file); fd.append('sessionId', id)` |
+| 响应示例 | `{ "code": 0, "msg": "ok", "data": { "reply": "**识别结果**：动画《凡人修仙传》...\\n**可能出处**：...\\n**去B站搜同款**：\\n- 凡人修仙传 慕兰之战\\n- ...", "usage": { "prompt_tokens": 312, "completion_tokens": 107, "total_tokens": 419 } } }` |
+| 说明 | 图片转 base64 dataURL 后转发硅基流动 chat/completions（视觉模型 Qwen/Qwen3-VL-8B-Instruct，.env 可用 LLM_VLM_MODEL 覆盖）；模型按约定输出「识别结果/可能出处/去B站搜同款」结构，关键词为纯文本，由前端 encodeURIComponent 生成 search.bilibili.com 搜索链接（避免模型自行编码出错）；传 sessionId 时用户消息以「[图片识别请求]」占位落库、识别结果落库，支持会话回放。错误码：4003 未收到文件 / 5002 超时 / 5004 识别失败。实测：hot1.jpg → 正确识别《凡人修仙传》并生成可点击搜索链接；浏览器端到端上传通过 |

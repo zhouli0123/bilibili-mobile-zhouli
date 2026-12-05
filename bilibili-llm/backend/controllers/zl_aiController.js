@@ -4,7 +4,8 @@
  * controllers/zl_aiController.js - AI 聊天核心控制器
  * 实现：消息落库 / 多轮上下文组装 / Token 预算控制与历史压缩 /
  *       SSE 流式输出 / Token 用量统计 / 60 秒请求超时控制 /
- *       语音识别（录音转文字，转发硅基流动 SenseVoiceSmall）/ 控制台留证
+ *       语音识别（录音转文字，转发硅基流动 SenseVoiceSmall）/
+ *       图像识别（上传图片找同款，转发硅基流动 Qwen3-VL）/ 控制台留证
  */
 const { zlPool } = require('../config/zl_db');
 const multer = require('multer');
@@ -358,4 +359,76 @@ async function zlAsr(req, res) {
   }
 }
 
-module.exports = { zlChat, zlChatStream, zlAsr, zlUpload, zlEstimateTokens };
+// POST /api/ai/vision 图像识别（multipart/form-data：file = 图片文件, sessionId 可选）
+// 后端将图片转 base64 转发硅基流动视觉模型，识别内容/出处并给出B站搜索同款关键词，消息落库
+async function zlVision(req, res) {
+  try {
+    if (!req.file || !req.file.buffer || !req.file.buffer.length) {
+      return res.json({ code: 4003, msg: '参数缺失：未收到图片文件（字段名 file）', data: null });
+    }
+    const sessionId = req.body && req.body.sessionId ? Number(req.body.sessionId) : null;
+    const mime = req.file.mimetype || 'image/jpeg';
+    const dataUrl = 'data:' + mime + ';base64,' + req.file.buffer.toString('base64');
+    const model = process.env.LLM_VLM_MODEL || 'Qwen/Qwen3-VL-8B-Instruct';
+    console.log('【图像识别】收到图片：', req.file.originalname, mime, req.file.buffer.length, '字节，模型：', model, '会话：', sessionId);
+
+    const messages = [
+      {
+        role: 'system',
+        content: [
+          '你是哔哩哔哩的图片识别助手「小哔」。用户上传一张图片，想找同款的B站视频或图片。',
+          '请用 Markdown 回复，结构如下：',
+          '**识别结果**：一句话描述图片内容（不超过50字）',
+          '**可能出处**：作品名/人物/场景（不确定时必须说明可能不准确，禁止编造具体信息）',
+          '**去B站搜同款**：给出3个最适合的搜索关键词，每行一个，用 Markdown 无序列表格式（- 关键词），只写纯文本关键词，不要自己拼接或编码URL，前端会自动生成搜索链接',
+          '全程简体中文，总字数不超过200字。'
+        ].join('\n')
+      },
+      {
+        role: 'user',
+        content: [
+          { type: 'image_url', image_url: { url: dataUrl } },
+          { type: 'text', text: '请识别这张图片，并帮我去B站找同款视频' }
+        ]
+      }
+    ];
+    console.log('【图像识别】请求体（模型）：', JSON.stringify([{ role: 'system', content: '(system 提示词共6行省略)' }, { role: 'user', content: '[图片 base64 + 指令文本]' }]));
+
+    const resp = await fetch(process.env.LLM_BASE_URL + '/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + process.env.LLM_API_KEY
+      },
+      body: JSON.stringify({ model, messages, stream: false }),
+      signal: AbortSignal.timeout(LLM_TIMEOUT)
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data.choices || !data.choices[0]) {
+      throw new Error('视觉模型返回异常：' + JSON.stringify(data).slice(0, 300));
+    }
+    const reply = data.choices[0].message.content;
+    console.log('【图像识别】模型返回：', reply);
+    console.log('【图像识别】Token 用量：', data.usage);
+
+    // 会话消息落库：用户消息以占位文本记录（回放时显示 [图片识别请求]），助手消息存识别结果
+    if (sessionId) {
+      await zlPool.query(
+        'INSERT INTO zl_message (zl_session_id, zl_role, zl_content, zl_tokens) VALUES (?,?,?,?)',
+        [sessionId, 'user', '[图片识别请求]', zlEstimateTokens('[图片识别请求]')]
+      );
+      const completionTokens = data.usage ? data.usage.completion_tokens : zlEstimateTokens(reply);
+      await zlSaveReply(sessionId, reply, completionTokens);
+    }
+
+    res.json({ code: 0, msg: 'ok', data: { reply, usage: data.usage || null } });
+  } catch (e) {
+    console.error('图像识别失败：', e.message);
+    if (e.name === 'TimeoutError' || e.name === 'AbortError') {
+      return res.json({ code: 5002, msg: '图像识别请求超时（' + LLM_TIMEOUT / 1000 + ' 秒），请稍后重试', data: null });
+    }
+    res.json({ code: 5004, msg: '图像识别失败：' + e.message, data: null });
+  }
+}
+
+module.exports = { zlChat, zlChatStream, zlAsr, zlVision, zlUpload, zlEstimateTokens };

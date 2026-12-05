@@ -3,7 +3,8 @@
  * 时间：2026-12-05 | 大模型：GLM-5.3-Flash
  * js/zl_ai.js - AI 聊天页交互逻辑（手机端B站风格，原生 JavaScript）
  * 功能：会话抽屉/新建/重命名/删除、历史回放、SSE 流式逐字渲染、
- *       Token 用量统计显示、语音提问（Web Audio 采集 PCM 合成 16kHz WAV → 语音识别 → 自动发送）、加载状态、中断、控制台留证
+ *       Token 用量统计显示、语音提问（Web Audio 采集 PCM 合成 16kHz WAV → 语音识别 → 自动发送）、
+ *       图片识别（上传图片找同款B站视频）、加载状态、中断、控制台留证
  */
 (function () {
     'use strict';
@@ -22,6 +23,8 @@
     var zlInputBox = document.getElementById('zlInputBox');
     var zlBtnSend = document.getElementById('zlBtnSend');
     var zlBtnMic = document.getElementById('zlBtnMic');
+    var zlBtnImg = document.getElementById('zlBtnImg');
+    var zlFileImg = document.getElementById('zlFileImg');
     var zlSheet = document.getElementById('zlSheet');
     var zlSheetMask = document.getElementById('zlSheetMask');
 
@@ -548,6 +551,115 @@
     });
 
     zlBtnMic.addEventListener('click', zlMicClick);
+
+    // ===== 图片识别：选择图片 → 显示缩略图 → POST /api/ai/vision → 渲染识别结果与B站搜索链接 =====
+    zlBtnImg.addEventListener('click', function () {
+        if (zlState.sending) return;
+        zlFileImg.value = '';
+        zlFileImg.click();
+    });
+
+    zlFileImg.addEventListener('change', function () {
+        var file = zlFileImg.files && zlFileImg.files[0];
+        if (!file) return;
+        if (file.type.indexOf('image/') !== 0) {
+            zlAppendMessage('assistant', '⚠️ 请选择图片文件（支持 jpg / png / gif / webp）', false);
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            zlAppendMessage('assistant', '⚠️ 图片超过 5MB，请压缩后再上传', false);
+            return;
+        }
+        zlSendImage(file);
+    });
+
+    function zlSendImage(file) {
+        if (!zlState.sessionId) {
+            // 未选会话则自动新建
+            zlRequest('/api/zl_sessions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({})
+            }).then(function (r) {
+                if (r.code !== 0) return;
+                zlState.sessionId = r.data.zl_id;
+                zlDoSendImage(file);
+            });
+        } else {
+            zlDoSendImage(file);
+        }
+    }
+
+    // 将识别回复中「去B站搜同款」后的关键词列表转为可点击的B站搜索链接（前端编码，保证URL正确）
+    function zlFixSearchLinks(md) {
+        var marker = '去B站搜同款';
+        var idx = md.indexOf(marker);
+        if (idx === -1) return md;
+        var head = md.slice(0, idx + marker.length);
+        var tail = md.slice(idx + marker.length);
+        tail = tail.replace(/^\s*[-*]\s*(.+)$/gm, function (whole, kw) {
+            kw = kw.trim().replace(/[*`]/g, '');
+            if (!kw || /\]\(http/.test(kw)) return whole; // 已是链接格式则不动
+            return '- [' + kw + '](https://search.bilibili.com/all?keyword=' + encodeURIComponent(kw) + ')';
+        });
+        return head + tail;
+    }
+
+    function zlDoSendImage(file) {
+        if (zlState.sending) return;
+        zlState.sending = true;
+        zlBtnSend.textContent = '识别中';
+        zlBtnSend.classList.add('zhouli-stop-mode');
+
+        // 用户消息：图片缩略图气泡
+        zlShowEmptyTip(false);
+        var row = document.createElement('div');
+        row.className = 'zhouli-ai-row zhouli-user';
+        var avatar = document.createElement('div');
+        avatar.className = 'zhouli-ai-avatar';
+        avatar.textContent = '我';
+        var bubble = document.createElement('div');
+        bubble.className = 'zhouli-ai-bubble';
+        var img = document.createElement('img');
+        img.className = 'zhouli-ai-upimg';
+        img.alt = '上传的图片';
+        img.src = URL.createObjectURL(file);
+        bubble.appendChild(img);
+        row.appendChild(avatar);
+        row.appendChild(bubble);
+        zlMsgList.appendChild(row);
+        zlMsgList.scrollTop = zlMsgList.scrollHeight;
+
+        var pending = zlAppendMessage('assistant', '', true);
+
+        var fd = new FormData();
+        fd.append('file', file);
+        fd.append('sessionId', zlState.sessionId);
+        console.log('【前端请求】/api/ai/vision 图片上传：', file.name, file.size, '字节');
+
+        fetch(ZL_API_BASE + '/api/ai/vision', { method: 'POST', body: fd })
+            .then(function (resp) { return resp.json(); })
+            .then(function (r) {
+                console.log('【前端响应】/api/ai/vision', r);
+                pending.row.parentNode.removeChild(pending.row);
+                if (r.code === 0) {
+                    zlAppendMessage('assistant', zlFixSearchLinks(r.data.reply), false);
+                } else {
+                    console.error('【图像识别失败】', r.msg);
+                    zlAppendMessage('assistant', '⚠️ 图片识别失败：' + r.msg, false);
+                }
+            })
+            .catch(function (err) {
+                console.error('【网络错误】/api/ai/vision', err);
+                pending.row.parentNode.removeChild(pending.row);
+                zlAppendMessage('assistant', '⚠️ 图片识别请求失败，请确认后端已启动（npm start）', false);
+            })
+            .finally(function () {
+                zlState.sending = false;
+                zlBtnSend.textContent = '发送';
+                zlBtnSend.classList.remove('zhouli-stop-mode');
+            });
+    }
 
     document.getElementById('zlBtnSheet').addEventListener('click', zlOpenSheet);
     document.getElementById('zlBtnSheetClose').addEventListener('click', zlCloseSheet);

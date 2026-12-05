@@ -69,6 +69,14 @@
     <div class="zhouli-ai-input-area">
         <div class="zhouli-ai-input-row">
             <textarea class="zhouli-ai-input-box" id="zlInputBox" placeholder="输入消息，向小哔提问…" rows="1"></textarea>
+            <button class="zhouli-ai-img-btn" id="zlBtnImg" aria-label="上传图片找同款">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <path d="M21 15l-5-5L5 21"></path>
+                </svg>
+            </button>
+            <input type="file" id="zlFileImg" accept="image/*" hidden>
             <button class="zhouli-ai-mic-btn" id="zlBtnMic" aria-label="语音提问">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
