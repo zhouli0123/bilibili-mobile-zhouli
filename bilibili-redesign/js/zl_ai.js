@@ -341,7 +341,7 @@
 
     // ===== 语音提问：Web Audio 采集 PCM 合成 16kHz WAV → POST /api/ai/asr 识别 → 填入输入框并自动发送 =====
     // 说明：不用 MediaRecorder 的 webm/opus，部分语音识别服务对 webm 容器解码不完整导致识别失败，WAV 格式识别准确
-    var zlVoice = { ctx: null, stream: null, source: null, processor: null, chunks: [], sampleCount: 0, rate: 0, timer: null, seconds: 0 };
+    var zlVoice = { ctx: null, stream: null, source: null, processor: null, chunks: [], sampleCount: 0, rate: 0, timer: null, seconds: 0, maxLevel: 0 };
     var ZL_VOICE_MAX = 30;    // 单段录音上限（秒）
     var ZL_VOICE_RATE = 16000; // 目标采样率（16kHz 单声道，SenseVoiceSmall 推荐）
 
@@ -356,13 +356,24 @@
             zlAppendMessage('assistant', '⚠️ 当前浏览器不支持录音，请使用 Chrome / Edge 浏览器', false);
             return;
         }
-        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        // 关闭浏览器自带降噪/回声处理，保证原始人声送识别
+        navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+        }).then(function (stream) {
             zlVoice.stream = stream;
             zlVoice.ctx = new AudioContext();
             zlVoice.rate = zlVoice.ctx.sampleRate;
             zlVoice.chunks = [];
             zlVoice.sampleCount = 0;
+            zlVoice.maxLevel = 0;
             var maxSamples = ZL_VOICE_RATE * ZL_VOICE_MAX;
+
+            // 打印当前使用的麦克风设备名，方便排查选错设备
+            var track = stream.getAudioTracks()[0];
+            console.log('【语音】当前使用的麦克风设备：', track ? track.label : '(未知)');
+            if (track && track.getSettings && track.getSettings().deviceId) {
+                console.log('【语音】设备 deviceId：', track.getSettings().deviceId);
+            }
 
             zlVoice.source = zlVoice.ctx.createMediaStreamSource(stream);
             zlVoice.processor = zlVoice.ctx.createScriptProcessor(4096, 1, 1);
@@ -370,6 +381,12 @@
                 var data = e.inputBuffer.getChannelData(0);
                 zlVoice.chunks.push(new Float32Array(data));
                 zlVoice.sampleCount += data.length;
+                // 实时计算音量（RMS），驱动麦克风按钮缩放，直观显示是否采到声音
+                var sum = 0;
+                for (var i = 0; i < data.length; i++) sum += data[i] * data[i];
+                var rms = Math.sqrt(sum / data.length);
+                if (rms > zlVoice.maxLevel) zlVoice.maxLevel = rms;
+                zlBtnMic.style.transform = 'scale(' + (1 + Math.min(rms * 8, 0.35)) + ')';
                 if (zlVoice.sampleCount >= maxSamples) zlVoiceStop();
             };
             zlVoice.source.connect(zlVoice.processor);
@@ -377,7 +394,7 @@
 
             zlVoice.seconds = 0;
             zlBtnMic.classList.add('zhouli-rec');
-            zlInputBox.placeholder = '正在录音… 再次点击麦克风结束（最长 ' + ZL_VOICE_MAX + ' 秒）';
+            zlInputBox.placeholder = '正在录音… 对着麦克风说话，按钮会随音量变大；说完再点一次结束';
             console.log('【语音】开始录音，采样率', zlVoice.rate, 'Hz，最长', ZL_VOICE_MAX, '秒');
             zlVoice.timer = setInterval(function () {
                 zlVoice.seconds++;
@@ -394,6 +411,7 @@
             clearInterval(zlVoice.timer);
             zlVoice.timer = null;
         }
+        zlBtnMic.style.transform = '';
         if (zlVoice.processor) {
             try {
                 zlVoice.processor.disconnect();
@@ -456,9 +474,25 @@
         zlVoice.chunks.forEach(function (c) { merged.set(c, off); off += c.length; });
         zlVoice.chunks = [];
         var seconds = total / rate;
+        console.log('【语音】录音结束：', seconds.toFixed(1), '秒，最大音量(RMS)：', zlVoice.maxLevel.toFixed(4));
+        zlVoice.maxLevel = 0;
         if (seconds < 1) {
-            console.log('【语音】录音太短（', seconds.toFixed(1), '秒），已忽略');
+            console.log('【语音】录音太短，已忽略');
             zlAppendMessage('assistant', '⚠️ 录音太短，请点击麦克风后正常说话，说完再点一次结束', false);
+            return;
+        }
+        if (zlVoice.maxLevel < 0.005) {
+            // 采到的声音接近静音：基本可判定为选错输入设备或设备音量为0
+            console.warn('【语音】麦克风采集的声音接近静音，很可能是浏览器选错了输入设备');
+            if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
+                navigator.mediaDevices.enumerateDevices().then(function (devs) {
+                    console.log('【语音】本机全部音频输入设备：');
+                    devs.forEach(function (d) {
+                        if (d.kind === 'audioinput') console.log('  -', d.label || '(未授权设备)', d.deviceId);
+                    });
+                });
+            }
+            zlAppendMessage('assistant', '⚠️ 麦克风没有采集到声音（音量接近0）。请检查：<br>1. 地址栏输入 chrome://settings/content/microphone 选择正确的麦克风<br>2. Windows「声音设置 → 输入」中选对设备且音量不为0<br>3. 笔记本若有外接耳机，试试拔掉后重录', false);
             return;
         }
         console.log('【语音】录音结束：', seconds.toFixed(1), '秒，', rate, 'Hz，合成 WAV 上传识别中…');
