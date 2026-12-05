@@ -1,0 +1,5 @@
+# Netlify 部署配置：静态站点位于 frontend/ 目录（手机端B站整站 + AI 聊天页）
+# 注意：AI 对话/语音/图片识别需要 Node.js 后端（bilibili-llm/backend），
+# Netlify 仅托管静态页面，线上 AI 功能需本地启动后端配合使用。
+[build]
+  publish = "frontend"
