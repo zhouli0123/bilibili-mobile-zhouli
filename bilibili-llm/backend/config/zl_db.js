@@ -12,7 +12,8 @@ const zlPool = mysql.createPool({
   database: process.env.DB_NAME || 'zl_bilibili_llm',
   waitForConnections: true,
   connectionLimit: 10,
-  charset: 'utf8mb4'
+  charset: 'utf8mb4',
+  allowPublicKeyRetrieval: true // 本地 MySQL8 caching_sha2_password 认证需要
 });
 
 // 初始化：建库、建表，表为空时插入种子测试数据
@@ -21,7 +22,8 @@ async function zlInit() {
   const boot = await mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',
     user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '123456'
+    password: process.env.DB_PASSWORD || '123456',
+    allowPublicKeyRetrieval: true
   });
   await boot.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci`);
   await boot.end();
