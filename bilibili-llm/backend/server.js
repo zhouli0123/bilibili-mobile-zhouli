@@ -22,8 +22,8 @@ app.use((req, res, next) => {
   next();
 });
 
-// 托管三级项目 bilibili-redesign 静态页面（手机端B站整站，含 AI 聊天页 ai.html）
-app.use(express.static(path.join(__dirname, '..', '..', 'bilibili-redesign')));
+// 托管 frontend/ 静态页面（指导书约定的前端目录，即三级项目手机端B站整站，含 AI 聊天页 ai.html）
+app.use(express.static(path.join(__dirname, '..', '..', 'frontend')));
 
 // 健康检查
 app.get('/api/zl_hello', (req, res) => {

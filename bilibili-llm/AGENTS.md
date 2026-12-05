@@ -1,13 +1,14 @@
 # AGENTS.md
 
 ## 项目结构与技术栈
-- 前端：三级项目 bilibili-redesign 目录（与 backend 同级，位于 24001010532-周丽/ 下）
+- 前端：frontend/ 目录（与 backend 同级，位于 24001010532-周丽/ 下；由原三级项目
+  bilibili-redesign 改名而来，即手机端B站整站）
   - 原生 HTML、CSS、JavaScript，禁止使用任何第三方库、框架、CDN 链接
   - AI 聊天页：ai.html + css/ai.css + js/zl_ai.js + js/zl_markdown.js
-  - 样式类名沿用该项目的 zhouli- 前缀；JS 标识符使用 zl_ 前缀
+  - 样式类名沿用 zhouli- 前缀；JS 标识符使用 zl_ 前缀
 - 后端：backend/ 目录，Node.js + Express，RESTful+MVC 风格，
-  所有接口以 /api/ 为前缀，端口固定为 8532。使用 express.static 托管
-  bilibili-redesign 静态资源目录（server.js 中 path.join(__dirname, '..', '..', 'bilibili-redesign')）。
+  所有接口以 /api/ 为前缀，端口固定为 8532（8+学号后三位）。使用 express.static 托管
+  frontend 静态资源目录（server.js 中 path.join(__dirname, '..', '..', 'frontend')）。
 - 后端通过 cors 中间件开放全部跨域访问，本配置仅用于课程作业。
 - 后端依赖安装：预先将 npm 源切换为国内镜像：
   npm config set registry https://registry.npmmirror.com
@@ -38,4 +39,4 @@
 ## 前端约定
 - 服务器返回的数据和错误信息输出到浏览器控制台（console.log / console.error）
 - file:// 直接打开页面时，前端自动将接口适配为后端绝对地址 http://localhost:8532
-- 新建 HTML 页面后，在 bilibili-redesign/index.html 中追加超链接入口（如悬浮按钮/服务网格），任意页面之间跳转不超过两次点击
+- 新建 HTML 页面后，在 frontend/index.html 中追加超链接入口（如悬浮按钮/服务网格），任意页面之间跳转不超过两次点击

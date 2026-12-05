@@ -28,11 +28,11 @@
 
 ## 目录结构
 
-前端即三级项目 bilibili-redesign（手机端B站整站），由后端 express.static 托管：
+前端为 frontend/ 目录（即三级项目手机端B站整站，按指导书约定命名），由后端 express.static 托管：
 
 ```
 24001010532-周丽/
-├─ bilibili-redesign/        前端（手机端B站整站）
+├─ frontend/                 前端（手机端B站整站，指导书约定的 frontend/ 目录）
 │  ├─ index.html             首页（含 AI 悬浮入口）
 │  ├─ hot.html               热门页
 │  ├─ personal.html          我的页（我的服务含 AI 助手入口）
@@ -45,7 +45,7 @@
 │  │  └─ zl_ai.js            AI 聊天交互逻辑
 │  └─ images/                页面图片资源
 └─ bilibili-llm/backend/     后端（Node.js + Express）
-   ├─ server.js              入口（托管 bilibili-redesign 静态资源）
+   ├─ server.js              入口（托管 frontend 静态资源）
    ├─ config/zl_db.js        MySQL 连接池 + 建库建表 + 种子数据
    ├─ routes/                路由层
    ├─ controllers/           控制器层（MVC）
