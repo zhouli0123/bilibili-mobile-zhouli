@@ -3,9 +3,17 @@
  * 时间：2026-12-05 | 大模型：GLM-5.3-Flash
  * controllers/zl_aiController.js - AI 聊天核心控制器
  * 实现：消息落库 / 多轮上下文组装 / Token 预算控制与历史压缩 /
- *       SSE 流式输出 / Token 用量统计 / 60 秒请求超时控制 / 控制台留证
+ *       SSE 流式输出 / Token 用量统计 / 60 秒请求超时控制 /
+ *       语音识别（录音转文字，转发硅基流动 SenseVoiceSmall）/ 控制台留证
  */
 const { zlPool } = require('../config/zl_db');
+const multer = require('multer');
+
+// 语音上传仅入内存（单文件，字段名 file，上限 10MB）
+const zlUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 10 * 1024 * 1024 }
+});
 
 // 系统提示词（角色设定 + 任务约束 + 输出格式）
 const zlSystemPrompt = [
@@ -313,4 +321,41 @@ async function zlChatStream(req, res) {
   }
 }
 
-module.exports = { zlChat, zlChatStream, zlEstimateTokens };
+// POST /api/ai/asr 语音识别（multipart/form-data：file = 录音文件）
+// 后端转发硅基流动 /audio/transcriptions（SenseVoiceSmall），API Key 不出服务端
+async function zlAsr(req, res) {
+  try {
+    if (!req.file || !req.file.buffer || !req.file.buffer.length) {
+      return res.json({ code: 4003, msg: '参数缺失：未收到录音文件（字段名 file）', data: null });
+    }
+    const model = process.env.LLM_ASR_MODEL || 'FunAudioLLM/SenseVoiceSmall';
+    console.log('【语音识别】收到录音：', req.file.originalname, req.file.mimetype, req.file.buffer.length, '字节，模型：', model);
+
+    // 用 Node 内置 FormData/Blob 组装 multipart 转发
+    const fd = new FormData();
+    fd.append('file', new Blob([req.file.buffer], { type: req.file.mimetype || 'audio/webm' }), req.file.originalname || 'voice.webm');
+    fd.append('model', model);
+
+    const resp = await fetch(process.env.LLM_BASE_URL + '/audio/transcriptions', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + process.env.LLM_API_KEY },
+      body: fd,
+      signal: AbortSignal.timeout(LLM_TIMEOUT)
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      throw new Error('语音识别接口返回异常：' + JSON.stringify(data).slice(0, 300));
+    }
+    const text = (data.text || '').trim();
+    console.log('【语音识别】结果：', text);
+    res.json({ code: 0, msg: 'ok', data: { text } });
+  } catch (e) {
+    console.error('语音识别失败：', e.message);
+    if (e.name === 'TimeoutError' || e.name === 'AbortError') {
+      return res.json({ code: 5002, msg: '语音识别请求超时（' + LLM_TIMEOUT / 1000 + ' 秒），请稍后重试', data: null });
+    }
+    res.json({ code: 5003, msg: '语音识别失败：' + e.message, data: null });
+  }
+}
+
+module.exports = { zlChat, zlChatStream, zlAsr, zlUpload, zlEstimateTokens };

@@ -81,44 +81,4 @@ async function zlMessages(req, res) {
   }
 }
 
-// GET /api/zl_sessions/:id/export 导出会话为格式化文本
-async function zlExport(req, res) {
-  try {
-    const id = Number(req.params.id);
-    if (!id) return res.json({ code: 4001, msg: '参数缺失：id 不能为空', data: null });
-
-    const [sessions] = await zlPool.query('SELECT zl_id, zl_title, zl_created_at FROM zl_session WHERE zl_id=?', [id]);
-    if (!sessions.length) {
-      return res.json({ code: 4002, msg: '会话不存在：' + id, data: null });
-    }
-    const session = sessions[0];
-
-    const [msgs] = await zlPool.query(
-      'SELECT zl_role, zl_content, zl_tokens, zl_created_at FROM zl_message WHERE zl_session_id=? ORDER BY zl_id ASC',
-      [id]
-    );
-
-    const lines = [
-      '会话标题：' + session.zl_title,
-      '导出时间：' + new Date().toLocaleString('zh-CN'),
-      '消息数量：' + msgs.length + ' 条',
-      '累计 Token：' + msgs.reduce((s, m) => s + (m.zl_tokens || 0), 0),
-      '========================================',
-      ''
-    ];
-    msgs.forEach(m => {
-      lines.push('【' + (m.zl_role === 'user' ? '用户' : '小哔') + '】 ' + new Date(m.zl_created_at).toLocaleString('zh-CN'));
-      lines.push(m.zl_content);
-      lines.push('');
-    });
-    const content = lines.join('\n');
-
-    console.log('导出会话：', id, '共', msgs.length, '条消息');
-    res.json({ code: 0, msg: 'ok', data: { title: session.zl_title, content } });
-  } catch (e) {
-    console.error('导出会话失败：', e.message);
-    res.json({ code: 5007, msg: '导出会话失败：' + e.message, data: null });
-  }
-}
-
-module.exports = { zlList, zlCreate, zlRename, zlRemove, zlMessages, zlExport };
+module.exports = { zlList, zlCreate, zlRename, zlRemove, zlMessages };

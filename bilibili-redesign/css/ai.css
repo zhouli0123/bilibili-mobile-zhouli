@@ -230,6 +230,41 @@
     opacity: 0.6;
 }
 
+/* ===== 语音提问麦克风按钮 ===== */
+.zhouli-ai-mic-btn {
+    height: 40px;
+    width: 44px;
+    border-radius: 20px;
+    background-color: var(--bg-gray);
+    color: var(--text-regular);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.zhouli-ai-mic-btn:active {
+    transform: scale(0.94);
+}
+
+.zhouli-ai-mic-btn.zhouli-rec {
+    background-color: var(--bili-pink);
+    color: #fff;
+    animation: zhouliMicPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes zhouliMicPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(251, 114, 153, 0.45);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(251, 114, 153, 0);
+    }
+}
+
 .zhouli-ai-send-btn.zhouli-stop-mode {
     background-color: #fff;
     color: var(--text-regular);
@@ -338,7 +373,6 @@
 }
 
 .zhouli-ai-session-rename,
-.zhouli-ai-session-export,
 .zhouli-ai-session-del {
     flex-shrink: 0;
     width: 26px;
@@ -352,8 +386,7 @@
 }
 
 .zhouli-ai-session-del:hover,
-.zhouli-ai-session-rename:hover,
-.zhouli-ai-session-export:hover {
+.zhouli-ai-session-rename:hover {
     background-color: #f1f2f3;
     color: var(--bili-pink);
 }

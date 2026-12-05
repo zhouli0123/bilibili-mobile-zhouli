@@ -2,8 +2,8 @@
  * 姓名：周丽 | 学号：24001010532
  * 时间：2026-12-05 | 大模型：GLM-5.3-Flash
  * js/zl_ai.js - AI 聊天页交互逻辑（手机端B站风格，原生 JavaScript）
- * 功能：会话抽屉/新建/重命名/删除/导出、历史回放、SSE 流式逐字渲染、
- *       Token 用量统计显示、加载状态、中断、控制台留证
+ * 功能：会话抽屉/新建/重命名/删除、历史回放、SSE 流式逐字渲染、
+ *       Token 用量统计显示、语音提问（录音→语音识别→自动发送）、加载状态、中断、控制台留证
  */
 (function () {
     'use strict';
@@ -21,6 +21,7 @@
     var zlSessionList = document.getElementById('zlSessionList');
     var zlInputBox = document.getElementById('zlInputBox');
     var zlBtnSend = document.getElementById('zlBtnSend');
+    var zlBtnMic = document.getElementById('zlBtnMic');
     var zlSheet = document.getElementById('zlSheet');
     var zlSheetMask = document.getElementById('zlSheetMask');
 
@@ -67,15 +68,6 @@
                 name.className = 'zhouli-ai-session-name';
                 name.textContent = s.zl_title;
 
-                var exportBtn = document.createElement('span');
-                exportBtn.className = 'zhouli-ai-session-export';
-                exportBtn.textContent = '⤓';
-                exportBtn.title = '导出会话';
-                exportBtn.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    zlExportSession(s.zl_id);
-                });
-
                 var rename = document.createElement('span');
                 rename.className = 'zhouli-ai-session-rename';
                 rename.textContent = '✎';
@@ -95,7 +87,6 @@
                 });
 
                 item.appendChild(name);
-                item.appendChild(exportBtn);
                 item.appendChild(rename);
                 item.appendChild(del);
                 item.addEventListener('click', function () {
@@ -142,22 +133,6 @@
                 zlClearMessages();
             }
             zlLoadSessions();
-        });
-    }
-
-    // 导出会话：拉取格式化文本，触发浏览器下载
-    function zlExportSession(id) {
-        zlRequest('/api/zl_sessions/' + id + '/export').then(function (r) {
-            if (r.code !== 0) return;
-            var blob = new Blob([r.data.content], { type: 'text/plain;charset=utf-8' });
-            var a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = r.data.title.replace(/[\\/:*?"<>|]/g, '_') + '.txt';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(a.href);
-            console.log('【会话导出】已下载：', a.download);
         });
     }
 
@@ -364,6 +339,101 @@
         if (zlState.abortCtrl) zlState.abortCtrl.abort();
     }
 
+    // ===== 语音提问：MediaRecorder 录音 → POST /api/ai/asr 识别 → 填入输入框并自动发送 =====
+    var zlVoice = { stream: null, recorder: null, chunks: [], timer: null, seconds: 0 };
+    var ZL_VOICE_MAX = 30; // 单段录音上限（秒），SenseVoiceSmall 支持时长内识别
+
+    function zlMicClick() {
+        // 录音中再次点击 = 结束录音
+        if (zlVoice.recorder) {
+            zlVoiceStop();
+            return;
+        }
+        if (zlState.sending) return;
+        if (!navigator.mediaDevices || !window.MediaRecorder) {
+            zlAppendMessage('assistant', '⚠️ 当前浏览器不支持录音，请使用 Chrome / Edge 浏览器', false);
+            return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+            zlVoice.stream = stream;
+            zlVoice.chunks = [];
+            zlVoice.recorder = new MediaRecorder(stream);
+            zlVoice.recorder.ondataavailable = function (e) {
+                if (e.data && e.data.size) zlVoice.chunks.push(e.data);
+            };
+            zlVoice.recorder.onstop = zlVoiceOnStop;
+            zlVoice.recorder.start();
+            zlVoice.seconds = 0;
+            zlBtnMic.classList.add('zhouli-rec');
+            zlInputBox.placeholder = '正在录音… 再次点击麦克风结束（最长 ' + ZL_VOICE_MAX + ' 秒）';
+            console.log('【语音】开始录音');
+            zlVoice.timer = setInterval(function () {
+                zlVoice.seconds++;
+                if (zlVoice.seconds >= ZL_VOICE_MAX) zlVoiceStop();
+            }, 1000);
+        }).catch(function (err) {
+            console.error('【语音】无法访问麦克风：', err);
+            zlAppendMessage('assistant', '⚠️ 无法访问麦克风，请在浏览器地址栏允许麦克风权限后重试', false);
+        });
+    }
+
+    function zlVoiceStop() {
+        if (zlVoice.timer) {
+            clearInterval(zlVoice.timer);
+            zlVoice.timer = null;
+        }
+        if (zlVoice.recorder && zlVoice.recorder.state !== 'inactive') {
+            zlVoice.recorder.stop();
+        }
+    }
+
+    function zlVoiceOnStop() {
+        var mime = zlVoice.recorder.mimeType || 'audio/webm';
+        zlVoice.recorder = null;
+        zlBtnMic.classList.remove('zhouli-rec');
+        zlInputBox.placeholder = '输入消息，向小哔提问…';
+        if (zlVoice.stream) {
+            zlVoice.stream.getTracks().forEach(function (t) { t.stop(); });
+            zlVoice.stream = null;
+        }
+        var blob = new Blob(zlVoice.chunks, { type: mime });
+        zlVoice.chunks = [];
+        if (blob.size < 2000) {
+            console.log('【语音】录音太短，已忽略');
+            return;
+        }
+        console.log('【语音】录音结束：', mime, blob.size, '字节，上传识别中…');
+
+        var ext = mime.indexOf('mp4') > -1 ? 'mp4' : (mime.indexOf('ogg') > -1 ? 'ogg' : 'webm');
+        var fd = new FormData();
+        fd.append('file', blob, 'voice.' + ext);
+
+        fetch(ZL_API_BASE + '/api/ai/asr', { method: 'POST', body: fd })
+            .then(function (resp) { return resp.json(); })
+            .then(function (r) {
+                console.log('【语音识别响应】', r);
+                if (r.code !== 0 || !r.data || !r.data.text) {
+                    console.error('【语音识别失败】', r.msg);
+                    zlAppendMessage('assistant', '⚠️ 语音识别失败：' + (r.msg || '未识别到内容，请重试'), false);
+                    return;
+                }
+                var text = r.data.text.trim();
+                if (!text) {
+                    zlAppendMessage('assistant', '⚠️ 没有识别到语音内容，请靠近麦克风再说一次', false);
+                    return;
+                }
+                console.log('【语音识别】识别文字：', text);
+                // 识别结果填入输入框并自动发送
+                zlInputBox.value = text;
+                zlAutoGrow();
+                zlSend();
+            })
+            .catch(function (err) {
+                console.error('【语音】识别请求异常：', err);
+                zlAppendMessage('assistant', '⚠️ 语音识别请求失败，请确认后端已启动（npm start）', false);
+            });
+    }
+
     // ===== 输入框自适应高度 + Enter 发送（Shift+Enter 换行） =====
     function zlAutoGrow() {
         zlInputBox.style.height = 'auto';
@@ -382,6 +452,8 @@
         if (zlState.sending) zlStop();
         else zlSend();
     });
+
+    zlBtnMic.addEventListener('click', zlMicClick);
 
     document.getElementById('zlBtnSheet').addEventListener('click', zlOpenSheet);
     document.getElementById('zlBtnSheetClose').addEventListener('click', zlCloseSheet);

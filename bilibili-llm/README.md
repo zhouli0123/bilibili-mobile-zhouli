@@ -10,9 +10,9 @@
 - 多轮对话：每轮请求自动携带最近 N 轮消息上下文
 - 会话管理：新建、重命名（双击会话名）、删除（级联删除消息）、历史消息回放
 - 上下文压缩：历史消息超出 Token 预算（3000）时，早期消息自动压缩为摘要写入会话表，后续请求以「摘要 + 最近原文」组装上下文
+- 语音提问（自选扩展）：点输入框旁麦克风开始录音（最长 30 秒），录音经后端转发硅基流动 SenseVoiceSmall 语音识别，识别文字自动填入输入框并发送
 - 流式输出（SSE）：`POST /api/ai/chat/stream` 逐字转发模型增量，前端 ReadableStream 逐字渲染，回复更即时
 - Token 用量统计：每轮回复展示「本次消耗 X tokens · 会话累计 Y tokens」（真实用量来自模型 usage，会话累计为 zl_message.zl_tokens 求和）
-- 会话导出：会话抽屉中点「⤓」将当前会话导出为格式化 txt 文件（标题 + 时间 + 角色 + 内容 + Token 累计）
 - 超时控制：大模型请求 60 秒超时（AbortSignal.timeout），超时返回明确错误码 5002
 - 中断支持：发送中点击「停止」可中断请求，已生成的部分内容前后端均保留落库
 - Markdown 渲染：AI 回复支持加粗、列表、代码块、行内代码、链接
@@ -88,6 +88,7 @@ npm start
 | LLM_API_KEY | 硅基流动 API Key（仅保存在服务端） |
 | LLM_BASE_URL | 默认 https://api.siliconflow.cn/v1 |
 | LLM_MODEL | 默认 deepseek-ai/DeepSeek-V4-Flash |
+| LLM_ASR_MODEL | 语音识别模型，默认 FunAudioLLM/SenseVoiceSmall |
 | PORT | 后端端口，固定 8532 |
 
 ## 安全说明

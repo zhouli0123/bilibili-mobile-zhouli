@@ -106,3 +106,26 @@
 | 请求参数 | 不变：`{ "sessionId": 1, "content": "你好小哔" }` |
 | 响应示例（修改后） | `{ "code": 0, "msg": "ok", "data": { "reply": "...", "usage": { "prompt_tokens": 251, "completion_tokens": 192, "total_tokens": 443 }, "totalTokens": 258, "contextCount": 4, "summaryUpdated": false, "budgetTokens": 92 } }` |
 | 说明 | 新增 usage（硅基流动返回的真实 Token 用量，缺失时回退估算值）与 totalTokens（会话累计）；助手消息落库的 zl_tokens 优先取 usage.completion_tokens；新增 60 秒请求超时控制（AbortSignal.timeout），超时返回 `{ "code": 5002, "msg": "大模型请求超时（60 秒）..." }`；错误码：4001 / 4002 / 5001 / 5002 |
+
+2026-12-05 | 移除接口 1 个 | 修改时间：2026-12-05
+
+## 11. 会话导出（已移除，接口下线）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/zl_sessions/:id/export |
+| HTTP 方法 | GET |
+| 状态 | 已下线：应用户要求取消会话导出功能，路由与控制器（zlExport）已从 routes/zl_session.js 与 controllers/zl_sessionController.js 中移除，前端导出按钮（⤓）同步删除 |
+
+2026-12-05 | 第三批接口（新增 1 个：语音识别） | 修改时间：2026-12-05
+
+## 12. 语音识别·录音转文字（新增，自选扩展：录音和语音识别）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/ai/asr |
+| HTTP 方法 | POST |
+| 请求格式 | multipart/form-data，字段 `file` = 录音文件（audio/wav、audio/webm、audio/ogg、audio/mp4 等，上限 10MB） |
+| 请求示例 | 前端 MediaRecorder 录音生成 Blob 后 `fd.append('file', blob, 'voice.webm')` 上传 |
+| 响应示例 | `{ "code": 0, "msg": "ok", "data": { "text": "问B站大会员有什么权益？" } }` |
+| 说明 | 后端用 multer 内存存储接收音频，再以 Node 内置 FormData/Blob 转发硅基流动 `POST /audio/transcriptions`（模型 FunAudioLLM/SenseVoiceSmall，.env 可用 LLM_ASR_MODEL 覆盖），返回识别文本；前端将文本填入输入框并自动发送给 AI。错误码：4003 未收到文件 / 5002 超时 / 5003 识别失败。实测：SAPI 合成中文 wav → 识别"问B站大会员有什么权益？"；浏览器真实录音端到端通过 |
