@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  姓名：周丽 | 学号：24001010532
+  时间：2026-12-07 | 大模型：GLM-5.3-Flash
+  admin/login.html 后台管理登录页（鉴权入口，未登录不可进入后台）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台登录 - 哔哩哔哩项目 | 学号：24001010532 周丽</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <style>
+    body { background: #1f2330; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .zl-admin-login {
+      width: 340px; background: #fff; border-radius: 14px; padding: 30px 26px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .zl-admin-login h1 { font-size: 18px; color: #18191c; margin-bottom: 6px; }
+    .zl-admin-login p { font-size: 12px; color: #9499a0; margin-bottom: 22px; }
+    .zl-field { display: flex; align-items: center; background: #f5f5f5; border-radius: 10px; padding: 0 14px; height: 44px; margin-bottom: 14px; }
+    .zl-field input { flex: 1; border: none; outline: none; background: transparent; font-size: 14px; }
+    .zl-error { color: #f25d87; font-size: 12px; margin: -6px 0 10px 4px; }
+    .zl-btn { width: 100%; height: 44px; border-radius: 10px; background: linear-gradient(135deg,#ff9eb5,#fb7299); color: #fff; font-size: 15px; font-weight: 700; }
+    .zl-btn:disabled { opacity: .6; }
+    .zl-back { display: block; text-align: center; margin-top: 14px; font-size: 12px; color: #00a1d6; }
+  </style>
+</head>
+
+<body>
+  <div class="zl-admin-login">
+    <h1>后台管理登录</h1>
+    <p>哔哩哔哩项目 · 内容/分类/用户/评论管理与数据仪表盘</p>
+    <form id="zlAdminForm" novalidate>
+      <div class="zl-field">
+        <input type="text" id="zlUsername" placeholder="管理员账号（demo）" autocomplete="username">
+      </div>
+      <div class="zl-field">
+        <input type="password" id="zlPassword" placeholder="密码（123456）" autocomplete="current-password">
+      </div>
+      <div class="zl-error" id="zlError"></div>
+      <button type="submit" class="zl-btn" id="zlBtn">登录后台</button>
+    </form>
+    <a class="zl-back" href="../index.html">返回前台首页</a>
+  </div>
+
+  <script src="../js/zl_common.js"></script>
+  <script>
+    // 姓名：周丽 | 学号：24001010532 | 后台登录：校验 → 存 token → 进入仪表盘
+    var form = document.getElementById('zlAdminForm');
+    var err = document.getElementById('zlError');
+    var btn = document.getElementById('zlBtn');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      err.textContent = '';
+      var username = document.getElementById('zlUsername').value.trim();
+      var password = document.getElementById('zlPassword').value;
+      if (!username || !password) { err.textContent = '账号和密码不能为空'; return; }
+      btn.disabled = true; btn.textContent = '登录中…';
+      try {
+        var body = await zlFetch('/api/user/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+        if (body.code === 0) {
+          zlSaveLogin(body.data.token, body.data.user);
+          location.href = 'index.html';
+        } else {
+          err.textContent = body.msg || '登录失败';
+          btn.disabled = false; btn.textContent = '登录后台';
+        }
+      } catch (ex) {
+        err.textContent = '无法连接后端，请先启动后端服务';
+        btn.disabled = false; btn.textContent = '登录后台';
+      }
+    });
+  </script>
+</body>
+
+</html>

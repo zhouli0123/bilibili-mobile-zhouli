@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+    <!--
+    姓名：周丽 | 学号：24001010532
+    时间：2026-12-07 | 大模型：GLM-5.3-Flash
+    hot.html 热门/栏目列表页
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>热门 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
     <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="images/icon/download/font_5238920_k1kvckq2fr/iconfont.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
     <style>
         /**
 * 学号：24001010532
@@ -248,7 +253,7 @@
                 <circle cx="11" cy="11" r="7" />
                 <path d="m21 21-4.3-4.3" />
             </svg>
-            <input type="search" placeholder="星辰阳光">
+            <input type="search" id="zlSearchInput" placeholder="星辰阳光">
         </div>
         <div class="zhouli-header-actions">
             <a class="zhouli-user-mini" href="personal.html">
@@ -344,7 +349,7 @@
         <!-- 热门视频列表 -->
         <section class="zhouli-hot-list">
             <!-- 1 -->
-            <article class="zhouli-hot-item">
+            <a class="zhouli-hot-item" href="detail.html?id=1">
                 <div class="zhouli-hot-thumb">
                     <img src="images/picture/hot1.jpg" alt="凡人修仙传">
                     <div class="zhouli-hot-duration">21:31</div>
@@ -375,9 +380,8 @@
                         </button>
                     </div>
                 </div>
-            </article>
-            <!-- 2 -->
-            <article class="zhouli-hot-item">
+            </a>
+            <a class="zhouli-hot-item" href="detail.html?id=2">
                 <div class="zhouli-hot-thumb">
                     <img src="images/picture/hot2.jpg" alt="光速塌房">
                     <div class="zhouli-hot-duration">10:02</div>
@@ -409,9 +413,8 @@
                         </button>
                     </div>
                 </div>
-            </article>
-            <!-- 3 -->
-            <article class="zhouli-hot-item">
+            </a>
+            <a class="zhouli-hot-item" href="detail.html?id=3">
                 <div class="zhouli-hot-thumb">
                     <img src="images/picture/hot3.jpg" alt="シャルル">
                     <div class="zhouli-hot-duration">3:49</div>
@@ -442,9 +445,8 @@
                         </button>
                     </div>
                 </div>
-            </article>
-            <!-- 4 -->
-            <article class="zhouli-hot-item">
+            </a>
+            <a class="zhouli-hot-item" href="detail.html?id=4">
                 <div class="zhouli-hot-thumb">
                     <img src="images/picture/hot4.jpg" alt="睡觉视频">
                     <div class="zhouli-hot-duration">0:41</div>
@@ -476,9 +478,8 @@
                         </button>
                     </div>
                 </div>
-            </article>
-            <!-- 5 -->
-            <article class="zhouli-hot-item">
+            </a>
+            <a class="zhouli-hot-item" href="detail.html?id=5">
                 <div class="zhouli-hot-thumb">
                     <img src="images/picture/hot5.jpg" alt="朋友的酒">
                     <div class="zhouli-hot-duration">15:26</div>
@@ -509,18 +510,17 @@
                         </button>
                     </div>
                 </div>
-            </article>
+            </a>
         </section>
     </main>
     <!-- 底部导航栏 -->
     <nav class="zhouli-footer-nav" aria-label="主导航">
-        <a href="index.html" class="zhouli-nav-link">
-            <div class="zhouli-nav-icon">
+        <a href="index.html" class="zhouli-nav-link"><div class="zhouli-nav-icon">
                 <i class="iconfont icon-shouye" aria-hidden="true"></i>
             </div>
             <span>首页</span>
         </a>
-        <a href="#" class="zhouli-nav-link" aria-label="关注">
+        <a href="follow.html" class="zhouli-nav-link" aria-label="关注">
             <div class="zhouli-nav-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -540,7 +540,7 @@
             </div>
             <span class="zhouli-visually-hidden">投稿</span>
         </a>
-        <a href="#" class="zhouli-nav-link" aria-label="会员购">
+        <a href="mall.html" class="zhouli-nav-link" aria-label="会员购">
             <div class="zhouli-nav-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
@@ -557,5 +557,17 @@
             <span>我的</span>
         </a>
     </nav>
+    <script src="js/zl_common.js"></script>
+    <script>
+      // 姓名：周丽 | 学号：24001010532 | 热门页搜索框跳转搜索页
+      (function () {
+        var input = document.getElementById('zlSearchInput');
+        function goSearch() {
+          var kw = input.value.trim();
+          location.href = 'search.html' + (kw ? '?kw=' + encodeURIComponent(kw) : '');
+        }
+        input.addEventListener('keydown', function (e) { if (e.key === 'Enter') goSearch(); });
+      })();
+    </script>
 </body>
 </html>

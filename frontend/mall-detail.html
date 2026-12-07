@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!--
+  姓名：周丽 | 学号：24001010532
+  时间：2026-12-07 | 大模型：GLM-5.3-Flash
+  mall-detail.html 会员购商品详情页（哀鸿·城破十日记 万穗新生坐姿毛绒）
+  素材目录：images/picture/（英文命名，无中文文件名）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>哀鸿·城破十日记 - 会员购 | 学号：24001010532 周丽</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <style>
+    .zl-mall-body { background: #e8f6ef; }
+
+    /* 顶部导航 */
+    .zl-mall-top {
+      position: sticky; top: 0; z-index: 150;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; background: #fff;
+    }
+    .zl-mall-back { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: #18191c; }
+    .zl-mall-top-title { font-size: 15px; font-weight: 700; color: #18191c; }
+
+    /* 活动主视觉 */
+    .zl-hero {
+      position: relative; margin: 10px 10px 0; border-radius: 12px; overflow: hidden;
+      background: linear-gradient(180deg, #dfeee6 0%, #f3e9ee 100%);
+    }
+    .zl-hero-banner { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+    .zl-hero-brand {
+      position: absolute; top: 12px; left: 12px; font-weight: 800; color: #e0567f; letter-spacing: 1px;
+    }
+    .zl-hero-title {
+      position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    }
+    .zl-hero-title .zl-sub { font-size: 14px; }
+    .zl-hero-title .zl-main { font-size: 22px; font-weight: 800; letter-spacing: 2px; margin-top: 4px; }
+    .zl-hero-copy { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font-size: 10px; color: rgba(255,255,255,0.85); }
+
+    /* 分段标题（毛笔横幅） */
+    .zl-section-head { display: flex; justify-content: center; margin: 18px 0 12px; }
+    .zl-banner-title {
+      position: relative; padding: 8px 34px; color: #1f7a55; font-size: 18px; font-weight: 800; letter-spacing: 3px;
+      background: linear-gradient(90deg, transparent, #bfe8d2 18%, #bfe8d2 82%, transparent);
+      border-radius: 6px;
+    }
+    .zl-banner-title::before, .zl-banner-title::after {
+      content: ''; position: absolute; top: 50%; width: 14px; height: 2px; background: #1f7a55;
+    }
+    .zl-banner-title::before { left: 6px; } .zl-banner-title::after { right: 6px; }
+    .zl-section-sub { text-align: center; color: #2f9c72; font-size: 14px; font-weight: 700; margin-bottom: 12px; letter-spacing: 1px; }
+
+    /* 优惠券 */
+    .zl-coupons { display: flex; gap: 10px; padding: 0 12px; }
+    .zl-coupon {
+      flex: 1; background: #1f7a55; border-radius: 10px; color: #fff; padding: 12px 8px; text-align: center;
+    }
+    .zl-coupon .zl-amount { font-size: 20px; font-weight: 800; }
+    .zl-coupon .zl-amount small { font-size: 11px; font-weight: 400; }
+    .zl-coupon .zl-cond { font-size: 11px; margin: 4px 0 8px; opacity: 0.9; }
+    .zl-coupon button {
+      background: #fff; color: #1f7a55; font-size: 12px; font-weight: 700;
+      padding: 4px 14px; border-radius: 12px;
+    }
+    .zl-coupon.zl-used { background: #9db8ac; }
+    .zl-coupon.zl-used button { background: #e6e6e6; color: #999; }
+
+    /* 商品卡 */
+    .zl-goods-card {
+      display: flex; gap: 12px; margin: 0 12px; background: #fff; border-radius: 12px; padding: 12px;
+      box-shadow: 0 2px 10px rgba(31,122,85,0.08);
+    }
+    .zl-goods-cover { width: 110px; height: 110px; border-radius: 8px; overflow: hidden; background: #eee; flex-shrink: 0; }
+    .zl-goods-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .zl-goods-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .zl-goods-name { font-size: 14px; color: #18191c; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .zl-goods-tag { display: inline-block; width: fit-content; margin-top: 6px; background: #fb7299; color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 3px; }
+    .zl-goods-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+    .zl-goods-price { color: #f25d87; font-size: 18px; font-weight: 800; }
+    .zl-goods-price small { font-size: 11px; }
+    .zl-buy-btn { background: #ffb020; color: #fff; font-size: 13px; font-weight: 700; padding: 7px 18px; border-radius: 16px; }
+
+    /* 众筹解锁 */
+    .zl-fund-title { text-align: center; color: #18191c; font-size: 14px; font-weight: 700; margin: 18px 0 12px; }
+    .zl-fund-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 12px; }
+    .zl-fund-item { background: #fff; border-radius: 10px; overflow: hidden; }
+    .zl-fund-cover { position: relative; aspect-ratio: 1/1; background: #eee; }
+    .zl-fund-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .zl-fund-lock { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.28); }
+    .zl-fund-lock svg { width: 22px; height: 22px; color: #fff; }
+    .zl-fund-reward { font-size: 11px; color: #61666d; padding: 6px 6px 8px; text-align: center; line-height: 1.3; }
+
+    /* 热销好物 */
+    .zl-hot-list { padding: 0 12px 90px; }
+    .zl-hot-card { display: flex; gap: 12px; background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .zl-hot-cover { width: 100px; height: 100px; border-radius: 8px; overflow: hidden; background: #eee; flex-shrink: 0; }
+    .zl-hot-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .zl-hot-info { flex: 1; min-width: 0; }
+    .zl-hot-name { font-size: 14px; color: #18191c; line-height: 1.4; }
+    .zl-hot-meta { font-size: 12px; color: #9499a0; margin-top: 6px; }
+  </style>
+</head>
+
+<body class="zl-mall-body">
+  <header class="zl-mall-top">
+    <a class="zl-mall-back" href="mall.html" aria-label="返回会员购">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </a>
+    <span class="zl-mall-top-title">哀鸿：城破十日记新品上新</span>
+  </header>
+
+  <main class="zl-content-main">
+    <!-- 活动主视觉：四玩偶竹林联名主图（素材5） -->
+    <section class="zl-hero">
+      <img class="zl-hero-banner" src="images/picture/mall_plush_set.png" alt="万穗新生 坐姿毛绒 主视觉">
+      <div class="zl-hero-brand">AKIBA GO</div>
+      <div class="zl-hero-title">
+        <div class="zl-sub">哀鸿城破十日记 × AKIBA GO</div>
+        <div class="zl-main">万穗新生 坐姿毛绒</div>
+      </div>
+      <div class="zl-hero-copy">© ZERO CREATION GAMES</div>
+    </section>
+
+    <!-- 优惠福利 -->
+    <div class="zl-section-head"><span class="zl-banner-title">优惠福利</span></div>
+    <div class="zl-coupons">
+      <div class="zl-coupon">
+        <div class="zl-amount">¥<small>8</small></div>
+        <div class="zl-cond">满100立减<br>指定商品可用</div>
+        <button type="button">领取</button>
+      </div>
+      <div class="zl-coupon">
+        <div class="zl-amount">¥<small>20</small></div>
+        <div class="zl-cond">满300立减<br>指定商品可用</div>
+        <button type="button">领取</button>
+      </div>
+      <div class="zl-coupon zl-used">
+        <div class="zl-amount">¥<small>40</small></div>
+        <div class="zl-cond">满500立减<br>指定商品可用</div>
+        <button type="button" disabled>已领完</button>
+      </div>
+    </div>
+
+    <!-- 超值新品：商品卡封面沿用主视觉小图 -->
+    <div class="zl-section-head"><span class="zl-banner-title">超值新品</span></div>
+    <div class="zl-section-sub">超值新品上新中</div>
+
+    <section class="zl-goods-card">
+      <div class="zl-goods-cover">
+        <img src="images/picture/mall_plush_set.png" alt="万穗新生坐姿毛绒">
+      </div>
+      <div class="zl-goods-info">
+        <div class="zl-goods-name">哀鸿城破十日记 × AKIBA GO 万穗新生 坐姿毛绒 玩偶</div>
+        <span class="zl-goods-tag">热卖爆品</span>
+        <div class="zl-goods-bottom">
+          <div class="zl-goods-price"><small>¥</small>219</div>
+          <button class="zl-buy-btn" type="button">购买</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 众筹解锁特典：角色立绘 + 周边素材对位 -->
+    <div class="zl-fund-title">参与众筹，解锁丰厚特典！</div>
+    <div class="zl-fund-grid">
+      <div class="zl-fund-item">
+        <div class="zl-fund-cover">
+          <img src="images/picture/mall_hero_plush.png" alt="8w众筹解锁">
+          <div class="zl-fund-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+        </div>
+        <div class="zl-fund-reward">8w众筹解锁<br>林翩翩生贺限定色纸</div>
+      </div>
+      <div class="zl-fund-item">
+        <div class="zl-fund-cover">
+          <img src="images/picture/mall_chara_girl.png" alt="15w众筹解锁">
+          <div class="zl-fund-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+        </div>
+        <div class="zl-fund-reward">15w众筹解锁<br>林翩翩生贺限定吧唧</div>
+      </div>
+      <div class="zl-fund-item">
+        <div class="zl-fund-cover">
+          <img src="images/picture/mall_sky_poster.png" alt="22w众筹解锁">
+          <div class="zl-fund-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+        </div>
+        <div class="zl-fund-reward">22w众筹解锁<br>林翩翩特典香囊</div>
+      </div>
+      <div class="zl-fund-item">
+        <div class="zl-fund-cover">
+          <img src="images/picture/mall_stage_poster.png" alt="30w众筹解锁">
+          <div class="zl-fund-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+        </div>
+        <div class="zl-fund-reward">30w众筹解锁<br>林翩翩特典鼠标垫</div>
+      </div>
+      <div class="zl-fund-item">
+        <div class="zl-fund-cover">
+          <img src="images/picture/mall_camera_set.png" alt="38w众筹解锁">
+          <div class="zl-fund-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+        </div>
+        <div class="zl-fund-reward">38w众筹解锁<br>林翩翩特典马克杯</div>
+      </div>
+    </div>
+
+    <!-- 热销好物 -->
+    <div class="zl-section-head"><span class="zl-banner-title">热销好物</span></div>
+    <div class="zl-section-sub">哀鸿：城破十日记</div>
+    <div class="zl-hot-list">
+      <section class="zl-hot-card">
+        <div class="zl-hot-cover"><img src="images/picture/mall_keychain_plush.png" alt="毛绒挂件周边"></div>
+        <div class="zl-hot-info">
+          <div class="zl-hot-name">哀鸿城破十日记 毛绒挂件钥匙扣 盲盒</div>
+          <div class="zl-hot-meta">角色周边 · 现货发售</div>
+        </div>
+      </section>
+      <section class="zl-hot-card">
+        <div class="zl-hot-cover"><img src="images/picture/mall_stage_poster.png" alt="舞台联名海报周边"></div>
+        <div class="zl-hot-info">
+          <div class="zl-hot-name">哀鸿城破十日记 舞台限定联名海报套装</div>
+          <div class="zl-hot-meta">吧唧盲盒 · 限时折扣</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 底部导航栏 -->
+  <nav class="zhouli-footer-nav" aria-label="主导航">
+    <a href="index.html" class="zhouli-nav-link"><div class="zhouli-nav-icon"><i class="iconfont icon-shouye" aria-hidden="true"></i></div>
+      <span>首页</span>
+    </a>
+    <a href="follow.html" class="zhouli-nav-link">
+      <div class="zhouli-nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+      </div>
+      <span>关注</span>
+    </a>
+    <a href="#" class="zhouli-nav-link" aria-label="投稿">
+      <div class="zhouli-nav-icon zhouli-nav-center-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </div>
+      <span class="zhouli-visually-hidden">投稿</span>
+    </a>
+    <a href="mall.html" class="zhouli-nav-link zhouli-active" data-alias="mall-detail.html">
+      <div class="zhouli-nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      </div>
+      <span>会员购</span>
+    </a>
+    <a href="personal.html" class="zhouli-nav-link">
+      <div class="zhouli-nav-icon"><i class="iconfont icon-bzhan-wode" aria-hidden="true"></i></div>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/zl_common.js"></script>
+  <script>
+    // 姓名：周丽 | 学号：24001010532 | 优惠券领取与购买：未登录拦截跳转登录页（鉴权）
+    // 领取优惠券 / 购买均需登录态，未登录统一跳转 login.html
+    function zlRequireLogin() {
+      if (!zlIsLogin()) {
+        alert('该操作需要登录，请先登录');
+        location.href = 'login.html';
+        return false;
+      }
+      return true;
+    }
+
+    document.querySelectorAll('.zl-coupon button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        if (!zlRequireLogin()) return;
+        btn.textContent = '已领取';
+        btn.disabled = true;
+        btn.closest('.zl-coupon').classList.add('zl-used');
+        console.log('优惠券领取成功');
+      });
+    });
+
+    document.querySelector('.zl-buy-btn').addEventListener('click', function () {
+      if (!zlRequireLogin()) return;
+      alert('已加入购买清单（演示环境）');
+    });
+  </script>
+</body>
+
+</html>

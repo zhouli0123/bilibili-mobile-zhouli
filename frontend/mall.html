@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<!--
+  姓名：周丽 | 学号：24001010532
+  时间：2026-12-07 | 大模型：GLM-5.3-Flash
+  mall.html 会员购商城首页（搜索、圆形入口、分类胶囊 tab、推荐卡、新人券包、商品瀑布流）
+  说明：点击「哀鸿城破十日记」卡片进入 mall-detail.html 商品详情页
+  素材目录：images/picture/（mall_ 前缀，全部本地）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>会员购 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <style>
+    .zl-mall-body {
+      background: #f4f6f8;
+      padding-bottom: 76px;
+    }
+
+    /* ===== 顶部 logo 行 ===== */
+    .zl-logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 40px;
+      padding: 0 12px;
+      background: #fff;
+    }
+    .zl-logo-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fb7299;
+      letter-spacing: -0.5px;
+    }
+    .zl-logo-text small {
+      display: block;
+      font-size: 8px;
+      font-weight: 400;
+      color: #9499a0;
+      letter-spacing: 0;
+    }
+    .zl-logo-actions { display: flex; align-items: center; gap: 14px; }
+    .zl-logo-actions a { color: #61666d; display: flex; }
+
+    /* ===== 搜索栏 ===== */
+    .zl-mall-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 10px;
+      background: #fff;
+    }
+    .zl-mall-searchbox {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      background: #fff;
+      border: 1.5px solid #bfe3f7;
+      border-radius: 17px;
+    }
+    .zl-mall-searchbox svg { width: 15px; height: 15px; color: #9499a0; flex-shrink: 0; }
+    .zl-mall-searchbox input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: #333;
+    }
+    .zl-mall-search-btn {
+      flex-shrink: 0;
+      height: 34px;
+      padding: 0 20px;
+      border-radius: 17px;
+      background: #45a3e6;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ===== 圆形快捷入口（横向可滑动，还原截图中第六项被裁切效果） ===== */
+    .zl-mall-quick {
+      display: flex;
+      gap: 10px;
+      padding: 12px 6px 10px;
+      background: linear-gradient(180deg, #cfeeff 0%, #e8f7ff 100%);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .zl-mall-quick::-webkit-scrollbar { display: none; }
+    .zl-quick-item {
+      flex: 0 0 62px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .zl-quick-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid #9fd8f2;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e6f6ff 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(120, 190, 230, 0.28);
+    }
+    .zl-quick-circle svg { width: 24px; height: 24px; color: #59a9cd; }
+    .zl-quick-label {
+      font-size: 11px;
+      color: #ff6b9d;
+      white-space: nowrap;
+      transform: scale(0.95);
+    }
+
+    /* ===== 分类胶囊 tab ===== */
+    .zl-mall-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+    .zl-mall-tabs::-webkit-scrollbar { display: none; }
+    .zl-mall-tab {
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 14px;
+      border: 1.5px solid #ffd9e6;
+      border-radius: 15px;
+      background: #fff;
+      color: #333;
+      font-size: 14px;
+    }
+    .zl-mall-tab::after {
+      content: '›';
+      margin-left: 4px;
+      color: #c9ccd2;
+    }
+    .zl-mall-tab.zl-tab-all::after { content: ''; margin-left: 0; }
+    .zl-mall-tab.zl-tab-all {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border-color: #d9e3ea;
+      color: #333;
+    }
+    .zl-mall-tab.zl-tab-all svg { width: 15px; height: 15px; color: #8a9299; }
+
+    /* ===== 推荐横滑卡 ===== */
+    .zl-mall-kickers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 6px;
+      background: #fff;
+    }
+    .zl-kicker {
+      background: linear-gradient(180deg, #ffeef4 0%, #ffdbe8 100%);
+      border-radius: 8px;
+      padding: 5px;
+      overflow: hidden;
+    }
+    .zl-kicker-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f2f2f2;
+    }
+    .zl-kicker-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .zl-kicker-name {
+      font-size: 13px;
+      color: #18191c;
+      text-align: center;
+      margin: 5px 0 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .zl-kicker-tag {
+      display: block;
+      background: #fff;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #ff6b9d;
+      text-align: center;
+      padding: 2px 0;
+      transform: scale(0.94);
+      white-space: nowrap;
+    }
+
+    /* ===== 新人券包条 ===== */
+    .zl-mall-newcomer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 8px 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #6fc0ea 0%, #a6dcf5 100%);
+      overflow: hidden;
+    }
+    .zl-newcomer-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .zl-newcomer-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .zl-newcomer-name { font-size: 15px; font-weight: 700; color: #fff; flex-shrink: 0; }
+    .zl-newcomer-time { font-size: 12px; color: #ffffff; white-space: nowrap; }
+    .zl-newcomer-time b { font-weight: 600; }
+    .zl-newcomer-btn {
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 14px;
+      border-radius: 14px;
+      background: #ffe14d;
+      color: #8a4b00;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ===== 商品瀑布流（两列） ===== */
+    .zl-mall-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 0 6px;
+      align-items: start;
+    }
+    .zl-mall-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+    }
+    .zl-mall-cover {
+      position: relative;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f2f2f2;
+    }
+    .zl-mall-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .zl-cover-tall { padding-top: 125%; }
+    .zl-cover-square { padding-top: 100%; }
+    .zl-cover-wide { padding-top: 62.5%; }
+    .zl-cover-camera { padding-top: 52%; background: #fff; }
+    .zl-cover-camera img { object-fit: contain; padding: 4px; }
+
+    .zl-mall-card-info { padding: 8px 4px 4px; }
+    .zl-mall-card-title {
+      font-size: 14px;
+      color: #18191c;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .zl-mall-card-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #61666d;
+    }
+    .zl-mall-go {
+      flex-shrink: 0;
+      height: 24px;
+      padding: 0 10px;
+      border-radius: 12px;
+      background: #dcf5e7;
+      color: #1f9c63;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .zl-mall-dots {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 0 2px;
+    }
+    .zl-mall-dots i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #d8dade;
+    }
+    .zl-mall-dots i.zl-on { background: #333; }
+
+    .zl-price-row { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
+    .zl-price-label { font-size: 12px; color: #61666d; }
+    .zl-price-now { font-size: 20px; font-weight: 800; color: #ff5c8a; line-height: 1; }
+    .zl-price-now small { font-size: 12px; font-weight: 600; }
+    .zl-price-unit { font-size: 12px; color: #9499a0; }
+    .zl-discount { font-size: 12px; color: #61666d; margin-top: 6px; }
+    .zl-gray-tag { font-size: 12px; color: #9499a0; margin-right: 4px; }
+
+    /* 图片角标 */
+    .zl-badge-live {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #ff4d6d 0%, #ff7a8a 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .zl-badge-live .zl-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fff;
+      animation: zlPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes zlPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.7); }
+    }
+    .zl-badge-discount {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #ff5c8a;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .zl-badge-brand {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #fb7299;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .zl-live-info { font-size: 13px; color: #18191c; margin-top: 8px; line-height: 1.4; }
+
+    /* 轻提示 */
+    .zl-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 100px;
+      transform: translate(-50%, 10px);
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 500;
+    }
+    .zl-toast.zl-show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+
+<body class="zl-mall-body">
+  <!-- 状态栏 -->
+  <div class="zhouli-status-bar">
+    <span class="zhouli-status-left">14:38</span>
+    <span class="zhouli-status-right">
+      <span>5G</span>
+      <span class="signal-dot"></span>
+      <span>32</span>
+    </span>
+  </div>
+
+  <!-- logo 行 -->
+  <div class="zl-logo-row">
+    <div class="zl-logo-text">会员购<small>bilibili mall</small></div>
+    <div class="zl-logo-actions">
+      <a href="search.html" aria-label="搜索">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+      </a>
+      <a href="personal.html" aria-label="我的">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- 搜索栏 -->
+  <header class="zl-mall-search">
+    <div class="zl-mall-searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input type="search" id="zlMallSearch" placeholder="甘城猫猫手办">
+    </div>
+    <button class="zl-mall-search-btn" id="zlMallSearchBtn">搜索</button>
+  </header>
+
+  <!-- 圆形快捷入口 -->
+  <nav class="zl-mall-quick" aria-label="会员购快捷入口">
+    <a class="zl-quick-item" href="#">
+      <div class="zl-quick-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 2h12l1 4H5z"></path>
+          <path d="M5 6v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6"></path>
+          <path d="M9 11h6"></path>
+        </svg>
+      </div>
+      <span class="zl-quick-label">我的订单</span>
+    </a>
+    <a class="zl-quick-item" href="#">
+      <div class="zl-quick-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="9" cy="20" r="1.6"></circle>
+          <circle cx="18" cy="20" r="1.6"></circle>
+          <path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 7H6"></path>
+        </svg>
+      </div>
+      <span class="zl-quick-label">购物车</span>
+    </a>
+    <a class="zl-quick-item" href="#">
+      <div class="zl-quick-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"></path>
+          <path d="M12 8v10" stroke-dasharray="2 2"></path>
+        </svg>
+      </div>
+      <span class="zl-quick-label">优惠券</span>
+    </a>
+    <a class="zl-quick-item" href="#">
+      <div class="zl-quick-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"></path>
+        </svg>
+      </div>
+      <span class="zl-quick-label">商品收藏</span>
+    </a>
+    <a class="zl-quick-item" href="#">
+      <div class="zl-quick-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"></path>
+          <circle cx="12" cy="10" r="2.4"></circle>
+        </svg>
+      </div>
+      <span class="zl-quick-label">商品足迹</span>
+    </a>
+    <a class="zl-quick-item" href="personal.html">
+      <div class="zl-quick-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </div>
+      <span class="zl-quick-label">个人中心</span>
+    </a>
+  </nav>
+
+  <!-- 分类胶囊 tab -->
+  <div class="zl-mall-tabs" id="zlMallTabs">
+    <button class="zl-mall-tab" type="button">手办雕像</button>
+    <button class="zl-mall-tab" type="button">漫展演出</button>
+    <button class="zl-mall-tab" type="button">盲盒抽赏</button>
+    <button class="zl-mall-tab zl-tab-all" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+      </svg>
+      全部
+    </button>
+  </div>
+
+  <!-- 推荐横滑卡 -->
+  <section class="zl-mall-kickers">
+    <a class="zl-kicker" href="#" data-goods="全职高手">
+      <div class="zl-kicker-img"><img src="images/picture/mall_hero_plush.png" alt="全职高手"></div>
+      <div class="zl-kicker-name">全职高手</div>
+      <span class="zl-kicker-tag">超值优惠</span>
+    </a>
+    <a class="zl-kicker" href="#" data-goods="撒野">
+      <div class="zl-kicker-img"><img src="images/picture/mall_sky_poster.png" alt="撒野"></div>
+      <div class="zl-kicker-name">撒野</div>
+      <span class="zl-kicker-tag">超值好价</span>
+    </a>
+    <a class="zl-kicker" href="#" data-goods="雾山五行">
+      <div class="zl-kicker-img"><img src="images/picture/mall_kicker_wushan.png" alt="雾山五行"></div>
+      <div class="zl-kicker-name">雾山五行</div>
+      <span class="zl-kicker-tag">好物推荐</span>
+    </a>
+    <a class="zl-kicker" href="#" data-goods="爱上她的理由">
+      <div class="zl-kicker-img"><img src="images/picture/mall_chara_girl.png" alt="爱上她的理由"></div>
+      <div class="zl-kicker-name">爱上她的理由</div>
+      <span class="zl-kicker-tag">惊喜折扣</span>
+    </a>
+  </section>
+
+  <!-- 新人券包 -->
+  <section class="zl-mall-newcomer">
+    <div class="zl-newcomer-left">
+      <span class="zl-newcomer-price">¥37</span>
+      <span class="zl-newcomer-name">新人券包</span>
+      <span class="zl-newcomer-time">仅剩<b id="zlCountdown">10:30:41</b></span>
+    </div>
+    <button class="zl-newcomer-btn" id="zlNewcomerBtn" type="button">立即领取</button>
+  </section>
+
+  <!-- 商品瀑布流 -->
+  <main class="zl-mall-grid">
+    <!-- 哀鸿城破十日记：点击进入商品详情页 -->
+    <a class="zl-mall-card" href="mall-detail.html">
+      <div class="zl-mall-cover zl-cover-tall">
+        <img src="images/picture/mall_plush_set.png" alt="哀鸿城破十日记 AKIBA GO 毛绒">
+      </div>
+      <div class="zl-mall-card-info">
+        <div class="zl-mall-card-title">哀鸿城破十日记</div>
+        <div class="zl-mall-card-sub">
+          <span>AKIBA GO毛绒</span>
+          <span class="zl-mall-go">去抢购
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </span>
+        </div>
+        <div class="zl-mall-dots"><i class="zl-on"></i><i></i><i></i></div>
+      </div>
+    </a>
+
+    <!-- 泡泡玛特盲盒 -->
+    <a class="zl-mall-card" href="#" data-goods="POPMART泡泡玛特盲盒">
+      <div class="zl-mall-cover zl-cover-square">
+        <img src="images/picture/mall_keychain_plush.png" alt="POPMART 泡泡玛特盲盒">
+      </div>
+      <div class="zl-mall-card-info">
+        <div class="zl-mall-card-title"><span class="zl-gray-tag">盲盒</span>POPMART泡泡玛</div>
+        <div class="zl-discount">2折</div>
+        <div class="zl-price-row">
+          <span class="zl-price-label">到手价</span>
+          <span class="zl-price-now"><small>¥</small>2</span>
+          <span class="zl-price-unit">/抽起</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 直播卡 -->
+    <a class="zl-mall-card" href="#" data-goods="断舍离 全新数码专场直播">
+      <div class="zl-mall-cover zl-cover-wide">
+        <img src="images/picture/mall_stage_poster.png" alt="直播中 断舍离 全新数码">
+        <span class="zl-badge-live"><i class="zl-dot"></i>直播中</span>
+      </div>
+      <div class="zl-mall-card-info">
+        <div class="zl-live-info">断舍离 全新数码 4000元</div>
+      </div>
+    </a>
+
+    <!-- 相机卡 -->
+    <a class="zl-mall-card" href="#" data-goods="复古相机 二手相机专场">
+      <div class="zl-mall-cover zl-cover-camera">
+        <img src="images/picture/mall_camera_set.png" alt="复古相机">
+        <span class="zl-badge-discount">2折</span>
+      </div>
+      <div class="zl-mall-card-info">
+        <div class="zl-mall-card-title">复古胶片相机 三件套</div>
+        <div class="zl-discount">2折 · 限量秒杀</div>
+      </div>
+    </a>
+  </main>
+
+  <div class="zl-toast" id="zlToast"></div>
+
+  <!-- 底部导航栏 -->
+  <nav class="zhouli-footer-nav" aria-label="主导航">
+    <a href="index.html" class="zhouli-nav-link"><div class="zhouli-nav-icon"><i class="iconfont icon-shouye" aria-hidden="true"></i></div>
+      <span>首页</span>
+    </a>
+    <a href="follow.html" class="zhouli-nav-link">
+      <div class="zhouli-nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+      </div>
+      <span>关注</span>
+    </a>
+    <a href="#" class="zhouli-nav-link" aria-label="投稿">
+      <div class="zhouli-nav-icon zhouli-nav-center-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </div>
+      <span class="zhouli-visually-hidden">投稿</span>
+    </a>
+    <a href="mall.html" class="zhouli-nav-link zhouli-active">
+      <div class="zhouli-nav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+      </div>
+      <span>会员购</span>
+    </a>
+    <a href="personal.html" class="zhouli-nav-link">
+      <div class="zhouli-nav-icon"><i class="iconfont icon-bzhan-wode" aria-hidden="true"></i></div>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/zl_common.js"></script>
+  <script>
+    // 姓名：周丽 | 学号：24001010532 | 会员购首页交互：搜索跳转、tab 切换、倒计时、轻提示
+
+    // 1) 搜索：回车或点击按钮跳转搜索页
+    var zlSearchInput = document.getElementById('zlMallSearch');
+    function zlGoSearch() {
+      var kw = zlSearchInput.value.trim() || '甘城猫猫手办';
+      location.href = 'search.html?kw=' + encodeURIComponent(kw);
+    }
+    document.getElementById('zlMallSearchBtn').addEventListener('click', zlGoSearch);
+    zlSearchInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') zlGoSearch(); });
+
+    // 2) 分类胶囊 tab 选中态切换
+    document.querySelectorAll('#zlMallTabs .zl-mall-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('#zlMallTabs .zl-mall-tab').forEach(function (t) {
+          t.style.background = '#fff';
+          t.style.color = '#333';
+          t.style.borderColor = t.classList.contains('zl-tab-all') ? '#d9e3ea' : '#ffd9e6';
+        });
+        tab.style.background = '#ffeef4';
+        tab.style.color = '#ff5c8a';
+        tab.style.borderColor = '#ffb3cc';
+        if (!tab.classList.contains('zl-tab-all')) zlToast('已切换到「' + tab.textContent.replace('›', '').trim() + '」分类');
+      });
+    });
+
+    // 3) 新人券包倒计时（10:30:41 起逐秒递减）
+    var zlLeft = 10 * 3600 + 30 * 60 + 41;
+    var zlCdEl = document.getElementById('zlCountdown');
+    function zlPad(n) { return n < 10 ? '0' + n : '' + n; }
+    function zlTick() {
+      if (zlLeft <= 0) { zlCdEl.textContent = '00:00:00'; return; }
+      zlLeft--;
+      var h = Math.floor(zlLeft / 3600);
+      var m = Math.floor((zlLeft % 3600) / 60);
+      var s = zlLeft % 60;
+      zlCdEl.textContent = zlPad(h) + ':' + zlPad(m) + ':' + zlPad(s);
+    }
+    zlTick();
+    setInterval(zlTick, 1000);
+
+    // 4) 轻提示
+    var zlToastEl = document.getElementById('zlToast');
+    var zlToastTimer = null;
+    function zlToast(msg) {
+      zlToastEl.textContent = msg;
+      zlToastEl.classList.add('zl-show');
+      clearTimeout(zlToastTimer);
+      zlToastTimer = setTimeout(function () { zlToastEl.classList.remove('zl-show'); }, 1800);
+    }
+
+    // 5) 领取新人券包
+    document.getElementById('zlNewcomerBtn').addEventListener('click', function () {
+      var btn = document.getElementById('zlNewcomerBtn');
+      btn.textContent = '已领取';
+      btn.disabled = true;
+      btn.style.background = '#e6e6e6';
+      btn.style.color = '#999';
+      zlToast('¥37 新人券包已放入卡包');
+    });
+
+    // 6) 未上架商品提示
+    document.querySelectorAll('[data-goods]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        zlToast('「' + el.dataset.goods + '」商品即将上架');
+      });
+    });
+  </script>
+</body>
+
+</html>

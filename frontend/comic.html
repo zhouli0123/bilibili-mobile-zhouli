@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<!--
+  姓名：周丽 | 学号：24001010532
+  时间：2026-12-07 | 大模型：GLM-5.3-Flash
+  comic.html 漫画页（1:1 还原哔哩哔哩漫画：推荐/排行/分类 + 日漫榜/国漫榜/免费榜 + 榜单列表 + 底部 App 下载条）
+  数据来源：GET /api/comics?rank=japan|china|free（JSON 驱动渲染）
+  入口：「我的」页面 → 我的服务 → 漫画
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>漫画 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <style>
+    .zhouli-comic-body {
+      background: #fff;
+      padding-bottom: 96px;
+    }
+
+    /* ===== 顶部导航：返回 + 推荐/排行/分类 ===== */
+    .zhouli-comic-top {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-bottom: 1px solid #f1f2f3;
+      padding: 0 6px;
+    }
+    .zhouli-comic-back {
+      width: 40px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #18191c;
+      flex-shrink: 0;
+    }
+    .zhouli-comic-tabs {
+      flex: 1;
+      display: flex;
+      justify-content: space-around;
+      align-items: stretch;
+      height: 48px;
+    }
+    .zhouli-comic-tab {
+      position: relative;
+      font-size: 16px;
+      color: #61666d;
+      padding: 0 10px;
+      background: none;
+    }
+    .zhouli-comic-tab.zhouli-on {
+      color: #fb7299;
+      font-weight: 700;
+    }
+    .zhouli-comic-tab.zhouli-on::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 6px;
+      width: 24px;
+      height: 3px;
+      margin-left: -12px;
+      border-radius: 2px;
+      background: #fb7299;
+    }
+
+    /* ===== 榜单胶囊 ===== */
+    .zhouli-comic-pills {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px 4px;
+    }
+    .zhouli-comic-pill {
+      flex: 1;
+      height: 34px;
+      border-radius: 17px;
+      background: #f1f2f3;
+      color: #61666d;
+      font-size: 14px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .zhouli-comic-pill.zhouli-on {
+      background: #ffeef4;
+      color: #fb7299;
+      font-weight: 700;
+    }
+
+    /* ===== 榜单列表 ===== */
+    .zhouli-comic-list { padding: 6px 0 10px; }
+    .zhouli-comic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 14px 10px;
+      border-radius: 10px;
+      transition: background 0.25s ease;
+    }
+    .zhouli-comic-item:active { background: #f7f8fa; }
+    .zhouli-rank-num {
+      width: 44px;
+      flex-shrink: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 800;
+      line-height: 1;
+      text-align: center;
+      color: #c8a06a;
+    }
+    .zhouli-rank-num.zhouli-top { font-size: 56px; font-style: italic; }
+    .zhouli-rank-num.zhouli-rest { font-size: 20px; color: #c9ccd2; padding-top: 14px; letter-spacing: 1px; }
+    .zhouli-comic-cover {
+      width: 104px;
+      height: 140px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f1f2f3;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .zhouli-comic-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .zhouli-comic-info { flex: 1; min-width: 0; padding-top: 6px; }
+    .zhouli-comic-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #18191c;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .zhouli-comic-author { font-size: 13px; color: #9499a0; margin-top: 10px; }
+    .zhouli-comic-type { font-size: 13px; color: #9499a0; margin-top: 8px; }
+    .zhouli-comic-episode { font-size: 13px; color: #9499a0; margin-top: 8px; }
+    .zhouli-comic-more {
+      align-self: center;
+      flex-shrink: 0;
+      color: #c9ccd2;
+      padding-top: 10px;
+    }
+
+    /* ===== 推荐网格（推荐 tab） ===== */
+    .zhouli-comic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 10px;
+      padding: 14px;
+    }
+    .zhouli-comic-card { display: flex; flex-direction: column; gap: 6px; }
+    .zhouli-comic-card-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f1f2f3;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .zhouli-comic-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .zhouli-comic-card-name {
+      font-size: 13px;
+      color: #18191c;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== 分类 chips（分类 tab） ===== */
+    .zhouli-comic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+    }
+    .zhouli-comic-chip {
+      height: 32px;
+      padding: 0 16px;
+      border-radius: 16px;
+      background: #f1f2f3;
+      color: #61666d;
+      font-size: 13px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .zhouli-comic-chip.zhouli-on { background: #ffeef4; color: #fb7299; font-weight: 700; }
+
+    /* ===== 底部 App 下载条 ===== */
+    .zhouli-comic-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(0, 0, 0, 0.92);
+      color: #fff;
+    }
+    .zhouli-footer-app-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fb7299;
+      letter-spacing: -1px;
+    }
+    .zhouli-footer-app-info { flex: 1; min-width: 0; }
+    .zhouli-footer-app-name { font-size: 14px; font-weight: 700; }
+    .zhouli-footer-app-meta { font-size: 10px; color: #9aa0a6; margin-top: 3px; line-height: 1.5; }
+    .zhouli-footer-app-meta a { color: #6d757d; text-decoration: underline; }
+    .zhouli-footer-download {
+      flex-shrink: 0;
+      height: 34px;
+      padding: 0 18px;
+      border-radius: 17px;
+      background: #fb7299;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .zhouli-comic-empty { padding: 40px 0; text-align: center; color: #9499a0; font-size: 13px; }
+  </style>
+</head>
+
+<body class="zhouli-comic-body">
+  <!-- 顶部导航 -->
+  <header class="zhouli-comic-top">
+    <a class="zhouli-comic-back" href="personal.html" aria-label="返回">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </a>
+    <nav class="zhouli-comic-tabs" id="zhouliComicTabs">
+      <button class="zhouli-comic-tab" type="button" data-tab="recommend">推荐</button>
+      <button class="zhouli-comic-tab zhouli-on" type="button" data-tab="rank">排行</button>
+      <button class="zhouli-comic-tab" type="button" data-tab="category">分类</button>
+    </nav>
+  </header>
+
+  <!-- 榜单胶囊 -->
+  <div class="zhouli-comic-pills" id="zhouliComicPills">
+    <button class="zhouli-comic-pill zhouli-on" type="button" data-rank="japan">日漫榜</button>
+    <button class="zhouli-comic-pill" type="button" data-rank="china">国漫榜</button>
+    <button class="zhouli-comic-pill" type="button" data-rank="free">免费榜</button>
+  </div>
+
+  <!-- 主体 -->
+  <main id="zhouliComicMain">
+    <section class="zhouli-comic-list" id="zhouliRankList"></section>
+  </main>
+
+  <!-- 底部 App 下载条 -->
+  <footer class="zhouli-comic-footer">
+    <div class="zhouli-footer-app-icon">漫画</div>
+    <div class="zhouli-footer-app-info">
+      <div class="zhouli-footer-app-name">哔哩哔哩漫画</div>
+      <div class="zhouli-footer-app-meta">
+        当前版本：6.23.0　更新日期：<span id="zhouliComicUpdateDate">2025-12-03</span><br>
+        应用大小：142.15MB　开发者：<a href="#">上海嘿嘿呵文化传播有限公司</a>
+      </div>
+    </div>
+    <button class="zhouli-footer-download" id="zhouliComicDownload" type="button">下载 App</button>
+  </footer>
+
+  <script src="js/zl_common.js"></script>
+  <script>
+    // 姓名：周丽 | 学号：24001010532 | 漫画页：三 tab 切换 + 三榜单接口渲染 + 分类过滤
+    var zlCurrentRank = 'japan';
+    var zlRankCache = {};   // rank -> list 缓存
+    var zlCurrentTab = 'rank';
+    var zlCurrentType = '';
+
+    var zlRankListEl = document.getElementById('zhouliRankList');
+    var zlMainEl = document.getElementById('zhouliComicMain');
+
+    // 拉取榜单数据（带缓存）
+    async function zlFetchRank(rank) {
+      if (zlRankCache[rank]) return zlRankCache[rank];
+      try {
+        var body = await zlFetch('/api/comics?rank=' + rank);
+        console.log('漫画榜单接口返回（' + rank + '）：', body);
+        if (body.code === 0) {
+          zlRankCache[rank] = body.data.list;
+          return body.data.list;
+        }
+        zlRankListEl.innerHTML = '<div class="zhouli-comic-empty">' + (body.msg || '榜单加载失败') + '</div>';
+      } catch (err) {
+        console.error('漫画榜单请求异常：', err);
+        zlRankListEl.innerHTML = '<div class="zhouli-comic-empty">无法连接后端，请先启动后端服务</div>';
+      }
+      return [];
+    }
+
+    // 渲染排行列表（1:1 还原：前三名超大数字，4+ 灰色 04 样式）
+    function zlRenderRank(list) {
+      if (!list.length) {
+        zlRankListEl.innerHTML = '<div class="zhouli-comic-empty">暂无漫画数据</div>';
+        return;
+      }
+      zlRankListEl.innerHTML = list.map(function (c, i) {
+        var no = i + 1;
+        var numHtml = no <= 3
+          ? '<div class="zhouli-rank-num zhouli-top">' + no + '</div>'
+          : '<div class="zhouli-rank-num zhouli-rest">' + String(no).padStart(2, '0') + '</div>';
+        return '<a class="zhouli-comic-item" href="detail.html?id=' + ((no % 10) || 10) + '">' +
+          numHtml +
+          '<div class="zhouli-comic-cover"><img src="' + c.zl_cover + '" alt="' + c.zl_title + '" onerror="this.src=\'images/picture/hot1.jpg\'"></div>' +
+          '<div class="zhouli-comic-info">' +
+            '<div class="zhouli-comic-title"></div>' +
+            '<div class="zhouli-comic-author">' + c.zl_author + '　' + c.zl_publisher + '</div>' +
+            '<div class="zhouli-comic-type">' + c.zl_type + '</div>' +
+            '<div class="zhouli-comic-episode">' + c.zl_episode + '</div>' +
+          '</div>' +
+          '<div class="zhouli-comic-more">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>' +
+          '</div></a>';
+      }).join('');
+      // 标题用 textContent 写入防注入
+      var titles = zlRankListEl.querySelectorAll('.zhouli-comic-title');
+      list.forEach(function (c, i) { if (titles[i]) titles[i].textContent = c.zl_title; });
+    }
+
+    // 渲染推荐网格（三榜合并去重取前 9）
+    function zlRenderRecommend() {
+      var all = [].concat(zlRankCache.japan || [], zlRankCache.china || [], zlRankCache.free || []);
+      var seen = {};
+      all = all.filter(function (c) { if (seen[c.zl_title]) return false; seen[c.zl_title] = 1; return true; }).slice(0, 9);
+      zlMainEl.innerHTML = '<div class="zhouli-comic-grid">' + all.map(function (c) {
+        return '<a class="zhouli-comic-card" href="detail.html?id=1">' +
+          '<div class="zhouli-comic-card-img"><img src="' + c.zl_cover + '" alt="" onerror="this.src=\'images/picture/hot2.jpg\'"></div>' +
+          '<div class="zhouli-comic-card-name"></div></a>';
+      }).join('') + '</div>';
+      var names = zlMainEl.querySelectorAll('.zhouli-comic-card-name');
+      all.forEach(function (c, i) { if (names[i]) names[i].textContent = c.zl_title; });
+    }
+
+    // 渲染分类 chips + 过滤列表
+    function zlRenderCategory(list) {
+      var types = [];
+      list.forEach(function (c) { if (types.indexOf(c.zl_type) < 0) types.push(c.zl_type); });
+      zlMainEl.innerHTML = '<div class="zhouli-comic-chips">' + types.map(function (t) {
+        return '<button class="zhouli-comic-chip" type="button" data-type="' + t + '">' + t + '</button>';
+      }).join('') + '</div><section class="zhouli-comic-list" id="zhouliTypeList"></section>';
+      zlRenderTypeList(list, '');
+      zlMainEl.querySelectorAll('.zhouli-comic-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          zlMainEl.querySelectorAll('.zhouli-comic-chip').forEach(function (c) { c.classList.remove('zhouli-on'); });
+          chip.classList.add('zhouli-on');
+          zlRenderTypeList(list, chip.dataset.type);
+        });
+      });
+    }
+    function zlRenderTypeList(list, type) {
+      var target = document.getElementById('zhouliTypeList');
+      var filtered = type ? list.filter(function (c) { return c.zl_type === type; }) : list;
+      if (!filtered.length) { target.innerHTML = '<div class="zhouli-comic-empty">该分类下暂无漫画</div>'; return; }
+      target.innerHTML = filtered.map(function (c) {
+        return '<a class="zhouli-comic-item" href="detail.html?id=1">' +
+          '<div class="zhouli-comic-cover"><img src="' + c.zl_cover + '" alt="" onerror="this.src=\'images/picture/hot3.jpg\'"></div>' +
+          '<div class="zhouli-comic-info">' +
+            '<div class="zhouli-comic-title"></div>' +
+            '<div class="zhouli-comic-author">' + c.zl_author + '　' + c.zl_publisher + '</div>' +
+            '<div class="zhouli-comic-type">' + c.zl_type + ' · ' + c.zl_episode + '</div>' +
+          '</div></a>';
+      }).join('');
+      var titles = target.querySelectorAll('.zhouli-comic-title');
+      filtered.forEach(function (c, i) { if (titles[i]) titles[i].textContent = c.zl_title; });
+    }
+
+    // 主渲染：按当前 tab + 榜单
+    async function zlRender() {
+      var list = await zlFetchRank(zlCurrentRank);
+      if (zlCurrentTab === 'rank') {
+        zlMainEl.innerHTML = '<section class="zhouli-comic-list" id="zhouliRankList2"></section>';
+        zlRankListEl = document.getElementById('zhouliRankList2');
+        zlRenderRank(list);
+      } else if (zlCurrentTab === 'recommend') {
+        await Promise.all([zlFetchRank('japan'), zlFetchRank('china'), zlFetchRank('free')]);
+        zlRenderRecommend();
+      } else {
+        zlRenderCategory(list);
+      }
+    }
+
+    // tab 切换
+    document.getElementById('zhouliComicTabs').addEventListener('click', function (e) {
+      var tab = e.target.closest('.zhouli-comic-tab');
+      if (!tab) return;
+      document.querySelectorAll('.zhouli-comic-tab').forEach(function (t) { t.classList.remove('zhouli-on'); });
+      tab.classList.add('zhouli-on');
+      zlCurrentTab = tab.dataset.tab;
+      zlRender();
+    });
+
+    // 榜单胶囊切换
+    document.getElementById('zhouliComicPills').addEventListener('click', function (e) {
+      var pill = e.target.closest('.zhouli-comic-pill');
+      if (!pill) return;
+      document.querySelectorAll('.zhouli-comic-pill').forEach(function (p) { p.classList.remove('zhouli-on'); });
+      pill.classList.add('zhouli-on');
+      zlCurrentRank = pill.dataset.rank;
+      zlRender();
+    });
+
+    // 下载按钮
+    document.getElementById('zhouliComicDownload').addEventListener('click', function () {
+      console.log('跳转哔哩哔哩漫画应用下载');
+    });
+
+    zlRender();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<!--
+  姓名：周丽 | 学号：24001010532
+  时间：2026-12-07 | 大模型：GLM-5.3-Flash
+  register.html 手机号登录/注册页（1:1 还原 B 站手机号登录页）
+  视图A：手机号 + 验证码登录（未注册手机号验证成功后自动注册，POST /api/user/sms-code + /api/user/phone-login）
+  视图B：账号密码登录/注册（正则校验，POST /api/user/login + /api/user/register）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>手机号登录/注册 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <style>
+    .zhouli-reg-body {
+      min-height: 100vh;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== 顶部导航栏 ===== */
+    .zl-reg-top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      background: #fff;
+    }
+    .zl-reg-top-title { font-size: 17px; font-weight: 600; color: #18191c; }
+    .zl-reg-back {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #18191c;
+    }
+
+    /* ===== 手机号视图 ===== */
+    .zl-phone-view {
+      flex: 1;
+      padding: 44px 16px 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .zl-phone-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 4px 18px;
+      border-bottom: 1px solid #f1f2f3;
+    }
+    .zl-phone-area {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 17px;
+      color: #18191c;
+      flex-shrink: 0;
+      background: none;
+    }
+    .zl-phone-area svg { width: 12px; height: 12px; color: #9499a0; }
+    .zl-phone-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 19px;
+      color: #18191c;
+      letter-spacing: 1px;
+    }
+    /* 水滴滑块装饰 */
+    .zl-drop-row {
+      display: flex;
+      justify-content: center;
+      padding: 10px 0 4px;
+    }
+    .zl-drop {
+      width: 26px;
+      height: 26px;
+      border-radius: 50% 50% 50% 0;
+      background: #fb7299;
+      transform: rotate(-45deg);
+      margin-left: 60px;
+      animation: zlDropFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes zlDropFloat {
+      0%, 100% { transform: rotate(-45deg) translateX(0); }
+      50% { transform: rotate(-45deg) translateX(56px); }
+    }
+
+    .zl-main-btn {
+      width: 100%;
+      height: 50px;
+      border-radius: 25px;
+      background: #fb7299;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      margin-top: 26px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .zl-main-btn:active { transform: scale(0.97); }
+    .zl-main-btn:disabled { opacity: 0.6; }
+
+    .zl-alt-links {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+    .zl-alt-link {
+      font-size: 14.5px;
+      color: #18191c;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: none;
+    }
+    .zl-alt-link svg { width: 12px; height: 12px; color: #9499a0; }
+
+    /* 验证码行（第二步显示） */
+    .zl-code-row { display: none; }
+    .zl-code-row.zl-show { display: flex; }
+    .zl-code-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 19px;
+      color: #18191c;
+      letter-spacing: 4px;
+    }
+    .zl-code-tip {
+      font-size: 12.5px;
+      color: #9499a0;
+      margin-top: 10px;
+      padding: 0 4px;
+    }
+    .zl-resend {
+      flex-shrink: 0;
+      font-size: 13px;
+      color: #fb7299;
+      background: none;
+    }
+
+    /* ===== 账号密码视图 ===== */
+    .zl-account-view {
+      flex: 1;
+      padding: 34px 24px 0;
+      display: none;
+    }
+    .zl-account-view.zl-show { display: block; }
+    .zl-account-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #18191c;
+      margin-bottom: 26px;
+    }
+    .zl-account-form { width: 100%; }
+    .zl-account-field {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #f1f2f3;
+      height: 50px;
+      padding: 0 4px;
+    }
+    .zl-account-field svg { width: 18px; height: 18px; color: #9499a0; flex-shrink: 0; }
+    .zl-account-field input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 15px;
+      margin-left: 12px;
+      color: #18191c;
+    }
+    .zl-field-error { color: #f25d87; font-size: 12px; margin: 4px 0 10px; min-height: 16px; }
+    .zl-account-btns { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+    .zl-account-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 24px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .zl-account-btn:active { transform: scale(0.97); }
+    .zl-account-btn:disabled { opacity: 0.6; }
+    .zl-btn-pink { background: #fb7299; color: #fff; }
+    .zl-btn-plain { background: #fff; color: #fb7299; border: 1.5px solid #fb7299; }
+
+    /* ===== 底部 ===== */
+    .zl-reg-footer {
+      margin-top: auto;
+      padding: 0 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .zl-agree {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #9499a0;
+      line-height: 1.6;
+    }
+    .zl-agree input { margin-top: 3px; flex-shrink: 0; }
+    .zl-agree a { color: #00a1d6; }
+    .zl-reg-problem {
+      align-self: center;
+      font-size: 13.5px;
+      color: #61666d;
+      background: none;
+    }
+    .zl-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 120px;
+      transform: translate(-50%, 10px);
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 500;
+    }
+    .zl-toast.zl-show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+
+<body class="zhouli-reg-body">
+  <!-- 顶部导航栏 -->
+  <header class="zl-reg-top">
+    <button class="zl-reg-back" id="zlRegBack" type="button" aria-label="返回">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <span class="zl-reg-top-title">手机号登录/注册</span>
+  </header>
+
+  <!-- 视图A：手机号验证登录（未注册自动注册） -->
+  <main class="zl-phone-view zl-show" id="zlPhoneView">
+    <div class="zl-phone-row">
+      <button class="zl-phone-area" id="zlAreaBtn" type="button">
+        +86
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <input class="zl-phone-input" id="zlPhone" type="tel" placeholder="请输入手机号" maxlength="11" autocomplete="tel">
+    </div>
+
+    <!-- 验证码行：点击验证登录后显示 -->
+    <div class="zl-code-row" id="zlCodeRow">
+      <div class="zl-phone-row" style="border-bottom: 1px solid #f1f2f3;">
+        <input class="zl-code-input" id="zlSmsCode" type="number" placeholder="请输入验证码" maxlength="6">
+        <button class="zl-resend" id="zlResend" type="button">重新发送</button>
+      </div>
+      <div class="zl-code-tip" id="zlCodeTip"></div>
+    </div>
+
+    <button class="zl-main-btn" id="zlSmsBtn" type="button">验证登录</button>
+
+    <div class="zl-alt-links">
+      <button class="zl-alt-link" id="zlNationalBtn" type="button">
+        使用国家网络身份认证登录
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+      <button class="zl-alt-link" id="zlToAccount" type="button">
+        账号密码登录
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- 视图B：账号密码登录/注册 -->
+  <main class="zl-account-view" id="zlAccountView">
+    <h1 class="zl-account-title">账号密码登录/注册</h1>
+    <form class="zl-account-form" id="zlAccountForm" novalidate>
+      <div class="zl-account-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <input type="text" id="zlUsername" placeholder="账号（字母/数字/下划线）" autocomplete="username">
+      </div>
+      <div class="zl-account-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"></path>
+        </svg>
+        <input type="text" id="zlNickname" placeholder="昵称（注册时填写）" maxlength="20">
+      </div>
+      <div class="zl-account-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <input type="password" id="zlPassword" placeholder="密码（不少于 6 位）" autocomplete="current-password">
+      </div>
+      <div class="zl-account-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 12l2 2 4-4"></path>
+          <circle cx="12" cy="12" r="10"></circle>
+        </svg>
+        <input type="password" id="zlConfirm" placeholder="确认密码（注册时填写）" autocomplete="new-password">
+      </div>
+      <div class="zl-field-error" id="zlFormError"></div>
+      <div class="zl-account-btns">
+        <button type="submit" class="zl-account-btn zl-btn-pink" id="zlLoginBtn">登录</button>
+        <button type="button" class="zl-account-btn zl-btn-plain" id="zlRegisterBtn">注册并登录</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- 底部：协议 + 遇到问题 -->
+  <div class="zl-reg-footer">
+    <label class="zl-agree">
+      <input type="checkbox" id="zlAgree">
+      <span>我已阅读并同意<a href="#">用户协议</a>和<a href="#">隐私政策</a>，未注册绑定的手机号验证成功后将自动注册</span>
+    </label>
+    <button class="zl-reg-problem" id="zlProblemBtn" type="button">登录遇到问题</button>
+  </div>
+
+  <div class="zl-toast" id="zlToast"></div>
+
+  <script src="js/zl_common.js"></script>
+  <script>
+    // 姓名：周丽 | 学号：24001010532 | 手机号验证码登录/自动注册 + 账号密码登录注册
+    var zlToastEl = document.getElementById('zlToast');
+    var zlToastTimer = null;
+    function zlToast(msg) {
+      zlToastEl.textContent = msg;
+      zlToastEl.classList.add('zl-show');
+      clearTimeout(zlToastTimer);
+      zlToastTimer = setTimeout(function () { zlToastEl.classList.remove('zl-show'); }, 2200);
+    }
+
+    var zlAgree = document.getElementById('zlAgree');
+    var zlPhoneView = document.getElementById('zlPhoneView');
+    var zlAccountView = document.getElementById('zlAccountView');
+    var zlPhoneInput = document.getElementById('zlPhone');
+    var zlCodeRow = document.getElementById('zlCodeRow');
+    var zlSmsCode = document.getElementById('zlSmsCode');
+    var zlCodeTip = document.getElementById('zlCodeTip');
+    var zlSmsBtn = document.getElementById('zlSmsBtn');
+
+    // 返回：手机号视图第一步时回上一页，其余回首页
+    document.getElementById('zlRegBack').addEventListener('click', function () {
+      if (history.length > 1) history.back(); else location.href = 'index.html';
+    });
+
+    // 1) 发送验证码（演示环境服务端回显验证码）
+    var zlCodeSent = false;
+    async function zlSendCode() {
+      var phone = zlPhoneInput.value.trim();
+      if (!/^1[3-9]\d{9}$/.test(phone)) { zlToast('请输入正确的 11 位手机号'); return false; }
+      if (!zlAgree.checked) { zlToast('请先勾选并同意用户协议和隐私政策'); return false; }
+      try {
+        var body = await zlFetch('/api/user/sms-code', {
+          method: 'POST',
+          body: JSON.stringify({ phone: phone })
+        });
+        console.log('验证码接口返回：', body);
+        if (body.code === 0) {
+          zlCodeSent = true;
+          zlToast('验证码已发送：' + body.data.demoCode + '（演示环境回显）');
+          zlCodeTip.textContent = '验证码已发送至 ' + phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2') + '，5 分钟内有效';
+          return true;
+        }
+        zlToast(body.msg || '验证码发送失败');
+        return false;
+      } catch (err) {
+        console.error('验证码请求异常：', err);
+        zlToast('无法连接后端，请先启动后端服务');
+        return false;
+      }
+    }
+
+    // 2) 验证登录按钮：第一次点击发验证码并展开验证码输入，已展开时再次点击为提交登录
+    zlSmsBtn.addEventListener('click', async function () {
+      if (!zlCodeRow.classList.contains('zl-show')) {
+        var ok = await zlSendCode();
+        if (ok) {
+          zlCodeRow.classList.add('zl-show');
+          zlSmsBtn.textContent = '确认登录';
+          zlSmsCode.focus();
+        }
+        return;
+      }
+      // 提交验证码登录（未注册手机号将自动注册）
+      var phone = zlPhoneInput.value.trim();
+      var code = zlSmsCode.value.trim();
+      if (code.length !== 6) { zlToast('请输入 6 位验证码'); return; }
+      zlSmsBtn.disabled = true;
+      zlSmsBtn.textContent = '登录中…';
+      try {
+        var body = await zlFetch('/api/user/phone-login', {
+          method: 'POST',
+          body: JSON.stringify({ phone: phone, code: code })
+        });
+        console.log('手机号登录接口返回：', body);
+        if (body.code === 0) {
+          zlSaveLogin(body.data.token, body.data.user);
+          zlToast(body.msg);
+          setTimeout(function () { location.href = 'personal.html'; }, 600);
+        } else {
+          zlToast(body.msg || '登录失败');
+          zlSmsBtn.disabled = false;
+          zlSmsBtn.textContent = '确认登录';
+        }
+      } catch (err) {
+        console.error('手机号登录异常：', err);
+        zlToast('无法连接后端，请先启动后端服务');
+        zlSmsBtn.disabled = false;
+        zlSmsBtn.textContent = '确认登录';
+      }
+    });
+
+    // 重新发送验证码
+    document.getElementById('zlResend').addEventListener('click', zlSendCode);
+
+    // 3) 区号 / 国家认证 / 问题占位交互
+    document.getElementById('zlAreaBtn').addEventListener('click', function () { zlToast('仅支持 +86 中国大陆手机号'); });
+    document.getElementById('zlNationalBtn').addEventListener('click', function () { zlToast('国家网络身份认证暂未开通，请使用手机号登录'); });
+    document.getElementById('zlProblemBtn').addEventListener('click', function () { zlToast('可尝试账号密码登录，或联系客服'); });
+
+    // 4) 切换账号密码视图
+    document.getElementById('zlToAccount').addEventListener('click', function () {
+      zlPhoneView.style.display = 'none';
+      zlAccountView.classList.add('zl-show');
+    });
+
+    // 5) 账号密码：登录 / 注册（共用表单校验）
+    var zlForm = document.getElementById('zlAccountForm');
+    var zlUsername = document.getElementById('zlUsername');
+    var zlNickname = document.getElementById('zlNickname');
+    var zlPassword = document.getElementById('zlPassword');
+    var zlConfirm = document.getElementById('zlConfirm');
+    var zlError = document.getElementById('zlFormError');
+    var zlLoginBtn = document.getElementById('zlLoginBtn');
+    var zlRegisterBtn = document.getElementById('zlRegisterBtn');
+
+    function zlShowError(msg) { zlError.textContent = msg || ''; }
+
+    function zlValidateAccount(isRegister) {
+      var username = zlUsername.value.trim();
+      var password = zlPassword.value;
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) { zlShowError('账号需为 3-20 位字母、数字或下划线'); return null; }
+      if (password.length < 6) { zlShowError('密码长度不能少于 6 位'); return null; }
+      if (isRegister) {
+        if (!zlNickname.value.trim()) { zlShowError('昵称不能为空'); return null; }
+        if (password !== zlConfirm.value) { zlShowError('两次输入的密码不一致'); return null; }
+      }
+      if (!zlAgree.checked) { zlShowError('请先勾选并同意用户协议和隐私政策'); return null; }
+      zlShowError('');
+      return { username: username, password: password, nickname: zlNickname.value.trim() };
+    }
+
+    function zlSetBusy(busy, btn, text) {
+      btn.disabled = busy;
+      btn.textContent = busy ? '请稍候…' : text;
+    }
+
+    // 登录
+    zlForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var data = zlValidateAccount(false);
+      if (!data) return;
+      zlSetBusy(true, zlLoginBtn, '登录');
+      try {
+        var body = await zlFetch('/api/user/login', {
+          method: 'POST',
+          body: JSON.stringify({ username: data.username, password: data.password })
+        });
+        console.log('登录接口返回：', body);
+        if (body.code === 0) {
+          zlSaveLogin(body.data.token, body.data.user);
+          location.href = 'personal.html';
+        } else {
+          zlShowError(body.msg || '登录失败');
+          zlSetBusy(false, zlLoginBtn, '登录');
+        }
+      } catch (err) {
+        console.error('登录异常：', err);
+        zlShowError('无法连接后端，请先启动后端服务');
+        zlSetBusy(false, zlLoginBtn, '登录');
+      }
+    });
+
+    // 注册并登录
+    zlRegisterBtn.addEventListener('click', async function () {
+      var data = zlValidateAccount(true);
+      if (!data) return;
+      zlSetBusy(true, zlRegisterBtn, '注册并登录');
+      try {
+        var reg = await zlFetch('/api/user/register', {
+          method: 'POST',
+          body: JSON.stringify({ username: data.username, password: data.password, nickname: data.nickname })
+        });
+        console.log('注册接口返回：', reg);
+        if (reg.code !== 0) {
+          zlShowError(reg.msg || '注册失败');
+          zlSetBusy(false, zlRegisterBtn, '注册并登录');
+          return;
+        }
+        var login = await zlFetch('/api/user/login', {
+          method: 'POST',
+          body: JSON.stringify({ username: data.username, password: data.password })
+        });
+        if (login.code === 0) {
+          zlSaveLogin(login.data.token, login.data.user);
+          location.href = 'personal.html';
+        } else {
+          zlShowError('注册成功，请登录');
+          zlSetBusy(false, zlRegisterBtn, '注册并登录');
+        }
+      } catch (err) {
+        console.error('注册异常：', err);
+        zlShowError('无法连接后端，请先启动后端服务');
+        zlSetBusy(false, zlRegisterBtn, '注册并登录');
+      }
+    });
+  </script>
+</body>
+
+</html>

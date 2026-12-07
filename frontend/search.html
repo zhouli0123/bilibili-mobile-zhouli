@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!--
+  姓名：周丽 | 学号：24001010532
+  时间：2026-12-07 | 大模型：GLM-5.3-Flash
+  search.html 搜索结果页（热搜/历史发现 + 关键词搜索过滤 + 结果列表）
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>搜索 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <style>
+    .zhouli-search-body { background: #f5f5f5; }
+    .zhouli-search-top {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; background: #fff;
+      position: sticky; top: 0; z-index: 150;
+    }
+    .zhouli-search-back { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; }
+    .zhouli-search-box {
+      flex: 1; height: 36px; background: #f5f5f5; border-radius: 18px;
+      display: flex; align-items: center; padding: 0 12px; gap: 6px;
+    }
+    .zhouli-search-box svg { width: 15px; height: 15px; color: #999; }
+    .zhouli-search-box input { flex: 1; background: transparent; font-size: 14px; outline: none; border: none; }
+    .zhouli-search-btn { color: var(--bili-pink); font-size: 15px; font-weight: 600; }
+
+    .zhouli-block { background: #fff; margin-top: 8px; padding: 14px; }
+    .zhouli-block-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .zhouli-block-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+    .zhouli-block-more { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .zhouli-block-more svg { width: 16px; height: 16px; color: #9499a0; }
+    .zhouli-head-divider { width: 1px; height: 12px; background: #e3e5e8; }
+    .zhouli-hot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+    .zhouli-hot-item { display: flex; gap: 6px; font-size: 13px; color: var(--text-regular); overflow: hidden; align-items: center; }
+    .zhouli-hot-rank { color: var(--bili-pink); font-weight: 700; }
+    .zhouli-hot-item span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .zhouli-hot-badge {
+      flex-shrink: 0;
+      font-size: 10px;
+      padding: 0 3px;
+      border-radius: 3px;
+      color: #fff;
+      line-height: 15px;
+    }
+    .zhouli-hot-badge.zhouli-badge-new { background: #ffb028; }
+    .zhouli-hot-badge.zhouli-badge-first { background: #ff7fa2; }
+    .zhouli-hot-badge.zhouli-badge-only { background: #ffb028; }
+    .zhouli-hot-badge.zhouli-badge-hot { background: #fff; color: var(--bili-pink); border: 1px solid var(--bili-pink); }
+    .zhouli-history-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .zhouli-tag {
+      background: #f1f2f3; color: var(--text-regular); font-size: 13px;
+      padding: 9px 14px; border-radius: 8px;
+      max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+
+    /* 搜索发现 + 反馈 */
+    .zhouli-found-tags { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .zhouli-found-tag {
+      background: #f1f2f3; color: var(--text-regular); font-size: 13px;
+      padding: 9px 12px; border-radius: 8px;
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .zhouli-found-tag small { color: #c9ccd2; font-size: 11px; }
+    .zhouli-feedback-wrap { display: flex; justify-content: center; padding: 24px 0 30px; }
+    .zhouli-feedback-btn {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px; color: #9499a0;
+      border: 1px solid #e3e5e8; border-radius: 16px;
+      padding: 6px 14px; background: #fff;
+    }
+
+    .zhouli-result-list { background: #fff; margin-top: 8px; }
+    .zhouli-result-item { display: flex; gap: 10px; padding: 12px; border-bottom: 1px solid var(--border-light); }
+    .zhouli-result-item:last-child { border-bottom: none; }
+    .zhouli-result-thumb { position: relative; width: 46%; aspect-ratio: 16/10; border-radius: 6px; overflow: hidden; background: #eee; flex-shrink: 0; }
+    .zhouli-result-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .zhouli-result-duration { position: absolute; right: 4px; bottom: 4px; background: rgba(0,0,0,0.6); color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 3px; }
+    .zhouli-result-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .zhouli-result-title { font-size: 14px; color: var(--text-primary); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .zhouli-result-meta { font-size: 11px; color: var(--text-secondary); }
+    .zhouli-empty { padding: 30px 0; text-align: center; color: var(--text-secondary); font-size: 13px; }
+  </style>
+</head>
+
+<body class="zhouli-search-body">
+  <header class="zhouli-search-top">
+    <a class="zhouli-search-back" href="index.html" aria-label="返回">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </a>
+    <div class="zhouli-search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input type="search" id="zlKeyword" placeholder="搜索你感兴趣的视频">
+    </div>
+    <button class="zhouli-search-btn" id="zlSearchBtn">搜索</button>
+  </header>
+
+  <main class="zhouli-content-main">
+    <div id="zlHotArea">
+      <section class="zhouli-block">
+        <div class="zhouli-block-head">
+          <span class="zhouli-block-title">bilibili热搜</span>
+          <span class="zhouli-block-more">完整榜单
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+        </div>
+        <div class="zhouli-hot-grid" id="zlHotGrid"></div>
+      </section>
+
+      <section class="zhouli-block">
+        <div class="zhouli-block-head">
+          <span class="zhouli-block-title">搜索历史</span>
+          <span class="zhouli-block-more">
+            <svg id="zlClearHistory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="button" aria-label="清空历史">
+              <path d="M3 6h18"></path><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+            <span class="zhouli-head-divider"></span>
+            <svg id="zlCollapseHistory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="button" aria-label="收起历史">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </div>
+        <div class="zhouli-history-tags" id="zlHistoryTags"></div>
+      </section>
+
+      <section class="zhouli-block">
+        <div class="zhouli-block-head">
+          <span class="zhouli-block-title">搜索发现</span>
+          <span class="zhouli-block-more">
+            <svg id="zlRefreshFound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="button" aria-label="换一批">
+              <path d="M21 12a9 9 0 1 1-2.6-6.3"></path><polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+            <span class="zhouli-head-divider"></span>
+            <svg id="zlHideFound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="button" aria-label="隐藏发现">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </span>
+        </div>
+        <div class="zhouli-found-tags" id="zlFoundTags"></div>
+      </section>
+
+      <div class="zhouli-feedback-wrap">
+        <button class="zhouli-feedback-btn" id="zlFeedbackBtn" type="button">
+          反馈
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.4-3 4"></path>
+            <line x1="12" y1="17.5" x2="12" y2="17.6"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="zlResultArea"></div>
+  </main>
+
+  <script src="js/zl_common.js"></script>
+  <script>
+    // 姓名：周丽 | 学号：24001010532 | 搜索：热搜展示 + 历史记录(localStorage) + 接口搜索过滤
+    var zlKeyword = document.getElementById('zlKeyword');
+    var zlHotGrid = document.getElementById('zlHotGrid');
+    var zlHistoryTags = document.getElementById('zlHistoryTags');
+    var zlHotArea = document.getElementById('zlHotArea');
+    var zlResultArea = document.getElementById('zlResultArea');
+    var zlFoundTags = document.getElementById('zlFoundTags');
+
+    // 热搜词 + 角标类型：new=新 first=首发 only=独家 hot=热度
+    var zlHotWords = [
+      { w: 'OpenAI 的危机时刻', b: 'new' },
+      { w: '异环妮夏真机PV', b: 'first' },
+      { w: '歼35A起飞全要素', b: 'new' },
+      { w: '无限速首曝PV', b: 'first' },
+      { w: '第16届珠海航展', b: 'only' },
+      { w: '甲胄哥中国行', b: 'hot' },
+      { w: 'Smoggy说BLG', b: 'only' },
+      { w: '中国航展精彩亮点', b: 'hot' },
+      { w: 'AI研究数学的上限', b: '' },
+      { w: '猎鹰下放京介传闻', b: '' }
+    ];
+    var zlBadgeText = { new: '新', first: '首发', only: '独家', hot: '热' };
+
+    function zlRenderHot() {
+      zlHotGrid.innerHTML = zlHotWords.map(function (item, i) {
+        var badge = item.b
+          ? '<span class="zhouli-hot-badge zhouli-badge-' + item.b + '">' + zlBadgeText[item.b] + '</span>'
+          : '';
+        return '<div class="zhouli-hot-item" data-kw="' + item.w + '"><span class="zhouli-hot-rank">' + (i + 1) + '</span><span>' + item.w + '</span>' + badge + '</div>';
+      }).join('');
+      zlHotGrid.querySelectorAll('.zhouli-hot-item').forEach(function (el) {
+        el.addEventListener('click', function () { zlKeyword.value = el.dataset.kw; zlDoSearch(); });
+      });
+    }
+
+    // 搜索发现：换一批随机展示 10 条
+    var zlFoundPool = [
+      'ip地址和子网掩码', '烤鸭tv听力', '蜡笔小新', '六级听力磨耳朵',
+      '玄学提示远离面相焦虑', '灵笼|2天前更新', '考公小白一开始怎么学', '英语六级',
+      '现在就出发第四季', '跟着书本去旅行 纪录片', '上海特色美食', '英语六级翻译'
+    ];
+    function zlRenderFound() {
+      var pool = zlFoundPool.slice();
+      var picks = [];
+      while (picks.length < 10 && pool.length) {
+        picks.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+      }
+      zlFoundTags.innerHTML = picks.map(function (item) {
+        var parts = item.split('|');
+        var kw = parts[0];
+        var extra = parts[1] ? ' <small>' + parts[1] + '</small>' : '';
+        return '<span class="zhouli-found-tag" data-kw="' + kw + '">' + kw + extra + '</span>';
+      }).join('');
+      zlFoundTags.querySelectorAll('.zhouli-found-tag').forEach(function (el) {
+        el.addEventListener('click', function () { zlKeyword.value = el.dataset.kw; zlDoSearch(); });
+      });
+    }
+
+    function zlGetHistory() {
+      try { return JSON.parse(localStorage.getItem('zl_search_history') || '[]'); } catch (e) { return []; }
+    }
+    function zlSaveHistory(kw) {
+      var list = zlGetHistory().filter(function (x) { return x !== kw; });
+      list.unshift(kw);
+      localStorage.setItem('zl_search_history', JSON.stringify(list.slice(0, 10)));
+    }
+    function zlRenderHistory() {
+      var list = zlGetHistory();
+      zlHistoryTags.innerHTML = list.length
+        ? list.map(function (w) { return '<span class="zhouli-tag" data-kw="' + w + '">' + w + '</span>'; }).join('')
+        : '<span style="font-size:12px;color:#9499a0">暂无搜索历史</span>';
+      zlHistoryTags.querySelectorAll('.zhouli-tag').forEach(function (el) {
+        el.addEventListener('click', function () { zlKeyword.value = el.dataset.kw; zlDoSearch(); });
+      });
+    }
+
+    function zlRenderResults(list) {
+      if (!list.length) {
+        zlResultArea.innerHTML = '<div class="zhouli-empty">没有找到相关视频，换个关键词试试</div>';
+        return;
+      }
+      zlResultArea.innerHTML = '<section class="zhouli-result-list">' + list.map(function (v) {
+        return '<a class="zhouli-result-item" href="detail.html?id=' + v.zl_id + '">' +
+          '<div class="zhouli-result-thumb"><img src="' + (v.zl_cover || 'images/picture/sou1.jpg') + '" alt=""><span class="zhouli-result-duration">' + v.zl_duration + '</span></div>' +
+          '<div class="zhouli-result-info">' +
+            '<div class="zhouli-result-title"></div>' +
+            '<div class="zhouli-result-meta">' + v.zl_up_name + ' · ' + zlFormatCount(v.zl_play_count) + ' 播放</div>' +
+          '</div></a>';
+      }).join('') + '</section>';
+      var titles = zlResultArea.querySelectorAll('.zhouli-result-title');
+      list.forEach(function (v, i) { if (titles[i]) titles[i].textContent = v.zl_title; });
+    }
+
+    async function zlDoSearch() {
+      var kw = zlKeyword.value.trim();
+      if (!kw) { zlResultArea.innerHTML = ''; zlHotArea.style.display = ''; return; }
+      zlSaveHistory(kw);
+      zlRenderHistory();
+      zlHotArea.style.display = 'none';
+      zlResultArea.innerHTML = '<div class="zhouli-empty">搜索中…</div>';
+      try {
+        var body = await zlFetch('/api/search?kw=' + encodeURIComponent(kw) + '&page=1&size=20');
+        if (body.code === 0) zlRenderResults(body.data.list);
+        else zlResultArea.innerHTML = '<div class="zhouli-empty">' + (body.msg || '搜索失败') + '</div>';
+      } catch (err) {
+        zlResultArea.innerHTML = '<div class="zhouli-empty">无法连接后端，请先启动后端服务</div>';
+      }
+    }
+
+    document.getElementById('zlSearchBtn').addEventListener('click', zlDoSearch);
+    zlKeyword.addEventListener('keydown', function (e) { if (e.key === 'Enter') zlDoSearch(); });
+
+    // 历史区图标：垃圾桶清空 / 折叠展开
+    document.getElementById('zlClearHistory').addEventListener('click', function () {
+      localStorage.removeItem('zl_search_history'); zlRenderHistory();
+    });
+    document.getElementById('zlCollapseHistory').addEventListener('click', function () {
+      var hidden = zlHistoryTags.style.display === 'none';
+      zlHistoryTags.style.display = hidden ? '' : 'none';
+      this.style.transform = hidden ? '' : 'rotate(180deg)';
+    });
+
+    // 搜索发现：换一批 / 隐藏
+    document.getElementById('zlRefreshFound').addEventListener('click', zlRenderFound);
+    document.getElementById('zlHideFound').addEventListener('click', function () {
+      var hidden = zlFoundTags.style.display === 'none';
+      zlFoundTags.style.display = hidden ? '' : 'none';
+      this.style.opacity = hidden ? '1' : '0.35';
+    });
+    document.getElementById('zlFeedbackBtn').addEventListener('click', function () {
+      console.log('反馈入口点击');
+    });
+
+    zlRenderHot();
+    zlRenderHistory();
+    zlRenderFound();
+
+    // 从首页搜索框带入关键词
+    var params = new URLSearchParams(location.search);
+    if (params.get('kw')) { zlKeyword.value = params.get('kw'); zlDoSearch(); }
+  </script>
+</body>
+
+</html>

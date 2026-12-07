@@ -2,12 +2,17 @@
 <html lang="zh-CN">
 
 <head>
+    <!--
+    姓名：周丽 | 学号：24001010532
+    时间：2026-12-07 | 大模型：GLM-5.3-Flash
+    personal.html 个人中心（我的）页
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>我的 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
     <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="images/icon/download/font_5238920_k1kvckq2fr/iconfont.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
     <style>
         /**
      * 学号：24001010532
@@ -544,7 +549,7 @@
                     </div>
                     <span class="zhouli-service-name">我的直播</span>
                 </a>
-                <a href="#" class="zhouli-service-item">
+                <a href="comic.html" class="zhouli-service-item">
                     <div class="zhouli-service-icon">
                         <img src="images/icon/icon-comic.png" alt="漫画" width="26" height="26">
                     </div>
@@ -580,19 +585,24 @@
                     </div>
                     <span class="zhouli-service-name">AI 助手</span>
                 </a>
+                <a href="login.html" class="zhouli-service-item" id="zlLoginEntry">
+                    <div class="zhouli-service-icon">
+                        <img src="images/icon/icon-community.png" alt="登录/注册" width="26" height="26">
+                    </div>
+                    <span class="zhouli-service-name">登录/注册</span>
+                </a>
             </div>
         </section>
     </main>
 
     <!-- 底部导航栏 -->
     <nav class="zhouli-footer-nav" aria-label="主导航">
-        <a href="index.html" class="zhouli-nav-link">
-            <div class="zhouli-nav-icon">
+        <a href="index.html" class="zhouli-nav-link"><div class="zhouli-nav-icon">
                 <i class="iconfont icon-shouye" aria-hidden="true"></i>
             </div>
             <span>首页</span>
         </a>
-        <a href="#" class="zhouli-nav-link" aria-label="关注，有2条更新">
+        <a href="follow.html" class="zhouli-nav-link" aria-label="关注，有2条更新">
             <div class="zhouli-nav-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -613,7 +623,7 @@
             </div>
             <span class="zhouli-visually-hidden">投稿</span>
         </a>
-        <a href="#" class="zhouli-nav-link" aria-label="会员购">
+        <a href="mall.html" class="zhouli-nav-link" aria-label="会员购">
             <div class="zhouli-nav-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -636,6 +646,21 @@
 
 
 
+    <script src="js/zl_common.js"></script>
+    <script>
+      // 姓名：周丽 | 学号：24001010532 | 个人中心：登录态展示 + 点击昵称跳转登录
+      (function () {
+        var user = zlGetLoginUser();
+        var nameEl = document.querySelector('.zhouli-nickname');
+        if (zlIsLogin() && user.nickname) {
+          nameEl.textContent = user.nickname;
+        }
+        // 点击昵称区域：未登录则跳转登录页
+        nameEl.addEventListener('click', function () {
+          if (!zlIsLogin()) location.href = 'login.html';
+        });
+      })();
+    </script>
 </body>
 
 </html>

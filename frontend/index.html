@@ -2,12 +2,17 @@
 <html lang="zh-CN">
 
 <head>
+    <!--
+    姓名：周丽 | 学号：24001010532
+    时间：2026-12-07 | 大模型：GLM-5.3-Flash
+    index.html 首页 - 推荐页
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>首页 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
     <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="images/icon/download/font_5238920_k1kvckq2fr/iconfont.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
     <style>
         /**
      * 学号：24001010532
@@ -275,7 +280,7 @@
                 <circle cx="11" cy="11" r="7"></circle>
                 <path d="m21 21-4.3-4.3"></path>
             </svg>
-            <input type="search" placeholder="守护解放西">
+            <input type="search" id="zlSearchInput" placeholder="守护解放西">
         </div>
         <div class="zhouli-header-actions">
             <a class="zhouli-user-mini" href="personal.html">
@@ -311,8 +316,7 @@
     <main class="zhouli-content-main">
         <!-- 置顶推荐大卡 -->
         <section class="zhouli-featured-card">
-
-
+            <a href="detail.html?id=1" style="display:block;">
             <div class="zhouli-featured-cover">
                 <img src="images/picture/sou1.jpg" alt="推荐视频封面">
                 <div class="zhouli-danmaku-text">你好伐</div>
@@ -372,12 +376,13 @@
                     </svg>
                 </button>
             </div>
+            </a>
         </section>
 
         <!-- 视频瀑布流 -->
         <section class="zhouli-video-grid">
             <!-- 卡片1 -->
-            <article class="zhouli-grid-card">
+            <a class="zhouli-grid-card" href="detail.html?id=7">
                 <div class="zhouli-grid-cover">
                     <img src="images/picture/sou2.jpg" alt="推荐视频封面">
                     <div class="zhouli-cover-stats">
@@ -392,10 +397,10 @@
                         <span class="zhouli-like-badge">1万点赞</span>
                     </div>
                 </div>
-            </article>
+            </a>
 
             <!-- 卡片2 -->
-            <article class="zhouli-grid-card">
+            <a class="zhouli-grid-card" href="detail.html?id=8">
                 <div class="zhouli-grid-cover">
                     <img src="images/picture/sou3.jpg" alt="推荐视频封面">
                     <div class="zhouli-cover-stats">
@@ -411,10 +416,10 @@
                         </span>
                     </div>
                 </div>
-            </article>
+            </a>
 
             <!-- 卡片3 -->
-            <article class="zhouli-grid-card">
+            <a class="zhouli-grid-card" href="detail.html?id=9">
                 <div class="zhouli-grid-cover">
                     <img src="images/picture/sou4.jpg" alt="推荐视频封面">
                     <div class="zhouli-cover-stats">
@@ -430,10 +435,10 @@
                         <span class="zhouli-like-badge">8千点赞</span>
                     </div>
                 </div>
-            </article>
+            </a>
 
             <!-- 卡片4 -->
-            <article class="zhouli-grid-card">
+            <a class="zhouli-grid-card" href="detail.html?id=10">
                 <div class="zhouli-grid-cover">
                     <img src="images/picture/sou5.jpg" alt="推荐视频封面">
                     <div class="zhouli-cover-stats">
@@ -448,14 +453,12 @@
                         <span class="zhouli-grid-up">UP 历史风云</span>
                     </div>
                 </div>
-            </article>
+            </a>
         </section>
     </main>
 
     <!-- AI 助手悬浮入口 -->
-    <a href="ai.html" class="zhouli-ai-fab" aria-label="AI 助手">AI</a>
-
-    <!-- 底部导航栏 -->
+    <a href="ai.html" class="zhouli-ai-fab" aria-label="AI 助手">AI</a>    <!-- 底部导航栏 -->
 <nav class="zhouli-footer-nav" aria-label="主导航">
     <a href="index.html" class="zhouli-nav-link zhouli-active" aria-current="page">
         <div class="zhouli-nav-icon">
@@ -463,7 +466,7 @@
         </div>
         <span>首页</span>
     </a>
-    <a href="#" class="zhouli-nav-link" aria-label="关注">
+    <a href="follow.html" class="zhouli-nav-link" aria-label="关注">
         <div class="zhouli-nav-icon">
             <!-- 内联SVG -->
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -484,7 +487,7 @@
         </div>
         <span class="zhouli-visually-hidden">投稿</span>
     </a>
-    <a href="#" class="zhouli-nav-link" aria-label="会员购">
+    <a href="mall.html" class="zhouli-nav-link" aria-label="会员购">
         <div class="zhouli-nav-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -505,6 +508,18 @@
 
 
 
+    <script src="js/zl_common.js"></script>
+    <script>
+      // 姓名：周丽 | 学号：24001010532 | 首页搜索框跳转搜索页
+      (function () {
+        var input = document.getElementById('zlSearchInput');
+        function goSearch() {
+          var kw = input.value.trim();
+          location.href = 'search.html' + (kw ? '?kw=' + encodeURIComponent(kw) : '');
+        }
+        input.addEventListener('keydown', function (e) { if (e.key === 'Enter') goSearch(); });
+      })();
+    </script>
 </body>
 
 </html>
