@@ -146,3 +146,147 @@
 | 请求示例 | 前端 `fd.append('file', file); fd.append('sessionId', id)` |
 | 响应示例 | `{ "code": 0, "msg": "ok", "data": { "reply": "**识别结果**：动画《凡人修仙传》...\\n**可能出处**：...\\n**去B站搜同款**：\\n- 凡人修仙传 慕兰之战\\n- ...", "usage": { "prompt_tokens": 312, "completion_tokens": 107, "total_tokens": 419 } } }` |
 | 说明 | 图片转 base64 dataURL 后转发硅基流动 chat/completions（视觉模型 Qwen/Qwen3-VL-8B-Instruct，.env 可用 LLM_VLM_MODEL 覆盖）；模型按约定输出「识别结果/可能出处/去B站搜同款」结构，关键词为纯文本，由前端 encodeURIComponent 生成 search.bilibili.com 搜索链接（避免模型自行编码出错）；传 sessionId 时用户消息以「[图片识别请求]」占位落库、识别结果落库，支持会话回放。错误码：4003 未收到文件 / 5002 超时 / 5004 识别失败。实测：hot1.jpg → 正确识别《凡人修仙传》并生成可点击搜索链接；浏览器端到端上传通过 |
+
+---
+
+2026-12-07 | 三级项目业务接口（前台公开 + 登录注册 + 后台鉴权增删改查 + 统计）
+
+统一响应格式不变：`{ "code": 0, "msg": "提示信息", "data": {...} }`；后台接口需在请求头携带 `Authorization: Bearer <token>`，未登录返回 401。
+
+## 14. 视频列表（前台公开）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/videos |
+| HTTP 方法 | GET |
+| 请求参数 | `page`（页码，默认1）、`size`（每页条数，默认10）、`category`（分类编号，可选）、`kw`（标题关键词，可选） |
+| 响应示例 | `{ "code": 0, "msg": "ok", "data": { "total": 10, "page": 1, "size": 10, "list": [ { "zl_id": 1, "zl_title": "...", "zl_cover": "...", "zl_up_name": "...", "zl_category_id": 2, "zl_category_name": "番剧", "zl_play_count": 1205000, "zl_danmaku_count": 8600, "zl_like_count": 52000, "zl_duration": "21:31" } ] } }` |
+
+## 15. 视频详情（前台公开，URL 传参取 id）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/videos/:id |
+| HTTP 方法 | GET |
+| 请求参数 | 路径参数 `id`（视频编号） |
+| 响应示例 | `{ "code": 0, "msg": "ok", "data": { "video": { ...含 zl_desc 简介... }, "comments": [ { "zl_id":1, "zl_user_name":"弹幕小能手", "zl_content":"...", "zl_like_count":326 } ], "related": [ { "zl_id":7, "zl_title":"...", "zl_cover":"...", "zl_up_name":"..." } ] } }` |
+
+## 16. 关键词搜索（前台公开）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/search |
+| HTTP 方法 | GET |
+| 请求参数 | `kw`（关键词，必填）、`page`、`size`；匹配标题或 UP 主名称 |
+| 响应示例 | `{ "code": 0, "msg": "ok", "data": { "total": 2, "page": 1, "size": 10, "kw": "修仙", "list": [ ... ] } }` |
+
+## 17. 分类列表（前台公开）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/categories |
+| HTTP 方法 | GET |
+| 请求参数 | 无 |
+| 响应示例 | `{ "code": 0, "msg": "ok", "data": [ { "zl_id": 1, "zl_name": "动画", "zl_sort": 1 } ] }` |
+
+## 18. 用户注册（公开）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/user/register |
+| HTTP 方法 | POST |
+| 请求参数 | `{ "username": "demo2", "password": "123456", "nickname": "昵称" }`；账号 3-20 位字母/数字/下划线，密码不少于 6 位 |
+| 响应示例 | `{ "code": 0, "msg": "注册成功", "data": { "userId": 2, "username": "demo2", "nickname": "昵称" } }`；账号重复返回 4004 |
+
+## 19. 用户登录（公开，返回 token）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/user/login |
+| HTTP 方法 | POST |
+| 请求参数 | `{ "username": "demo", "password": "123456" }` |
+| 响应示例 | `{ "code": 0, "msg": "登录成功", "data": { "token": "xxxx", "user": { "userId": 1, "username": "demo", "nickname": "小哔同学", "avatar": "..." } } }`；密码错误 4003，账号不存在 4002 |
+
+## 20. 当前登录用户（需登录）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/user/me |
+| HTTP 方法 | GET |
+| 请求头 | `Authorization: Bearer <token>` |
+| 响应示例 | `{ "code": 0, "msg": "ok", "data": { "userId": 1, "username": "demo", "nickname": "小哔同学" } }` |
+
+## 21. 后台统计仪表盘（需登录，真实数据驱动）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/admin/stat/overview |
+| HTTP 方法 | GET |
+| 请求头 | `Authorization: Bearer <token>` |
+| 响应示例 | `{ "code": 0, "msg": "ok", "data": { "totals": { "video": 10, "user": 1, "comment": 5 }, "categoryStat": [ { "name": "番剧", "value": 1 } ], "hotVideos": [ { "name": "...", "value": 1205000 } ] } }` |
+
+## 22-24. 后台视频管理（需登录）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | /api/admin/videos?page=&size=&kw= | 视频列表 + 搜索 + 分页 |
+| POST | /api/admin/videos | 新增视频 `{ title, cover, upName, categoryId, desc, duration }` |
+| PUT | /api/admin/videos/:id | 编辑视频（字段同上） |
+| DELETE | /api/admin/videos/:id | 删除视频（级联删除其评论） |
+
+## 25-27. 后台分类管理（需登录）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | /api/admin/categories | 分类列表 |
+| POST | /api/admin/categories | 新增 `{ name, sort }` |
+| PUT | /api/admin/categories/:id | 编辑分类 |
+| DELETE | /api/admin/categories/:id | 删除分类 |
+
+## 28-30. 后台用户管理（需登录）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | /api/admin/users?page=&size=&kw= | 用户列表 + 搜索 + 分页 |
+| PUT | /api/admin/users/:id | 编辑昵称 `{ nickname }` |
+| DELETE | /api/admin/users/:id | 删除用户 |
+
+## 31-32. 后台评论管理（需登录）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | /api/admin/comments?page=&size= | 评论列表（关联视频标题） |
+| DELETE | /api/admin/comments/:id | 删除评论 |
+
+
+## 33. 漫画榜单接口（2026-12-07 追加 | 周丽 | GLM-5.3-Flash）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/comics |
+| HTTP 方法 | GET |
+| 请求参数 | `rank` 可选，`japan`（日漫榜）/`china`（国漫榜）/`free`（免费榜），默认 `japan`。示例：`/api/comics?rank=china` |
+| 响应格式 | `{ "code": 0, "msg": "ok", "data": { "rank": "china", "list": [ { "zl_id": 6, "zl_title": "灵笼", "zl_author": "艺画开天", "zl_publisher": "哔哩哔哩漫画", "zl_type": "末世科幻", "zl_episode": "更新至88话", "zl_cover": "images/picture/sou5.jpg", "zl_rank_type": "china", "zl_sort": 1 } ] } }` |
+| 修改时间 | 2026-12-07 |
+
+## 34. 发送短信验证码（2026-12-07 追加 | 周丽 | GLM-5.3-Flash）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/user/sms-code |
+| HTTP 方法 | POST |
+| 请求参数 | `{ "phone": "17883497297" }`，11 位大陆手机号 |
+| 响应格式 | `{ "code": 0, "msg": "验证码已发送（演示环境直接回显）", "data": { "phone": "17883497297", "demoCode": "483920" } }` |
+| 说明 | 无短信网关，验证码内存保存 5 分钟有效；演示环境随响应回显，不暴露真实短信通道 |
+| 修改时间 | 2026-12-07 |
+
+## 35. 手机号验证码登录/自动注册（2026-12-07 追加 | 周丽 | GLM-5.3-Flash）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/user/phone-login |
+| HTTP 方法 | POST |
+| 请求参数 | `{ "phone": "17883497297", "code": "483920" }` |
+| 响应格式 | `{ "code": 0, "msg": "验证成功，已自动注册并登录", "data": { "token": "a3f8...", "user": { "userId": 2, "username": "bili_17883497297", "nickname": "bili_7297XX", "avatar": "" } } }` |
+| 说明 | 未注册手机号校验成功后自动注册（自动注册用户密码为随机串 SHA256，仅支持验证码登录）；返回 token 与用户信息，前端存入 localStorage |
+| 修改时间 | 2026-12-07 |
