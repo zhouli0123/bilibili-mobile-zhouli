@@ -33,6 +33,9 @@ app.get('/api/zl_hello', (req, res) => {
 // 业务路由
 app.use('/api/ai', require('./routes/zl_ai'));
 app.use('/api/zl_sessions', require('./routes/zl_session'));
+app.use('/api', require('./routes/zl_biz'));
+app.use('/api/user', require('./routes/zl_auth'));
+app.use('/api/admin', require('./routes/zl_admin'));
 
 // 404
 app.use((req, res) => {
