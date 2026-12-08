@@ -236,6 +236,30 @@ document.getElementById('zlUserSearch').onclick = function () { zlUserKw = docum
 document.getElementById('zlUserPrev').onclick = function () { if (zlUserPage > 1) { zlUserPage--; zlLoadUsers(); } };
 document.getElementById('zlUserNext').onclick = function () { zlUserPage++; zlLoadUsers(); };
 
+// 新增用户：弹窗填写账号/密码/昵称/手机号，密码 SHA256 由后端加密存储
+document.getElementById('zlUserAdd').onclick = function () {
+  document.getElementById('zlModalTitle').textContent = '新增用户';
+  document.getElementById('zlModalBody').innerHTML =
+    modalField('账号（3-20位字母数字下划线）', '<input id="mUsername" placeholder="如 zhouli01">') +
+    modalField('密码（不少于6位）', '<input id="mPassword" type="password" placeholder="不少于6位">') +
+    modalField('昵称', '<input id="mNick" placeholder="默认 bili_账号">') +
+    modalField('手机号（选填）', '<input id="mPhone" placeholder="11位手机号">');
+  openModal();
+  document.getElementById('zlModalSave').onclick = function () {
+    var payload = {
+      username: document.getElementById('mUsername').value.trim(),
+      password: document.getElementById('mPassword').value,
+      nickname: document.getElementById('mNick').value.trim(),
+      phone: document.getElementById('mPhone').value.trim()
+    };
+    if (!payload.username || !payload.password) { alert('账号与密码不能为空'); return; }
+    zlFetch('/api/admin/users', { method: 'POST', body: JSON.stringify(payload) }).then(function (r) {
+      console.log('新增用户接口返回：', r);
+      if (r.code === 0) { closeModal(); zlUserPage = 1; zlLoadUsers(); } else { alert(r.msg); }
+    });
+  };
+};
+
 // ===== 评论管理 =====
 async function zlLoadComments() {
   var body = await zlFetch('/api/admin/comments?page=1&size=50');

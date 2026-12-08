@@ -99,7 +99,7 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 14px 14px 10px;
+      padding: 16px 14px 12px;
       border-radius: 10px;
       transition: background 0.25s ease;
     }
@@ -114,10 +114,10 @@
       color: #c8a06a;
     }
     .zhouli-rank-num.zhouli-top { font-size: 56px; font-style: italic; }
-    .zhouli-rank-num.zhouli-rest { font-size: 20px; color: #c9ccd2; padding-top: 14px; letter-spacing: 1px; }
+    .zhouli-rank-num.zhouli-rest { font-size: 20px; color: #c9ccd2; padding-top: 16px; letter-spacing: 1px; }
     .zhouli-comic-cover {
-      width: 104px;
-      height: 140px;
+      width: 108px;
+      height: 150px;
       border-radius: 6px;
       overflow: hidden;
       background: #f1f2f3;
@@ -130,14 +130,16 @@
       font-size: 18px;
       font-weight: 600;
       color: #18191c;
-      line-height: 1.4;
-      white-space: nowrap;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .zhouli-comic-author { font-size: 13px; color: #9499a0; margin-top: 10px; }
-    .zhouli-comic-type { font-size: 13px; color: #9499a0; margin-top: 8px; }
-    .zhouli-comic-episode { font-size: 13px; color: #9499a0; margin-top: 8px; }
+    .zhouli-comic-author { font-size: 13px; color: #9499a0; margin-top: 16px; }
+    .zhouli-comic-type { font-size: 13px; color: #9499a0; margin-top: 14px; }
+    .zhouli-comic-episode { font-size: 13px; color: #9499a0; margin-top: 14px; }
     .zhouli-comic-more {
       align-self: center;
       flex-shrink: 0;
@@ -283,25 +285,50 @@
     var zlCurrentTab = 'rank';
     var zlCurrentType = '';
 
+    // 兜底榜单数据（与 zl_db_init.sql 种子一致）：file:// 直接打开且后端未启动时保证页面可渲染
+    var ZL_FALLBACK_COMICS = {
+      japan: [
+        { zl_title: '名侦探柯南', zl_author: '青山刚昌', zl_publisher: '小学馆', zl_type: '悬疑灵异', zl_episode: '更新至1170话', zl_cover: 'images/picture/comic_conan.jpg' },
+        { zl_title: '航海王', zl_author: '尾田荣一郎', zl_publisher: '集英社', zl_type: '热血', zl_episode: '更新至1201话', zl_cover: 'images/picture/comic_onepiece.jpg' },
+        { zl_title: '人间同学入魔了！', zl_author: '西修', zl_publisher: '秋田书店', zl_type: '奇幻', zl_episode: '更新至469话', zl_cover: 'images/picture/comic_iruma.jpg' },
+        { zl_title: '香格里拉边境~粪作猎人向神作游戏前进~', zl_author: '硬梨菜 不二凉介', zl_publisher: '讲谈社', zl_type: '科幻冒险', zl_episode: '更新至201话', zl_cover: 'images/picture/comic_shangrila.jpg' },
+        { zl_title: '炎炎消防队', zl_author: '大久保笃', zl_publisher: '讲谈社', zl_type: '热血', zl_episode: '更新至412话', zl_cover: 'images/picture/hot2.jpg' }
+      ],
+      china: [
+        { zl_title: '灵笼', zl_author: '艺画开天', zl_publisher: '哔哩哔哩漫画', zl_type: '末世科幻', zl_episode: '更新至88话', zl_cover: 'images/picture/sou5.jpg' },
+        { zl_title: '凡人修仙传', zl_author: '忘语', zl_publisher: '哔哩哔哩漫画', zl_type: '玄幻修仙', zl_episode: '更新至326话', zl_cover: 'images/picture/hot1.jpg' },
+        { zl_title: '时光代理人', zl_author: '李豪凌', zl_publisher: '哔哩哔哩漫画', zl_type: '都市奇幻', zl_episode: '更新至154话', zl_cover: 'images/picture/sou2.jpg' },
+        { zl_title: '大王饶命', zl_author: '会说话的肘子', zl_publisher: '哔哩哔哩漫画', zl_type: '都市脑洞', zl_episode: '更新至297话', zl_cover: 'images/picture/hot4.jpg' },
+        { zl_title: '伍六七：黑白双龙', zl_author: '何小疯', zl_publisher: '啊哈娱乐', zl_type: '热血搞笑', zl_episode: '更新至132话', zl_cover: 'images/picture/sou3.jpg' }
+      ],
+      free: [
+        { zl_title: '蜡笔小新', zl_author: '臼井仪人', zl_publisher: '双叶社', zl_type: '搞笑日常', zl_episode: '更新至1024话', zl_cover: 'images/picture/sou3.jpg' },
+        { zl_title: '编舟记', zl_author: '三浦紫苑', zl_publisher: '新潮社', zl_type: '职场治愈', zl_episode: '更新至56话', zl_cover: 'images/picture/sou1.jpg' },
+        { zl_title: '玄学提示远离面相焦虑', zl_author: '咕啾组', zl_publisher: '哔哩哔哩漫画', zl_type: '爆笑玄学', zl_episode: '更新至89话', zl_cover: 'images/picture/hot2.jpg' },
+        { zl_title: '考公小白一开始怎么办', zl_author: '麦哆漫画', zl_publisher: '哔哩哔哩漫画', zl_type: '励志成长', zl_episode: '更新至45话', zl_cover: 'images/picture/sou2.jpg' },
+        { zl_title: '跟着书本去旅行 纪漫画版', zl_author: '人教读库', zl_publisher: '哔哩哔哩漫画', zl_type: '科普纪实', zl_episode: '更新至38话', zl_cover: 'images/picture/sou4.jpg' }
+      ]
+    };
+
     var zlRankListEl = document.getElementById('zhouliRankList');
     var zlMainEl = document.getElementById('zhouliComicMain');
 
-    // 拉取榜单数据（带缓存）
+    // 拉取榜单数据（带缓存；接口失败或为空时回退兜底数据，保证封面始终渲染）
     async function zlFetchRank(rank) {
       if (zlRankCache[rank]) return zlRankCache[rank];
       try {
         var body = await zlFetch('/api/comics?rank=' + rank);
         console.log('漫画榜单接口返回（' + rank + '）：', body);
-        if (body.code === 0) {
+        if (body.code === 0 && body.data.list && body.data.list.length) {
           zlRankCache[rank] = body.data.list;
           return body.data.list;
         }
-        zlRankListEl.innerHTML = '<div class="zhouli-comic-empty">' + (body.msg || '榜单加载失败') + '</div>';
+        console.error('榜单数据为空或返回异常（' + rank + '），使用兜底数据');
       } catch (err) {
-        console.error('漫画榜单请求异常：', err);
-        zlRankListEl.innerHTML = '<div class="zhouli-comic-empty">无法连接后端，请先启动后端服务</div>';
+        console.error('漫画榜单请求异常（' + rank + '）：', err);
       }
-      return [];
+      zlRankCache[rank] = ZL_FALLBACK_COMICS[rank];
+      return zlRankCache[rank];
     }
 
     // 渲染排行列表（1:1 还原：前三名超大数字，4+ 灰色 04 样式）

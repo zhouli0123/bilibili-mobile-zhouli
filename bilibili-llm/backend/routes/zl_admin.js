@@ -23,6 +23,7 @@ router.delete('/categories/:id', ctrl.zlAdminCategoryRemove);
 
 // 用户
 router.get('/users', ctrl.zlAdminUserList);
+router.post('/users', ctrl.zlAdminUserAdd);
 router.put('/users/:id', ctrl.zlAdminUserUpdate);
 router.delete('/users/:id', ctrl.zlAdminUserRemove);
 

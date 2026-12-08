@@ -10,7 +10,7 @@
 
 ## 一、项目概况
 
-本项目为手机端 B 站整站，前台共 8 个页面：首页、热门列表、视频详情、登录、注册、个人中心、搜索结果、AI 助手；后台管理单独计算。主数据由后端接口 JSON 驱动，覆盖列表、详情、搜索、登录、注册、后台增删改查与仪表盘统计；接入大模型提供 AI 问答能力。
+本项目为手机端 B 站整站，前台共 13 个页面：首页、热门列表、关注、视频详情、登录、注册、个人中心、设置、搜索结果、AI 助手、漫画、会员购商城、会员购详情；后台管理单独计算。主数据由后端接口 JSON 驱动，覆盖列表、详情、搜索、登录、注册、后台增删改查与仪表盘统计；接入大模型提供 AI 问答能力。
 
 ## 二、技术架构
 
@@ -24,7 +24,7 @@
 
 ```
 24001010532-周丽/
-├─ frontend/                  前端静态站点（index/hot/follow/detail/login/register/personal/search/ai/mall/mall-detail）
+├─ frontend/                  前端静态站点（index/hot/follow/detail/login/register/personal/search/ai/comic/mall/mall-detail/settings）
 │  ├─ admin/                  后台管理页（login.html 登录 + index.html 仪表盘与管理）
 │  ├─ css/                    外部样式（global.css 全站共享、ai.css）
 │  ├─ js/                     公共脚本与各页面脚本（zl_common.js、zl_ai.js、zl_markdown.js、echarts.min.js）

@@ -26,6 +26,7 @@
 │  ├─ login.html             登录页
 │  ├─ register.html          注册页
 │  ├─ personal.html           个人中心（我的）
+│  ├─ settings.html          设置页（分组列表 + 账号切换/退出登录，入口在「我的」更多服务）
 │  ├─ search.html            搜索结果页
 │  ├─ ai.html                AI 助手页（LLM 调用）
 │  ├─ comic.html             漫画页（推荐/排行/分类 + 日漫榜/国漫榜/免费榜，入口在「我的」服务网格）

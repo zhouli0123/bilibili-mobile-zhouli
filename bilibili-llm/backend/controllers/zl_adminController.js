@@ -4,6 +4,7 @@
  * controllers/zl_adminController.js - 后台管理控制器（视频/分类/用户/评论 增删改查 + 搜索 + 分页）
  */
 const { zlPool } = require('../config/zl_db');
+const crypto = require('crypto');
 
 // 通用分页查询拼装
 function zlPager(req) {
@@ -139,6 +140,34 @@ async function zlAdminUserList(req, res) {
   }
 }
 
+// 后台新增用户（密码 SHA256 加密存储，用户名唯一）
+async function zlAdminUserAdd(req, res) {
+  try {
+    const { username, password, nickname, avatar, phone } = req.body || {};
+    if (!username || !password) {
+      return res.json({ code: 4001, msg: '用户名与密码不能为空', data: null });
+    }
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+      return res.json({ code: 4001, msg: '用户名需为 3-20 位字母、数字或下划线', data: null });
+    }
+    if (String(password).length < 6) {
+      return res.json({ code: 4001, msg: '密码长度不能少于 6 位', data: null });
+    }
+    const [dup] = await zlPool.query('SELECT zl_id FROM zl_user WHERE zl_username=?', [username]);
+    if (dup.length > 0) {
+      return res.json({ code: 4002, msg: '用户名已存在', data: null });
+    }
+    const hash = crypto.createHash('sha256').update(String(password)).digest('hex');
+    const [r] = await zlPool.query(
+      'INSERT INTO zl_user (zl_username, zl_password, zl_nickname, zl_avatar, zl_phone) VALUES (?,?,?,?,?)',
+      [username, hash, nickname || 'bili_' + username, avatar || 'images/picture/sou11.jpg', phone || null]
+    );
+    res.json({ code: 0, msg: '新增成功', data: { zl_id: r.insertId } });
+  } catch (e) {
+    res.json({ code: 5003, msg: '新增用户失败：' + e.message, data: null });
+  }
+}
+
 async function zlAdminUserUpdate(req, res) {
   try {
     const id = Number(req.params.id);
@@ -189,6 +218,6 @@ async function zlAdminCommentRemove(req, res) {
 module.exports = {
   zlAdminVideoList, zlAdminVideoAdd, zlAdminVideoUpdate, zlAdminVideoRemove,
   zlAdminCategoryList, zlAdminCategoryAdd, zlAdminCategoryUpdate, zlAdminCategoryRemove,
-  zlAdminUserList, zlAdminUserUpdate, zlAdminUserRemove,
+  zlAdminUserList, zlAdminUserAdd, zlAdminUserUpdate, zlAdminUserRemove,
   zlAdminCommentList, zlAdminCommentRemove
 };

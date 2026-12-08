@@ -290,3 +290,14 @@
 | 响应格式 | `{ "code": 0, "msg": "验证成功，已自动注册并登录", "data": { "token": "a3f8...", "user": { "userId": 2, "username": "bili_17883497297", "nickname": "bili_7297XX", "avatar": "" } } }` |
 | 说明 | 未注册手机号校验成功后自动注册（自动注册用户密码为随机串 SHA256，仅支持验证码登录）；返回 token 与用户信息，前端存入 localStorage |
 | 修改时间 | 2026-12-07 |
+
+## 36. 后台新增用户（2026-12-08 追加 | 周丽 | GLM-5.3-Flash）
+
+| 项 | 内容 |
+|---|---|
+| 接口路径 | /api/admin/users |
+| HTTP 方法 | POST |
+| 请求参数 | `{ "username": "zhouli01", "password": "123456", "nickname": "测试用户", "phone": "13900001111" }`，username 3-20 位字母/数字/下划线，password 不少于 6 位，nickname/phone 选填 |
+| 响应格式 | 成功 `{ "code": 0, "msg": "新增成功", "data": { "zl_id": 4 } }`；重名 `{ "code": 4002, "msg": "用户名已存在", "data": null }`；参数缺失 `{ "code": 4001, "msg": "用户名与密码不能为空", "data": null }` |
+| 说明 | 需携带登录 token（Authorization: Bearer，未登录返回 401）；密码 SHA256 加密入库，头像默认 sou11.jpg；后台「用户管理-新增用户」弹窗调用 |
+| 修改时间 | 2026-12-08 |

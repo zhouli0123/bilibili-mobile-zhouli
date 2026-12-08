@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <!--
+    姓名：周丽 | 学号：24001010532
+    时间：2026-12-08 | 大模型：GLM-5.3-Flash
+    settings.html 设置页 - 分组列表还原（账号/语言/播放/推送/深色/客服协议/账号切换/退出登录），退出登录清 token 回登录页
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>设置 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        /**
+     * 学号：24001010532
+     * 姓名：周丽
+     * settings.html 设置页样式
+     */
+
+        .zhouli-settings-body {
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        /* 顶部标题栏 */
+        .zhouli-settings-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            height: 48px;
+            padding: 0 12px;
+        }
+
+        .zhouli-settings-back {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #18191c;
+            flex-shrink: 0;
+        }
+
+        .zhouli-settings-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 17px;
+            font-weight: 600;
+            color: #18191c;
+        }
+
+        /* 分组容器 */
+        .zhouli-settings-group {
+            background-color: #fff;
+            padding: 0 16px;
+            margin-bottom: 8px;
+        }
+
+        .zhouli-settings-row {
+            display: flex;
+            align-items: center;
+            min-height: 54px;
+            border-bottom: 1px solid #f1f2f3;
+        }
+
+        .zhouli-settings-row:last-child {
+            border-bottom: none;
+        }
+
+        .zhouli-settings-row-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .zhouli-settings-label {
+            font-size: 15px;
+            color: #18191c;
+            line-height: 1.4;
+        }
+
+        .zhouli-settings-sub {
+            font-size: 12px;
+            color: #9499a0;
+            margin-top: 3px;
+            padding-bottom: 10px;
+        }
+
+        .zhouli-settings-arrow {
+            color: #c9ccd0;
+            display: flex;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+
+        /* 不提醒开关行 */
+        .zhouli-settings-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            border-radius: 12px;
+            background-color: #e3e5e7;
+            flex-shrink: 0;
+            transition: background-color 0.2s;
+        }
+
+        .zhouli-settings-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+            transition: left 0.2s;
+        }
+
+        .zhouli-settings-switch.zhouli-on {
+            background-color: #fb7299;
+        }
+
+        .zhouli-settings-switch.zhouli-on::after {
+            left: 22px;
+        }
+
+        /* 账号切换 / 退出登录 */
+        .zhouli-settings-action {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #fff;
+            color: #18191c;
+            font-size: 15px;
+            padding: 16px 0;
+            margin-bottom: 8px;
+        }
+
+        .zhouli-settings-action:last-child {
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+
+<body class="zhouli-settings-body">
+    <!-- 顶部标题栏 -->
+    <header class="zhouli-settings-header">
+        <a href="personal.html" class="zhouli-settings-back" aria-label="返回我的页">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </a>
+        <h1 class="zhouli-settings-title">设置</h1>
+    </header>
+
+    <main class="zhouli-content-main">
+        <!-- 账号分组 -->
+        <section class="zhouli-settings-group">
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">账号资料</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">安全隐私</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">收货信息</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+        </section>
+
+        <!-- 语言 -->
+        <section class="zhouli-settings-group">
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">语言</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+        </section>
+
+        <!-- 播放相关分组 -->
+        <section class="zhouli-settings-group">
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">开屏画面设置</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">首页推荐设置</div>
+                    <div class="zhouli-settings-sub">双列/Wi-Fi/免流/移动网络下自动播放</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">首页头像入口设置</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">播放设置</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">离线设置</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">追番/追剧设置</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+        </section>
+
+        <!-- 推送/消息分组 -->
+        <section class="zhouli-settings-group">
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">推送设置</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">消息设置</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">防骚扰和互动人群设置</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+        </section>
+
+        <!-- 提醒/深色分组 -->
+        <section class="zhouli-settings-group">
+            <div class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">不提醒</div>
+                </div>
+                <div class="zhouli-settings-switch" id="zlRemindSwitch" role="switch" aria-checked="false"
+                    tabindex="0"></div>
+            </div>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">深色设置</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+        </section>
+
+        <!-- 客服/关于分组 -->
+        <section class="zhouli-settings-group">
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">我的客服</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">关于哔哩哔哩</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">商务合作</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+        </section>
+
+        <!-- 协议/隐私分组 -->
+        <section class="zhouli-settings-group">
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">用户协议</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">隐私政策</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">隐私权限设置</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">个人信息收集清单</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">第三方信息共享清单</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+            <a href="#" class="zhouli-settings-row">
+                <div class="zhouli-settings-row-main">
+                    <div class="zhouli-settings-label">哔哩哔哩（基本功能）隐私政策</div>
+                </div>
+                <span class="zhouli-settings-arrow">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </span>
+            </a>
+        </section>
+
+        <!-- 账号切换 -->
+        <button class="zhouli-settings-action" id="zlSwitchAccountBtn">账号切换</button>
+
+        <!-- 退出登录 -->
+        <button class="zhouli-settings-action" id="zlLogoutBtn">退出登录</button>
+    </main>
+
+    <script src="js/zl_common.js"></script>
+    <script>
+      // 姓名：周丽 | 学号：24001010532 | 设置页：不提醒开关、账号切换与退出登录（清除 token 回登录页）
+      (function () {
+        // 未登录访问设置页直接回登录页
+        if (!zlIsLogin()) {
+          location.href = 'login.html';
+          return;
+        }
+
+        // 不提醒开关
+        var remindSwitch = document.getElementById('zlRemindSwitch');
+        remindSwitch.addEventListener('click', function () {
+          remindSwitch.classList.toggle('zhouli-on');
+          var on = remindSwitch.classList.contains('zhouli-on');
+          remindSwitch.setAttribute('aria-checked', on ? 'true' : 'false');
+          console.log('不提醒开关：', on);
+        });
+
+        // 账号切换：清除登录态回登录页
+        document.getElementById('zlSwitchAccountBtn').addEventListener('click', function () {
+          zlLogout();
+          console.log('账号切换，已清除本地登录态');
+          location.href = 'login.html';
+        });
+
+        // 退出登录：确认后清除登录态回登录页
+        document.getElementById('zlLogoutBtn').addEventListener('click', function () {
+          if (confirm('确定退出登录吗？')) {
+            zlLogout();
+            console.log('退出登录成功，已清除本地登录态');
+            location.href = 'login.html';
+          }
+        });
+      })();
+    </script>
+</body>
+
+</html>

@@ -128,10 +128,10 @@ async function zlInit() {
   const [comicRows] = await zlPool.query('SELECT COUNT(*) AS zl_count FROM zl_comic');
   if (comicRows[0].zl_count === 0) {
     const comics = [
-      ['名侦探柯南', '青山刚昌', '小学馆', '悬疑灵异', '更新至1170话', 'images/picture/sou4.jpg', 'japan', 1],
-      ['航海王', '尾田荣一郎', '集英社', '热血', '更新至1201话', 'images/picture/hot5.jpg', 'japan', 2],
-      ['人间同学入魔了！', '西修', '秋田书店', '奇幻', '更新至469话', 'images/picture/hot3.jpg', 'japan', 3],
-      ['香格里拉边境', '硬梨菜', '二三言合 讲谈社', '科幻冒险', '更新至201话', 'images/picture/hot1.jpg', 'japan', 4],
+      ['名侦探柯南', '青山刚昌', '小学馆', '悬疑灵异', '更新至1170话', 'images/picture/comic_conan.jpg', 'japan', 1],
+      ['航海王', '尾田荣一郎', '集英社', '热血', '更新至1201话', 'images/picture/comic_onepiece.jpg', 'japan', 2],
+      ['人间同学入魔了！', '西修', '秋田书店', '奇幻', '更新至469话', 'images/picture/comic_iruma.jpg', 'japan', 3],
+      ['香格里拉边境~粪作猎人向神作游戏前进~', '硬梨菜 不二凉介', '讲谈社', '科幻冒险', '更新至201话', 'images/picture/comic_shangrila.jpg', 'japan', 4],
       ['炎炎消防队', '大久保笃', '讲谈社', '热血', '更新至412话', 'images/picture/hot2.jpg', 'japan', 5],
       ['灵笼', '艺画开天', '哔哩哔哩漫画', '末世科幻', '更新至88话', 'images/picture/sou5.jpg', 'china', 1],
       ['凡人修仙传', '忘语', '哔哩哔哩漫画', '玄幻修仙', '更新至326话', 'images/picture/hot1.jpg', 'china', 2],
