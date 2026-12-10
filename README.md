@@ -26,7 +26,7 @@
 24001010532-周丽/
 ├─ frontend/                  前端静态站点（index/hot/follow/detail/login/register/personal/search/ai/comic/mall/mall-detail/settings）
 │  ├─ admin/                  后台管理页（login.html 登录 + index.html 仪表盘与管理）
-│  ├─ css/                    外部样式（global.css 全站共享、ai.css）
+│  ├─ css/                    外部样式（zhouli.css 全站共享、ai.css）
 │  ├─ js/                     公共脚本与各页面脚本（zl_common.js、zl_ai.js、zl_markdown.js、echarts.min.js）
 │  ├─ fonts/                  iconfont 字体文件（iconfont.css / .ttf / .woff）
 │  └─ images/

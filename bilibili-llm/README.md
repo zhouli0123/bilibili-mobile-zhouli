@@ -39,7 +39,7 @@
 │  ├─ personal.html          我的页（我的服务含 AI 助手入口）
 │  ├─ ai.html                AI 聊天页（手机端B站风格）
 │  ├─ css/
-│  │  ├─ global.css          全站共享样式
+│  │  ├─ zhouli.css          全站共享样式
 │  │  └─ ai.css              AI 聊天页专属样式
 │  ├─ js/
 │  │  ├─ zl_markdown.js      轻量 Markdown 渲染器
