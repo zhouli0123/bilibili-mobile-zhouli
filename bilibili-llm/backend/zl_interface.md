@@ -301,3 +301,13 @@
 | 响应格式 | 成功 `{ "code": 0, "msg": "新增成功", "data": { "zl_id": 4 } }`；重名 `{ "code": 4002, "msg": "用户名已存在", "data": null }`；参数缺失 `{ "code": 4001, "msg": "用户名与密码不能为空", "data": null }` |
 | 说明 | 需携带登录 token（Authorization: Bearer，未登录返回 401）；密码 SHA256 加密入库，头像默认 sou11.jpg；后台「用户管理-新增用户」弹窗调用 |
 | 修改时间 | 2026-12-08 |
+
+## 37. 路由文件合并 + 仪表盘统计接口鉴权修正（2026-12-10 追加 | 周丽 | GLM-5.3-Flash）
+
+| 项 | 内容 |
+|---|---|
+| 变更说明 | 全部 35 个接口从「server.js 内联健康检查 + routes/ 下 5 个路由文件（zl_biz.js / zl_auth.js / zl_admin.js / zl_ai.js / zl_session.js）」合并为 **routes/zl_api.js 单一文件**，按六大区块组织：①健康检查 ②前台公开（视频列表/详情/搜索/分类/漫画）③用户认证（注册/登录/验证码/me）④后台管理（统一鉴权：视频/分类/用户/评论 CRUD + 统计）⑤AI 大模型（对话/流式/语音/图像）⑥AI 会话管理；server.js 改为 `app.use('/api', require('./routes/zl_api'))` 单一挂载。**所有接口的路径、HTTP 方法、请求参数与响应格式均保持不变**，仅代码组织结构变化，MVC 分层不变（业务逻辑仍在 controllers/） |
+| 鉴权修正 | GET /api/admin/stat/overview（仪表盘统计，第 21 条）原挂在公开路由 zl_biz.js 中，未登录可直接访问；现移入 `router.use('/admin', zlAuthRequired)` 鉴权区，**未登录返回 401**，与本文件第 21 条「需登录」的记载一致，满足指导书「未登录访问管理接口须被拦截」。前端后台页加载时已有 zlIsLogin() 守卫且 zlFetch 自动携带 Authorization: Bearer token、401 统一拦截跳转登录页，已登录用户不受影响 |
+| 涉及文件 | 新增 routes/zl_api.js；删除 routes/zl_biz.js、zl_auth.js、zl_admin.js、zl_ai.js、zl_session.js；修改 server.js |
+| 验证记录 | node --check 语法通过；8533 端口临时实例实测：健康检查/公开列表/详情传参 200，统计与后台管理接口未登录 401，demo 登录后携带 token 访问统计 200，AI 会话列表 200 |
+| 修改时间 | 2026-12-10 |

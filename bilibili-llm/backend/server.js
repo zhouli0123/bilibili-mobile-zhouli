@@ -1,6 +1,6 @@
 /**
  * 姓名：周丽 | 学号：24001010532
- * 时间：2026-12-05 | 大模型：GLM-5.3-Flash
+ * 时间：2026-12-10 | 大模型：GLM-5.3-Flash
  * server.js - 哔哩哔哩 AI 助手后端入口（Express 中间层）
  */
 require('dotenv').config();
@@ -32,17 +32,8 @@ app.use(express.static(path.join(__dirname, '..', '..', 'frontend'), {
   }
 }));
 
-// 健康检查
-app.get('/api/zl_hello', (req, res) => {
-  res.json({ code: 0, msg: 'ok', data: '哔哩哔哩 AI 助手后端运行中' });
-});
-
-// 业务路由
-app.use('/api/ai', require('./routes/zl_ai'));
-app.use('/api/zl_sessions', require('./routes/zl_session'));
-app.use('/api', require('./routes/zl_biz'));
-app.use('/api/user', require('./routes/zl_auth'));
-app.use('/api/admin', require('./routes/zl_admin'));
+// 全部接口统一挂载：35 个接口集中定义在 routes/zl_api.js 一个文件中
+app.use('/api', require('./routes/zl_api'));
 
 // 404
 app.use((req, res) => {
