@@ -96,7 +96,7 @@
     .zl-visit-list::-webkit-scrollbar { display: none; }
     .zl-visit-item {
       flex: 0 0 auto;
-      width: 68px;
+      width: 78px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -104,8 +104,8 @@
     }
     .zl-visit-avatar {
       position: relative;
-      width: 52px;
-      height: 52px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       overflow: hidden;
       background: #f1f2f3;
@@ -113,25 +113,35 @@
     .zl-visit-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .zl-visit-avatar.zl-horse { background: #fff; border: 1px solid #e3e5e8; }
     .zl-visit-avatar.zl-horse svg { width: 100%; height: 100%; }
+    .zl-visit-dot {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fb7299;
+      border: 2px solid #fff;
+    }
     .zl-live-tag {
       position: absolute;
-      left: -2px;
-      bottom: -1px;
+      left: -3px;
+      bottom: 0;
       display: flex;
       align-items: center;
-      gap: 2px;
-      height: 13px;
-      padding: 0 4px;
-      border-radius: 7px;
-      background: #fb7299;
+      gap: 2.5px;
+      height: 16px;
+      padding: 0 5px;
+      border-radius: 8px;
+      background: rgba(22, 26, 30, 0.85);
       color: #fff;
-      font-size: 9px;
+      font-size: 9.5px;
       white-space: nowrap;
     }
     .zl-live-tag i {
-      width: 1.5px;
-      height: 5px;
-      background: #fff;
+      width: 1.8px;
+      height: 6px;
+      background: #ff7fa4;
       display: inline-block;
     }
     .zl-visit-name {
@@ -197,12 +207,12 @@
       border-radius: 8px;
       overflow: hidden;
       background: #16181c;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 21 / 9;
       padding: 12px 12px 10px;
       display: flex;
       gap: 6px;
     }
-    .zl-live-main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .zl-live-main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 28px; }
     .zl-live-words { color: #fff; font-size: 15px; line-height: 1.55; font-family: Arial, Helvetica, sans-serif; }
     .zl-live-words p { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
     .zl-live-words span { font-size: 14px; }
@@ -211,8 +221,9 @@
       flex-direction: column;
       gap: 4px;
       color: #fff;
-      font-size: 12px;
+      font-size: 14px;
       margin-top: 6px;
+      line-height: 1.7;
     }
     .zl-live-pairs p { display: flex; gap: 10px; }
     .zl-live-pairs em { font-style: normal; color: #9aa0a6; }
@@ -231,6 +242,19 @@
       color: #ffd84d;
       text-align: right;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+    .zl-live-edu {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 12px;
+      background: rgba(18, 20, 24, 0.82);
+      color: #fff;
+      font-size: 12px;
+      border-radius: 0 10px 0 0;
     }
     .zl-live-green {
       background: linear-gradient(90deg, #1f7a3f 0%, #2f9a52 100%);
@@ -303,7 +327,7 @@
       border-radius: 8px;
       overflow: hidden;
       background: #f1f2f3;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 16 / 10;
     }
     .zl-feed-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .zl-cover-count {
@@ -407,7 +431,7 @@
       <a class="zl-visit-item" href="#" data-user="烤鸭TV">
         <div class="zl-visit-avatar">
           <img src="images/picture/follow_avatar_teacher.png" alt="烤鸭TV">
-          <span class="zl-live-tag"><i></i><i></i>直播中</span>
+          <span class="zl-visit-dot"></span>
         </div>
         <span class="zl-visit-name">烤鸭TV</span>
       </a>
@@ -420,13 +444,13 @@
             <path d="M40 58c4 3 9 3 13 0"></path>
             <path d="M36 34l-7-6 9 1"></path>
           </svg>
+          <span class="zl-visit-dot"></span>
         </div>
         <span class="zl-visit-name">黑马程序员</span>
       </a>
       <a class="zl-visit-item" href="#" data-user="哔哩AI教学资源">
         <div class="zl-visit-avatar">
           <img src="images/picture/follow_avatar_aiteach.png" alt="哔哩AI教学资源">
-          <span class="zl-live-tag"><i></i><i></i>直播中</span>
         </div>
         <span class="zl-visit-name">哔哩AI教学资源</span>
       </a>
@@ -470,8 +494,8 @@
           <div class="zl-live-words">
             <p>rain</p>
             <p>train<span>chain</span></p>
-            <p>chain reaction<span>链式法则</span></p>
-            <p>chain rule<span>链式</span></p>
+            <p>chain reaction<span>链式反应</span></p>
+            <p>chain rule<span>链式法则</span></p>
             <p>.</p>
           </div>
           <div class="zl-live-pairs">
@@ -481,8 +505,11 @@
         </div>
         <div class="zl-live-side">
           <p class="zl-live-yellow">光速英语：每天一次背单词！</p>
-          <p class="zl-live-green">初高中 考研 四六级 雅思托福 SAT GRE GMAT</p>
+          <p class="zl-live-green">背单词终极方向＋本质方法！</p>
+          <p class="zl-live-green">初高段 专升本 四六级 考研</p>
+          <p class="zl-live-green">雅思托福 SAT GRE GMAT</p>
         </div>
+        <span class="zl-live-edu">教育学习</span>
         <div class="zl-live-overlay">
           <span class="zl-live-views">156人看过</span>
           <span class="zl-live-flag"><i></i><i></i>直播中</span>

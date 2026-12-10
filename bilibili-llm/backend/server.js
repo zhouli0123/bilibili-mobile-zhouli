@@ -23,7 +23,14 @@ app.use((req, res, next) => {
 });
 
 // 托管 frontend/ 静态页面（指导书约定的前端目录，即三级项目手机端B站整站，含 AI 聊天页 ai.html）
-app.use(express.static(path.join(__dirname, '..', '..', 'frontend')));
+// HTML 页面禁用缓存，避免改版后浏览器仍显示旧页面；图片等静态资源允许缓存
+app.use(express.static(path.join(__dirname, '..', '..', 'frontend'), {
+  setHeaders: function (res, filePath) {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  }
+}));
 
 // 健康检查
 app.get('/api/zl_hello', (req, res) => {

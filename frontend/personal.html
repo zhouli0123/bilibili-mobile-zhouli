@@ -24,6 +24,25 @@
             background-color: #f5f5f5;
         }
 
+        /* 顶部工具栏（投屏/扫描/装扮/夜间） */
+        .zhouli-personal-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 22px;
+            padding: 10px 16px 6px;
+            background-color: #fff;
+        }
+
+        .zhouli-toolbar-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #61666d;
+        }
+
         /* 用户信息卡 */
         .zhouli-user-card {
             background-color: #fff;
@@ -455,7 +474,7 @@
 
 <body class="zhouli-personal-body">
     <!-- 未登录引导态 -->
-    <main id="zlGuideView" hidden>
+    <main id="zlGuideView" class="zhouli-content-main" hidden>
         <div class="zhouli-guide-wrap">
             <h1 class="zhouli-guide-title">登录即可体验完整功能</h1>
             <div class="zhouli-guide-avatar">
@@ -472,7 +491,42 @@
     </main>
 
     <!-- 已登录态 -->
-    <main id="zlMainView" hidden>
+    <main id="zlMainView" class="zhouli-content-main" hidden>
+        <!-- 顶部工具栏（投屏/扫描/装扮/夜间） -->
+        <div class="zhouli-personal-toolbar">
+            <button class="zhouli-toolbar-icon" type="button" title="投屏">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"></path>
+                    <path d="M2 12a6 6 0 0 1 6 6"></path>
+                    <path d="M2 16a2 2 0 0 1 2 2"></path>
+                    <path d="M2 20h.01"></path>
+                </svg>
+            </button>
+            <button class="zhouli-toolbar-icon" type="button" title="扫一扫">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                    <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                    <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                    <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                    <path d="M7 12h10"></path>
+                </svg>
+            </button>
+            <button class="zhouli-toolbar-icon" type="button" title="装扮">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
+                </svg>
+            </button>
+            <button class="zhouli-toolbar-icon" type="button" title="夜间">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"></path>
+                </svg>
+            </button>
+        </div>
+
         <!-- 用户信息卡 -->
         <section class="zhouli-user-card">
             <div class="zhouli-user-row">

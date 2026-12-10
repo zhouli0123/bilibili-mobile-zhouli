@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   姓名：周丽 | 学号：24001010532
-  时间：2026-12-07 | 大模型：GLM-5.3-Flash
-  mall.html 会员购商城首页（搜索、圆形入口、分类胶囊 tab、推荐卡、新人券包、商品瀑布流）
+  时间：2026-12-08 | 大模型：GLM-5.3-Flash
+  mall.html 会员购商城首页（蓝色渐变搜索区、徽章圆形入口、分类胶囊 tab、推荐卡、新人券包、商品瀑布流）
   说明：点击「哀鸿城破十日记」卡片进入 mall-detail.html 商品详情页
-  素材目录：images/picture/（mall_ 前缀，全部本地）
+  素材目录：images/picture/（mall_wu/tao/w/sheng/kuai 徽章图 + mall_ 推广图，全部本地）
 -->
 <html lang="zh-CN">
 
@@ -21,49 +21,30 @@
       padding-bottom: 76px;
     }
 
-    /* ===== 顶部 logo 行 ===== */
-    .zl-logo-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 40px;
-      padding: 0 12px;
-      background: #fff;
+    /* ===== 顶部蓝色渐变区（搜索栏 + 徽章入口） ===== */
+    .zhouli-mall-top {
+      background: linear-gradient(180deg, #5cb9ec 0%, #96d9f7 100%);
+      padding-bottom: 6px;
     }
-    .zl-logo-text {
-      font-size: 17px;
-      font-weight: 800;
-      color: #fb7299;
-      letter-spacing: -0.5px;
-    }
-    .zl-logo-text small {
-      display: block;
-      font-size: 8px;
-      font-weight: 400;
-      color: #9499a0;
-      letter-spacing: 0;
-    }
-    .zl-logo-actions { display: flex; align-items: center; gap: 14px; }
-    .zl-logo-actions a { color: #61666d; display: flex; }
 
     /* ===== 搜索栏 ===== */
     .zl-mall-search {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 10px 10px;
-      background: #fff;
+      padding: 10px 10px 4px;
+      background: transparent;
     }
     .zl-mall-searchbox {
       flex: 1;
       display: flex;
       align-items: center;
       gap: 6px;
-      height: 34px;
-      padding: 0 12px;
+      height: 36px;
+      padding: 0 14px;
       background: #fff;
-      border: 1.5px solid #bfe3f7;
-      border-radius: 17px;
+      border: none;
+      border-radius: 18px;
     }
     .zl-mall-searchbox svg { width: 15px; height: 15px; color: #9499a0; flex-shrink: 0; }
     .zl-mall-searchbox input {
@@ -76,50 +57,64 @@
     }
     .zl-mall-search-btn {
       flex-shrink: 0;
-      height: 34px;
-      padding: 0 20px;
-      border-radius: 17px;
-      background: #45a3e6;
+      height: 36px;
+      padding: 0 22px;
+      border-radius: 18px;
+      background: #2f9ce8;
       color: #fff;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
     }
 
-    /* ===== 圆形快捷入口（横向可滑动，还原截图中第六项被裁切效果） ===== */
+    /* ===== 徽章圆形入口（横向滑动，末项截断） ===== */
     .zl-mall-quick {
       display: flex;
-      gap: 10px;
-      padding: 12px 6px 10px;
-      background: linear-gradient(180deg, #cfeeff 0%, #e8f7ff 100%);
+      gap: 2px;
+      padding: 8px 4px 6px;
+      background: transparent;
       overflow-x: auto;
       scrollbar-width: none;
     }
     .zl-mall-quick::-webkit-scrollbar { display: none; }
     .zl-quick-item {
-      flex: 0 0 62px;
+      flex: 0 0 70px;
       min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 5px;
     }
-    .zl-quick-circle {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: 2px solid #9fd8f2;
-      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e6f6ff 70%);
+    .zhouli-quick-badge {
+      width: 70px;
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(120, 190, 230, 0.28);
+      flex-shrink: 0;
     }
-    .zl-quick-circle svg { width: 24px; height: 24px; color: #59a9cd; }
+    .zhouli-quick-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transform-origin: center;
+    }
+    /* 各徽章花瓣圆直径不同(白底已转透明)，scale=图片帧尺寸/圆直径，与容器无关（类挂在img自身上） */
+    img.zhouli-badge-wu { transform: scale(1.17); }
+    img.zhouli-badge-tiao { transform: scale(1.22); }
+    img.zhouli-badge-w { transform: scale(1.35); }
+    img.zhouli-badge-sheng { transform: scale(1.10); }
+    img.zhouli-badge-kuai { transform: scale(1.03); }
+    img.zhouli-badge-ge { transform: scale(1.05); }
+    .zhouli-quick-badge.zhouli-plain {
+      background: #eaf6fd;
+      border-radius: 50%;
+    }
+    .zhouli-quick-badge svg { width: 26px; height: 26px; color: #59a9cd; }
     .zl-quick-label {
-      font-size: 11px;
-      color: #ff6b9d;
+      font-size: 12px;
+      color: #2b2b2b;
       white-space: nowrap;
-      transform: scale(0.95);
     }
 
     /* ===== 分类胶囊 tab ===== */
@@ -168,7 +163,7 @@
       background: #fff;
     }
     .zl-kicker {
-      background: linear-gradient(180deg, #ffeef4 0%, #ffdbe8 100%);
+      background: #fff;
       border-radius: 8px;
       padding: 5px;
       overflow: hidden;
@@ -185,54 +180,45 @@
       font-size: 13px;
       color: #18191c;
       text-align: center;
-      margin: 5px 0 4px;
+      margin: 3px 0 5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .zl-kicker-tag {
       display: block;
-      background: #fff;
+      background: #fce4ee;
       border-radius: 4px;
       font-size: 11px;
-      color: #ff6b9d;
+      color: #ea7ba1;
       text-align: center;
       padding: 2px 0;
-      transform: scale(0.94);
       white-space: nowrap;
     }
 
-    /* ===== 新人券包条 ===== */
+    /* ===== 新人券包条（整条插画图 + 透明领取热区） ===== */
     .zl-mall-newcomer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      position: relative;
       margin: 8px 6px;
-      padding: 8px 12px;
       border-radius: 8px;
-      background: linear-gradient(90deg, #6fc0ea 0%, #a6dcf5 100%);
       overflow: hidden;
+      background: none;
     }
-    .zl-newcomer-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .zl-newcomer-price {
-      font-size: 20px;
-      font-weight: 800;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .zl-newcomer-name { font-size: 15px; font-weight: 700; color: #fff; flex-shrink: 0; }
-    .zl-newcomer-time { font-size: 12px; color: #ffffff; white-space: nowrap; }
-    .zl-newcomer-time b { font-weight: 600; }
-    .zl-newcomer-btn {
-      flex-shrink: 0;
-      height: 28px;
-      padding: 0 14px;
-      border-radius: 14px;
-      background: #ffe14d;
-      color: #8a4b00;
+    .zl-newcomer-img { display: block; width: 100%; }
+    .zl-newcomer-hit {
+      position: absolute;
+      right: 2%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18%;
+      height: 66%;
+      border-radius: 999px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
       font-size: 13px;
       font-weight: 700;
+      color: transparent;
     }
 
     /* ===== 商品瀑布流（两列） ===== */
@@ -266,7 +252,7 @@
       object-fit: cover;
       display: block;
     }
-    .zl-cover-tall { padding-top: 125%; }
+    .zl-cover-tall { padding-top: 100%; }
     .zl-cover-square { padding-top: 100%; }
     .zl-cover-wide { padding-top: 62.5%; }
     .zl-cover-camera { padding-top: 52%; background: #fff; }
@@ -338,7 +324,7 @@
       height: 20px;
       padding: 0 7px;
       border-radius: 10px;
-      background: linear-gradient(90deg, #ff4d6d 0%, #ff7a8a 100%);
+      background: rgba(45, 45, 45, 0.78);
       color: #fff;
       font-size: 11px;
       font-weight: 600;
@@ -347,12 +333,27 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: #fff;
+      background: #ff5c8a;
       animation: zlPulse 1.4s ease-in-out infinite;
     }
     @keyframes zlPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.35; transform: scale(0.7); }
+    }
+    /* 相机卡左上 BANDAI 品牌标 */
+    .zl-bandai {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #fff;
+      color: #e60012;
+      font-size: 11px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.5px;
+      font-family: Arial, sans-serif;
     }
     .zl-badge-discount {
       position: absolute;
@@ -410,24 +411,8 @@
     </span>
   </div>
 
-  <!-- logo 行 -->
-  <div class="zl-logo-row">
-    <div class="zl-logo-text">会员购<small>bilibili mall</small></div>
-    <div class="zl-logo-actions">
-      <a href="search.html" aria-label="搜索">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
-      </a>
-      <a href="personal.html" aria-label="我的">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-      </a>
-    </div>
-  </div>
+  <!-- 顶部蓝色渐变区：搜索栏 + 徽章入口 -->
+  <div class="zhouli-mall-top">
 
   <!-- 搜索栏 -->
   <header class="zl-mall-search">
@@ -441,64 +426,46 @@
     <button class="zl-mall-search-btn" id="zlMallSearchBtn">搜索</button>
   </header>
 
-  <!-- 圆形快捷入口 -->
+  <!-- 徽章圆形入口（五/条/悟/生/快 + 末项截断的个人中心） -->
   <nav class="zl-mall-quick" aria-label="会员购快捷入口">
     <a class="zl-quick-item" href="#">
-      <div class="zl-quick-circle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M6 2h12l1 4H5z"></path>
-          <path d="M5 6v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6"></path>
-          <path d="M9 11h6"></path>
-        </svg>
+      <div class="zhouli-quick-badge">
+        <img src="images/picture/mall_wu.png" alt="五" class="zhouli-badge-wu">
       </div>
       <span class="zl-quick-label">我的订单</span>
     </a>
     <a class="zl-quick-item" href="#">
-      <div class="zl-quick-circle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="9" cy="20" r="1.6"></circle>
-          <circle cx="18" cy="20" r="1.6"></circle>
-          <path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 7H6"></path>
-        </svg>
+      <div class="zhouli-quick-badge">
+        <img src="images/picture/mall_tao.png" alt="条" class="zhouli-badge-tiao">
       </div>
       <span class="zl-quick-label">购物车</span>
     </a>
     <a class="zl-quick-item" href="#">
-      <div class="zl-quick-circle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"></path>
-          <path d="M12 8v10" stroke-dasharray="2 2"></path>
-        </svg>
+      <div class="zhouli-quick-badge">
+        <img src="images/picture/mall_w.png" alt="悟" class="zhouli-badge-w">
       </div>
       <span class="zl-quick-label">优惠券</span>
     </a>
     <a class="zl-quick-item" href="#">
-      <div class="zl-quick-circle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"></path>
-        </svg>
+      <div class="zhouli-quick-badge">
+        <img src="images/picture/mall_sheng.png" alt="生" class="zhouli-badge-sheng">
       </div>
       <span class="zl-quick-label">商品收藏</span>
     </a>
     <a class="zl-quick-item" href="#">
-      <div class="zl-quick-circle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"></path>
-          <circle cx="12" cy="10" r="2.4"></circle>
-        </svg>
+      <div class="zhouli-quick-badge">
+        <img src="images/picture/mall_kuai.png" alt="快" class="zhouli-badge-kuai">
       </div>
       <span class="zl-quick-label">商品足迹</span>
     </a>
     <a class="zl-quick-item" href="personal.html">
-      <div class="zl-quick-circle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
+      <div class="zhouli-quick-badge">
+        <img src="images/picture/mall_ge.png" alt="个人中心" class="zhouli-badge-ge">
       </div>
       <span class="zl-quick-label">个人中心</span>
     </a>
   </nav>
+  </div>
 
   <!-- 分类胶囊 tab -->
   <div class="zl-mall-tabs" id="zlMallTabs">
@@ -519,35 +486,31 @@
   <!-- 推荐横滑卡 -->
   <section class="zl-mall-kickers">
     <a class="zl-kicker" href="#" data-goods="全职高手">
-      <div class="zl-kicker-img"><img src="images/picture/mall_hero_plush.png" alt="全职高手"></div>
       <div class="zl-kicker-name">全职高手</div>
+      <div class="zl-kicker-img"><img src="images/picture/mall_hero_plush.png" alt="全职高手"></div>
       <span class="zl-kicker-tag">超值优惠</span>
     </a>
     <a class="zl-kicker" href="#" data-goods="撒野">
-      <div class="zl-kicker-img"><img src="images/picture/mall_sky_poster.png" alt="撒野"></div>
       <div class="zl-kicker-name">撒野</div>
+      <div class="zl-kicker-img"><img src="images/picture/mall_sky_poster.png" alt="撒野"></div>
       <span class="zl-kicker-tag">超值好价</span>
     </a>
     <a class="zl-kicker" href="#" data-goods="雾山五行">
-      <div class="zl-kicker-img"><img src="images/picture/mall_kicker_wushan.png" alt="雾山五行"></div>
       <div class="zl-kicker-name">雾山五行</div>
+      <div class="zl-kicker-img"><img src="images/picture/mall_kicker_wushan.png" alt="雾山五行"></div>
       <span class="zl-kicker-tag">好物推荐</span>
     </a>
     <a class="zl-kicker" href="#" data-goods="爱上她的理由">
-      <div class="zl-kicker-img"><img src="images/picture/mall_chara_girl.png" alt="爱上她的理由"></div>
       <div class="zl-kicker-name">爱上她的理由</div>
+      <div class="zl-kicker-img"><img src="images/picture/mall_chara_girl.png" alt="爱上她的理由"></div>
       <span class="zl-kicker-tag">惊喜折扣</span>
     </a>
   </section>
 
   <!-- 新人券包 -->
   <section class="zl-mall-newcomer">
-    <div class="zl-newcomer-left">
-      <span class="zl-newcomer-price">¥37</span>
-      <span class="zl-newcomer-name">新人券包</span>
-      <span class="zl-newcomer-time">仅剩<b id="zlCountdown">10:30:41</b></span>
-    </div>
-    <button class="zl-newcomer-btn" id="zlNewcomerBtn" type="button">立即领取</button>
+    <img class="zl-newcomer-img" src="images/picture/mall_kajian.png" alt="¥37 新人券包 立即领取">
+    <button class="zl-newcomer-hit" id="zlNewcomerBtn" type="button" aria-label="立即领取"></button>
   </section>
 
   <!-- 商品瀑布流 -->
@@ -567,7 +530,7 @@
             </svg>
           </span>
         </div>
-        <div class="zl-mall-dots"><i class="zl-on"></i><i></i><i></i></div>
+        <div class="zl-mall-dots"><i class="zl-on"></i><i></i><i></i><i></i></div>
       </div>
     </a>
 
@@ -582,7 +545,7 @@
         <div class="zl-price-row">
           <span class="zl-price-label">到手价</span>
           <span class="zl-price-now"><small>¥</small>2</span>
-          <span class="zl-price-unit">/抽起</span>
+          <span class="zl-price-unit">/起</span>
         </div>
       </div>
     </a>
@@ -602,7 +565,7 @@
     <a class="zl-mall-card" href="#" data-goods="复古相机 二手相机专场">
       <div class="zl-mall-cover zl-cover-camera">
         <img src="images/picture/mall_camera_set.png" alt="复古相机">
-        <span class="zl-badge-discount">2折</span>
+        <span class="zl-bandai">BANDAI</span>
       </div>
       <div class="zl-mall-card-info">
         <div class="zl-mall-card-title">复古胶片相机 三件套</div>
@@ -682,21 +645,6 @@
       });
     });
 
-    // 3) 新人券包倒计时（10:30:41 起逐秒递减）
-    var zlLeft = 10 * 3600 + 30 * 60 + 41;
-    var zlCdEl = document.getElementById('zlCountdown');
-    function zlPad(n) { return n < 10 ? '0' + n : '' + n; }
-    function zlTick() {
-      if (zlLeft <= 0) { zlCdEl.textContent = '00:00:00'; return; }
-      zlLeft--;
-      var h = Math.floor(zlLeft / 3600);
-      var m = Math.floor((zlLeft % 3600) / 60);
-      var s = zlLeft % 60;
-      zlCdEl.textContent = zlPad(h) + ':' + zlPad(m) + ':' + zlPad(s);
-    }
-    zlTick();
-    setInterval(zlTick, 1000);
-
     // 4) 轻提示
     var zlToastEl = document.getElementById('zlToast');
     var zlToastTimer = null;
@@ -707,13 +655,11 @@
       zlToastTimer = setTimeout(function () { zlToastEl.classList.remove('zl-show'); }, 1800);
     }
 
-    // 5) 领取新人券包
+    // 5) 领取新人券包（透明热区点击，横幅外观保持不变，仅弹提示）
     document.getElementById('zlNewcomerBtn').addEventListener('click', function () {
       var btn = document.getElementById('zlNewcomerBtn');
-      btn.textContent = '已领取';
       btn.disabled = true;
-      btn.style.background = '#e6e6e6';
-      btn.style.color = '#999';
+      btn.style.cursor = 'default';
       zlToast('¥37 新人券包已放入卡包');
     });
 

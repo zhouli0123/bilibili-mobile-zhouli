@@ -518,6 +518,8 @@
           location.href = 'search.html' + (kw ? '?kw=' + encodeURIComponent(kw) : '');
         }
         input.addEventListener('keydown', function (e) { if (e.key === 'Enter') goSearch(); });
+        // 与真实 B 站一致：点击首页搜索框直接进入搜索页（关键词带到搜索页）
+        input.addEventListener('click', goSearch);
       })();
     </script>
 </body>
