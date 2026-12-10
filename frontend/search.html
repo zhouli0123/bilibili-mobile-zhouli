@@ -196,6 +196,8 @@
           : '';
         return '<div class="zhouli-hot-item" data-kw="' + item.w + '"><span>' + item.w + '</span>' + badge + '</div>';
       }).join('');
+      // 搜索框占位文字与热搜词联动（对照参考图搜索框内显示热搜词）
+      zlKeyword.placeholder = zlHotWords[0].w;
       zlHotGrid.querySelectorAll('.zhouli-hot-item').forEach(function (el) {
         el.addEventListener('click', function () { zlKeyword.value = el.dataset.kw; zlDoSearch(); });
       });
