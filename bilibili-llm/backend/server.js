@@ -35,6 +35,13 @@ app.use(express.static(path.join(__dirname, '..', '..', 'frontend'), {
 // 全部接口统一挂载：35 个接口集中定义在 routes/zl_api.js 一个文件中
 app.use('/api', require('./routes/zl_api'));
 
+// 统一处理 /favicon.ico 请求：浏览器自动请求时返回B站风格粉色SVG图标，避免所有页面控制台404报错
+app.get('/favicon.ico', (req, res) => {
+  res.setHeader('Content-Type', 'image/svg+xml');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.send('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#fb7299"/><text y="0.9em" x="50" text-anchor="middle" font-size="70">📺</text></svg>');
+});
+
 // 404
 app.use((req, res) => {
   res.status(404).json({ code: 404, msg: '接口不存在：' + req.originalUrl, data: null });
@@ -46,17 +53,21 @@ app.use((err, req, res, next) => {
   res.status(500).json({ code: 5000, msg: '服务器内部错误：' + err.message, data: null });
 });
 
+// 先启动静态托管服务：即使数据库未启动/连接失败，前端静态页面仍可通过本端口打开，
+// 页面展示前端本地写死的兜底数据；仅 /api/* 动态接口不可用。
+app.listen(PORT, () => {
+  console.log(`==========================================`);
+  console.log(`哔哩哔哩 AI 助手后端已启动：http://localhost:${PORT}`);
+  console.log(`手机端B站整站（三级项目）：http://localhost:${PORT}/index.html`);
+  console.log(`AI 聊天页：http://localhost:${PORT}/ai.html`);
+  console.log(`==========================================`);
+});
+
+// 数据库初始化放在监听之后执行；失败只告警不退出进程，保证静态页面可访问
 zlInit()
   .then(() => {
-    app.listen(PORT, () => {
-      console.log(`==========================================`);
-      console.log(`哔哩哔哩 AI 助手后端已启动：http://localhost:${PORT}`);
-      console.log(`手机端B站整站（三级项目）：http://localhost:${PORT}/index.html`);
-      console.log(`AI 聊天页：http://localhost:${PORT}/ai.html`);
-      console.log(`==========================================`);
-    });
+    console.log('数据库初始化完成，动态接口已可用。');
   })
   .catch(e => {
-    console.error('数据库初始化失败，请检查 backend/.env 配置：', e.message);
-    process.exit(1);
+    console.warn('数据库初始化失败（不影响静态页面打开），请检查 backend/.env 配置：', e.message);
   });

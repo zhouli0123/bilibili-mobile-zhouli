@@ -57,10 +57,18 @@ async function zlAdminVideoUpdate(req, res) {
     const id = Number(req.params.id);
     const { title, cover, upName, categoryId, desc, duration } = req.body || {};
     if (!id) return res.json({ code: 4001, msg: '参数缺失：id 不能为空', data: null });
-    await zlPool.query(
-      'UPDATE zl_video SET zl_title=?, zl_cover=?, zl_up_name=?, zl_category_id=?, zl_desc=?, zl_duration=? WHERE zl_id=?',
-      [title, cover || '', upName, categoryId, desc || '', duration || '00:00', id]
-    );
+    // 动态 UPDATE：只修改请求中传入的字段，未传字段保持原值（避免 NOT NULL 列被置空）
+    const sets = [];
+    const params = [];
+    if (title !== undefined) { sets.push('zl_title=?'); params.push(title); }
+    if (cover !== undefined) { sets.push('zl_cover=?'); params.push(cover); }
+    if (upName !== undefined) { sets.push('zl_up_name=?'); params.push(upName); }
+    if (categoryId !== undefined) { sets.push('zl_category_id=?'); params.push(Number(categoryId) || 1); }
+    if (desc !== undefined) { sets.push('zl_desc=?'); params.push(desc); }
+    if (duration !== undefined) { sets.push('zl_duration=?'); params.push(duration); }
+    if (!sets.length) return res.json({ code: 4001, msg: '没有需要修改的字段', data: null });
+    params.push(id);
+    await zlPool.query(`UPDATE zl_video SET ${sets.join(', ')} WHERE zl_id=?`, params);
     res.json({ code: 0, msg: '修改成功', data: null });
   } catch (e) {
     res.json({ code: 5004, msg: '修改视频失败：' + e.message, data: null });
@@ -103,8 +111,16 @@ async function zlAdminCategoryAdd(req, res) {
 async function zlAdminCategoryUpdate(req, res) {
   try {
     const id = Number(req.params.id);
+    if (!id) return res.json({ code: 4001, msg: '参数缺失：id 不能为空', data: null });
     const { name, sort } = req.body || {};
-    await zlPool.query('UPDATE zl_category SET zl_name=?, zl_sort=? WHERE zl_id=?', [name, Number(sort) || 0, id]);
+    // 动态 UPDATE：只修改传入字段
+    const sets = [];
+    const params = [];
+    if (name !== undefined) { sets.push('zl_name=?'); params.push(name); }
+    if (sort !== undefined) { sets.push('zl_sort=?'); params.push(Number(sort) || 0); }
+    if (!sets.length) return res.json({ code: 4001, msg: '没有需要修改的字段', data: null });
+    params.push(id);
+    await zlPool.query(`UPDATE zl_category SET ${sets.join(', ')} WHERE zl_id=?`, params);
     res.json({ code: 0, msg: '修改成功', data: null });
   } catch (e) {
     res.json({ code: 5004, msg: '修改分类失败：' + e.message, data: null });
@@ -160,7 +176,7 @@ async function zlAdminUserAdd(req, res) {
     const hash = crypto.createHash('sha256').update(String(password)).digest('hex');
     const [r] = await zlPool.query(
       'INSERT INTO zl_user (zl_username, zl_password, zl_nickname, zl_avatar, zl_phone) VALUES (?,?,?,?,?)',
-      [username, hash, nickname || 'bili_' + username, avatar || 'images/picture/sou11.jpg', phone || null]
+      [username, hash, nickname || 'bili_' + username, avatar || 'images/picture/sou11.jpg', phone || '']
     );
     res.json({ code: 0, msg: '新增成功', data: { zl_id: r.insertId } });
   } catch (e) {
@@ -171,8 +187,23 @@ async function zlAdminUserAdd(req, res) {
 async function zlAdminUserUpdate(req, res) {
   try {
     const id = Number(req.params.id);
-    const { nickname } = req.body || {};
-    await zlPool.query('UPDATE zl_user SET zl_nickname=? WHERE zl_id=?', [nickname, id]);
+    if (!id) return res.json({ code: 4001, msg: '参数缺失：id 不能为空', data: null });
+    const { nickname, avatar, password } = req.body || {};
+    // 动态 UPDATE：只修改传入字段；密码传入时重新 SHA256 加密
+    const sets = [];
+    const params = [];
+    if (nickname !== undefined) { sets.push('zl_nickname=?'); params.push(nickname); }
+    if (avatar !== undefined) { sets.push('zl_avatar=?'); params.push(avatar); }
+    if (password !== undefined && password !== '') {
+      if (String(password).length < 6) {
+        return res.json({ code: 4001, msg: '密码长度不能少于 6 位', data: null });
+      }
+      sets.push('zl_password=?');
+      params.push(crypto.createHash('sha256').update(String(password)).digest('hex'));
+    }
+    if (!sets.length) return res.json({ code: 4001, msg: '没有需要修改的字段', data: null });
+    params.push(id);
+    await zlPool.query(`UPDATE zl_user SET ${sets.join(', ')} WHERE zl_id=?`, params);
     res.json({ code: 0, msg: '修改成功', data: null });
   } catch (e) {
     res.json({ code: 5004, msg: '修改用户失败：' + e.message, data: null });

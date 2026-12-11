@@ -4,7 +4,8 @@
   "description": "哔哩哔哩 AI 助手后端 - LLM应用设计实验（基础AI聊天）",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "static": "node ../../zl_static_server.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
