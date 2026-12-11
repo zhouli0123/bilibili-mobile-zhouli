@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <!--
@@ -9,6 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23fb7299'/><text y='0.9em' x='50' text-anchor='middle' font-size='70'>📺</text></svg>">
     <title>热门 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
     <link rel="stylesheet" href="css/zhouli.css">
     <link rel="stylesheet" href="fonts/iconfont.css">
@@ -123,6 +124,8 @@
         .zhouli-hot-item:last-child {
             border-bottom: none;
         }
+        /* 接口空态提示 */
+        .zhouli-list-empty { padding: 40px 0; text-align: center; color: #9499a0; font-size: 13px; }
         .zhouli-hot-thumb {
             position: relative;
             width: 49.5%;
@@ -346,171 +349,9 @@
                 <span class="zhouli-shortcut-label">AI推荐</span>
             </a>
         </div>
-        <!-- 热门视频列表 -->
-        <section class="zhouli-hot-list">
-            <!-- 1 -->
-            <a class="zhouli-hot-item" href="detail.html?id=1">
-                <div class="zhouli-hot-thumb">
-                    <img src="images/picture/hot1.jpg" alt="凡人修仙传">
-                    <div class="zhouli-hot-duration">21:31</div>
-                </div>
-                <div class="zhouli-hot-info">
-                    <div class="zhouli-hot-title">凡人修仙传：第196话 慕兰之战20</div>
-                    <div class="zhouli-hot-meta">
-                        <div class="zhouli-hot-meta-left">
-                            <div class="zhouli-hot-up">
-                                <span class="zhouli-hot-up-badge">UP</span>
-                                哔哩哔哩国创
-                            </div>
-                            <div class="zhouli-hot-views">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9499a0"
-                                    stroke-width="2">
-                                    <rect x="2" y="5" width="20" height="14" rx="3" />
-                                    <path d="m10 9 5 3-5 3z" />
-                                </svg>
-                                120.5万播放 · 1小…
-                            </div>
-                        </div>
-                        <button class="zhouli-hot-more">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <circle cx="5" cy="12" r="2" />
-                                <circle cx="12" cy="12" r="2" />
-                                <circle cx="19" cy="12" r="2" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </a>
-            <a class="zhouli-hot-item" href="detail.html?id=2">
-                <div class="zhouli-hot-thumb">
-                    <img src="images/picture/hot2.jpg" alt="光速塌房">
-                    <div class="zhouli-hot-duration">10:02</div>
-                </div>
-                <div class="zhouli-hot-info">
-                    <div class="zhouli-hot-title">火爆全网 光速塌房 老赖之女也能洗白？</div>
-                    <div class="zhouli-hot-meta">
-                        <div class="zhouli-hot-meta-left">
-                            <div class="zhouli-hot-up">
-                                <span class="zhouli-hot-up-badge">UP</span>
-                                三代鹿人
-                            </div>
-                            <div class="zhouli-hot-views">
-                                <span class="zhouli-hot-like">5万点赞</span>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9499a0"
-                                    stroke-width="2">
-                                    <rect x="2" y="5" width="20" height="14" rx="3" />
-                                    <path d="m10 9 5 3-5 3z" />
-                                </svg>
-                                74.5万播放 · 17小…
-                            </div>
-                        </div>
-                        <button class="zhouli-hot-more">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <circle cx="5" cy="12" r="2" />
-                                <circle cx="12" cy="12" r="2" />
-                                <circle cx="19" cy="12" r="2" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </a>
-            <a class="zhouli-hot-item" href="detail.html?id=3">
-                <div class="zhouli-hot-thumb">
-                    <img src="images/picture/hot3.jpg" alt="シャルル">
-                    <div class="zhouli-hot-duration">3:49</div>
-                </div>
-                <div class="zhouli-hot-info">
-                    <div class="zhouli-hot-title">シャルル / flower</div>
-                    <div class="zhouli-hot-meta">
-                        <div class="zhouli-hot-meta-left">
-                            <div class="zhouli-hot-up">
-                                <span class="zhouli-hot-up-badge">UP</span>
-                                須田景凪_balloon
-                            </div>
-                            <div class="zhouli-hot-views">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9499a0"
-                                    stroke-width="2">
-                                    <rect x="2" y="5" width="20" height="14" rx="3" />
-                                    <path d="m10 9 5 3-5 3z" />
-                                </svg>
-                                8.4万播放 · 2天前
-                            </div>
-                        </div>
-                        <button class="zhouli-hot-more">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <circle cx="5" cy="12" r="2" />
-                                <circle cx="12" cy="12" r="2" />
-                                <circle cx="19" cy="12" r="2" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </a>
-            <a class="zhouli-hot-item" href="detail.html?id=4">
-                <div class="zhouli-hot-thumb">
-                    <img src="images/picture/hot4.jpg" alt="睡觉视频">
-                    <div class="zhouli-hot-duration">0:41</div>
-                </div>
-                <div class="zhouli-hot-info">
-                    <div class="zhouli-hot-title">我在5:20睡觉，13:14准时起床</div>
-                    <div class="zhouli-hot-meta">
-                        <div class="zhouli-hot-meta-left">
-                            <div class="zhouli-hot-up">
-                                <span class="zhouli-hot-up-badge">UP</span>
-                                我不叫流星yu
-                            </div>
-                            <div class="zhouli-hot-views">
-                                <span class="zhouli-hot-like">12万点赞</span>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9499a0"
-                                    stroke-width="2">
-                                    <rect x="2" y="5" width="20" height="14" rx="3" />
-                                    <path d="m10 9 5 3-5 3z" />
-                                </svg>
-                                37.5万播放 · 10月1…
-                            </div>
-                        </div>
-                        <button class="zhouli-hot-more">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <circle cx="5" cy="12" r="2" />
-                                <circle cx="12" cy="12" r="2" />
-                                <circle cx="19" cy="12" r="2" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </a>
-            <a class="zhouli-hot-item" href="detail.html?id=5">
-                <div class="zhouli-hot-thumb">
-                    <img src="images/picture/hot5.jpg" alt="朋友的酒">
-                    <div class="zhouli-hot-duration">15:26</div>
-                </div>
-                <div class="zhouli-hot-info">
-                    <div class="zhouli-hot-title">朋友的酒丨变成游戏了？！【Bilibili Toy】</div>
-                    <div class="zhouli-hot-meta">
-                        <div class="zhouli-hot-meta-left">
-                            <div class="zhouli-hot-up">
-                                <span class="zhouli-hot-up-badge">UP</span>
-                                官方频道
-                            </div>
-                            <div class="zhouli-hot-views">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9499a0"
-                                    stroke-width="2">
-                                    <rect x="2" y="5" width="20" height="14" rx="3" />
-                                    <path d="m10 9 5 3-5 3z" />
-                                </svg>
-                                56.2万播放 · 3天前
-                            </div>
-                        </div>
-                        <button class="zhouli-hot-more">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <circle cx="5" cy="12" r="2" />
-                                <circle cx="12" cy="12" r="2" />
-                                <circle cx="19" cy="12" r="2" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </a>
+        <!-- 热门视频列表（核心数据，由 GET /api/videos 接口驱动渲染） -->
+        <section class="zhouli-hot-list" id="zlHotList">
+            <div class="zhouli-list-empty" id="zlHotListTip">正在从接口加载热门视频数据…</div>
         </section>
     </main>
     <!-- 底部导航栏 -->
@@ -559,7 +400,7 @@
     </nav>
     <script src="js/zl_common.js"></script>
     <script>
-      // 姓名：周丽 | 学号：24001010532 | 热门页搜索框跳转搜索页
+      // 姓名：周丽 | 学号：24001010532 | 热门页搜索框跳转搜索页 + 热门列表接口渲染
       (function () {
         var input = document.getElementById('zlSearchInput');
         function goSearch() {
@@ -567,6 +408,47 @@
           location.href = 'search.html' + (kw ? '?kw=' + encodeURIComponent(kw) : '');
         }
         input.addEventListener('keydown', function (e) { if (e.key === 'Enter') goSearch(); });
+      })();
+
+      // 热门视频列表：核心数据由 GET /api/videos 接口驱动
+      (function () {
+        var list = document.getElementById('zlHotList');
+        var tip = document.getElementById('zlHotListTip');
+        if (!list) return;
+        function zlFmt(n) {
+          n = Number(n) || 0;
+          if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '万';
+          return String(n);
+        }
+        var playSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9499a0" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3" /><path d="m10 9 5 3-5 3z" /></svg>';
+        var moreSvg = '<button class="zhouli-hot-more"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg></button>';
+        zlFetch('/api/videos?page=1&size=20').then(function (body) {
+          console.log('热门视频列表接口返回：', body);
+          if (body.code !== 0 || !body.data.list || !body.data.list.length) {
+            if (tip) tip.textContent = '热门数据来自 /api/videos 接口（后端未启动或无数据，核心数据区为空）';
+            return;
+          }
+          if (tip) tip.remove();
+          list.innerHTML = body.data.list.map(function (v) {
+            var views = '<span class="zhouli-hot-like">' + zlFmt(v.zl_like_count) + '点赞</span>' + playSvg +
+              '<span>' + zlFmt(v.zl_play_count) + '播放</span>';
+            return '<a class="zhouli-hot-item" href="detail.html?id=' + v.zl_id + '">' +
+              '<div class="zhouli-hot-thumb">' +
+                '<img src="' + v.zl_cover + '" alt="' + v.zl_title + '" onerror="this.src=\'images/picture/hot1.jpg\'">' +
+                (v.zl_duration ? '<div class="zhouli-hot-duration">' + v.zl_duration + '</div>' : '') +
+              '</div>' +
+              '<div class="zhouli-hot-info">' +
+                '<div class="zhouli-hot-title">' + v.zl_title + '</div>' +
+                '<div class="zhouli-hot-meta">' +
+                  '<div class="zhouli-hot-meta-left">' +
+                    '<div class="zhouli-hot-up"><span class="zhouli-hot-up-badge">UP</span>' + (v.zl_up_name || '未知UP主') + '</div>' +
+                    '<div class="zhouli-hot-views">' + views + '</div>' +
+                  '</div>' + moreSvg +
+                '</div>' +
+              '</div>' +
+            '</a>';
+          }).join('');
+        });
       })();
     </script>
 </body>

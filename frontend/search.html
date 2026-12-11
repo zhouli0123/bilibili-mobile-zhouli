@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--
   姓名：周丽 | 学号：24001010532
   时间：2026-12-07 | 大模型：GLM-5.3-Flash
@@ -10,7 +10,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>搜索 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
+      <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23fb7299'/><text y='0.9em' x='50' text-anchor='middle' font-size='70'>📺</text></svg>">
+    <title>搜索 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
   <link rel="stylesheet" href="css/zhouli.css">
   <link rel="stylesheet" href="fonts/iconfont.css">
   <style>
@@ -196,8 +197,8 @@
           : '';
         return '<div class="zhouli-hot-item" data-kw="' + item.w + '"><span>' + item.w + '</span>' + badge + '</div>';
       }).join('');
-      // 搜索框占位文字与热搜词联动（对照参考图搜索框内显示热搜词）
-      zlKeyword.placeholder = zlHotWords[0].w;
+      // 搜索框占位文字固定为参考图的"我是瑞斯拜·1小时前更新"
+      zlKeyword.placeholder = '我是瑞斯拜·1小时前更新';
       zlHotGrid.querySelectorAll('.zhouli-hot-item').forEach(function (el) {
         el.addEventListener('click', function () { zlKeyword.value = el.dataset.kw; zlDoSearch(); });
       });
@@ -235,10 +236,12 @@
       localStorage.setItem('zl_search_history', JSON.stringify(list.slice(0, 10)));
     }
     function zlRenderHistory() {
+      // 首次打开（无localStorage）按参考图预设4条搜索历史
       var list = zlGetHistory();
-      zlHistoryTags.innerHTML = list.length
-        ? list.map(function (w) { return '<span class="zhouli-tag" data-kw="' + w + '">' + w + '</span>'; }).join('')
-        : '<span style="font-size:12px;color:#9499a0">暂无搜索历史</span>';
+      if (!list.length) {
+        list = ['子网掩码和子网', '英语六级听力2', '英语六级听力真', '英语六级听力真题'];
+      }
+      zlHistoryTags.innerHTML = list.map(function (w) { return '<span class="zhouli-tag" data-kw="' + w + '">' + w + '</span>'; }).join('');
       zlHistoryTags.querySelectorAll('.zhouli-tag').forEach(function (el) {
         el.addEventListener('click', function () { zlKeyword.value = el.dataset.kw; zlDoSearch(); });
       });

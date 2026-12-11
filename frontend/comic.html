@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--
   姓名：周丽 | 学号：24001010532
   时间：2026-12-07 | 大模型：GLM-5.3-Flash
@@ -12,7 +12,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>漫画 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
+      <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23fb7299'/><text y='0.9em' x='50' text-anchor='middle' font-size='70'>📺</text></svg>">
+    <title>漫画 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
   <link rel="stylesheet" href="css/zhouli.css">
   <link rel="stylesheet" href="fonts/iconfont.css">
   <style>
@@ -285,35 +286,10 @@
     var zlCurrentTab = 'rank';
     var zlCurrentType = '';
 
-    // 兜底榜单数据（与 zl_db_init.sql 种子一致）：file:// 直接打开且后端未启动时保证页面可渲染
-    var ZL_FALLBACK_COMICS = {
-      japan: [
-        { zl_title: '名侦探柯南', zl_author: '青山刚昌', zl_publisher: '小学馆', zl_type: '悬疑灵异', zl_episode: '更新至1170话', zl_cover: 'images/picture/comic_conan.jpg' },
-        { zl_title: '航海王', zl_author: '尾田荣一郎', zl_publisher: '集英社', zl_type: '热血', zl_episode: '更新至1201话', zl_cover: 'images/picture/comic_onepiece.jpg' },
-        { zl_title: '人间同学入魔了！', zl_author: '西修', zl_publisher: '秋田书店', zl_type: '奇幻', zl_episode: '更新至469话', zl_cover: 'images/picture/comic_iruma.jpg' },
-        { zl_title: '香格里拉边境~粪作猎人向神作游戏前进~', zl_author: '硬梨菜 不二凉介', zl_publisher: '讲谈社', zl_type: '科幻冒险', zl_episode: '更新至201话', zl_cover: 'images/picture/comic_shangrila.jpg' },
-        { zl_title: '炎炎消防队', zl_author: '大久保笃', zl_publisher: '讲谈社', zl_type: '热血', zl_episode: '更新至412话', zl_cover: 'images/picture/hot2.jpg' }
-      ],
-      china: [
-        { zl_title: '灵笼', zl_author: '艺画开天', zl_publisher: '哔哩哔哩漫画', zl_type: '末世科幻', zl_episode: '更新至88话', zl_cover: 'images/picture/sou5.jpg' },
-        { zl_title: '凡人修仙传', zl_author: '忘语', zl_publisher: '哔哩哔哩漫画', zl_type: '玄幻修仙', zl_episode: '更新至326话', zl_cover: 'images/picture/hot1.jpg' },
-        { zl_title: '时光代理人', zl_author: '李豪凌', zl_publisher: '哔哩哔哩漫画', zl_type: '都市奇幻', zl_episode: '更新至154话', zl_cover: 'images/picture/sou2.jpg' },
-        { zl_title: '大王饶命', zl_author: '会说话的肘子', zl_publisher: '哔哩哔哩漫画', zl_type: '都市脑洞', zl_episode: '更新至297话', zl_cover: 'images/picture/hot4.jpg' },
-        { zl_title: '伍六七：黑白双龙', zl_author: '何小疯', zl_publisher: '啊哈娱乐', zl_type: '热血搞笑', zl_episode: '更新至132话', zl_cover: 'images/picture/sou3.jpg' }
-      ],
-      free: [
-        { zl_title: '蜡笔小新', zl_author: '臼井仪人', zl_publisher: '双叶社', zl_type: '搞笑日常', zl_episode: '更新至1024话', zl_cover: 'images/picture/sou3.jpg' },
-        { zl_title: '编舟记', zl_author: '三浦紫苑', zl_publisher: '新潮社', zl_type: '职场治愈', zl_episode: '更新至56话', zl_cover: 'images/picture/sou1.jpg' },
-        { zl_title: '玄学提示远离面相焦虑', zl_author: '咕啾组', zl_publisher: '哔哩哔哩漫画', zl_type: '爆笑玄学', zl_episode: '更新至89话', zl_cover: 'images/picture/hot2.jpg' },
-        { zl_title: '考公小白一开始怎么办', zl_author: '麦哆漫画', zl_publisher: '哔哩哔哩漫画', zl_type: '励志成长', zl_episode: '更新至45话', zl_cover: 'images/picture/sou2.jpg' },
-        { zl_title: '跟着书本去旅行 纪漫画版', zl_author: '人教读库', zl_publisher: '哔哩哔哩漫画', zl_type: '科普纪实', zl_episode: '更新至38话', zl_cover: 'images/picture/sou4.jpg' }
-      ]
-    };
-
     var zlRankListEl = document.getElementById('zhouliRankList');
     var zlMainEl = document.getElementById('zhouliComicMain');
 
-    // 拉取榜单数据（带缓存；接口失败或为空时回退兜底数据，保证封面始终渲染）
+    // 拉取榜单数据（带缓存）：数据一律来自 /api/comics 接口；后端关闭时列表为空并给出提示，不使用本地假数据
     async function zlFetchRank(rank) {
       if (zlRankCache[rank]) return zlRankCache[rank];
       try {
@@ -323,18 +299,18 @@
           zlRankCache[rank] = body.data.list;
           return body.data.list;
         }
-        console.error('榜单数据为空或返回异常（' + rank + '），使用兜底数据');
+        console.error('榜单数据为空或返回异常（' + rank + '）');
       } catch (err) {
         console.error('漫画榜单请求异常（' + rank + '）：', err);
       }
-      zlRankCache[rank] = ZL_FALLBACK_COMICS[rank];
+      zlRankCache[rank] = [];
       return zlRankCache[rank];
     }
 
     // 渲染排行列表（1:1 还原：前三名超大数字，4+ 灰色 04 样式）
     function zlRenderRank(list) {
       if (!list.length) {
-        zlRankListEl.innerHTML = '<div class="zhouli-comic-empty">暂无漫画数据</div>';
+        zlRankListEl.innerHTML = '<div class="zhouli-comic-empty">接口无数据（后端未启动时榜单为空，数据来自 /api/comics）</div>';
         return;
       }
       zlRankListEl.innerHTML = list.map(function (c, i) {
@@ -342,7 +318,7 @@
         var numHtml = no <= 3
           ? '<div class="zhouli-rank-num zhouli-top">' + no + '</div>'
           : '<div class="zhouli-rank-num zhouli-rest">' + String(no).padStart(2, '0') + '</div>';
-        return '<a class="zhouli-comic-item" href="detail.html?id=' + ((no % 10) || 10) + '">' +
+        return '<a class="zhouli-comic-item" href="detail.html?id=' + (c.zl_id || no) + '">' +
           numHtml +
           '<div class="zhouli-comic-cover"><img src="' + c.zl_cover + '" alt="' + c.zl_title + '" onerror="this.src=\'images/picture/hot1.jpg\'"></div>' +
           '<div class="zhouli-comic-info">' +
@@ -366,7 +342,7 @@
       var seen = {};
       all = all.filter(function (c) { if (seen[c.zl_title]) return false; seen[c.zl_title] = 1; return true; }).slice(0, 9);
       zlMainEl.innerHTML = '<div class="zhouli-comic-grid">' + all.map(function (c) {
-        return '<a class="zhouli-comic-card" href="detail.html?id=1">' +
+        return '<a class="zhouli-comic-card" href="detail.html?id=' + (c.zl_id || 1) + '">' +
           '<div class="zhouli-comic-card-img"><img src="' + c.zl_cover + '" alt="" onerror="this.src=\'images/picture/hot2.jpg\'"></div>' +
           '<div class="zhouli-comic-card-name"></div></a>';
       }).join('') + '</div>';
@@ -395,7 +371,7 @@
       var filtered = type ? list.filter(function (c) { return c.zl_type === type; }) : list;
       if (!filtered.length) { target.innerHTML = '<div class="zhouli-comic-empty">该分类下暂无漫画</div>'; return; }
       target.innerHTML = filtered.map(function (c) {
-        return '<a class="zhouli-comic-item" href="detail.html?id=1">' +
+        return '<a class="zhouli-comic-item" href="detail.html?id=' + (c.zl_id || 1) + '">' +
           '<div class="zhouli-comic-cover"><img src="' + c.zl_cover + '" alt="" onerror="this.src=\'images/picture/hot3.jpg\'"></div>' +
           '<div class="zhouli-comic-info">' +
             '<div class="zhouli-comic-title"></div>' +

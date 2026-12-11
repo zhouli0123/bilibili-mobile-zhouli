@@ -222,7 +222,13 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({})
             }).then(function (r) {
-                if (r.code !== 0) return;
+                if (r.code !== 0) {
+                    // 接口降级（如静态服务器模式 code=5000）：给出可见提示，不再静默返回
+                    console.error('【接口降级】/api/zl_sessions', r.msg);
+                    zlShowEmptyTip(false);
+                    zlAppendMessage('assistant', '⚠️ ' + (r.msg || '后端未启动，接口不可用'), false);
+                    return;
+                }
                 zlState.sessionId = r.data.zl_id;
                 zlDoSend(content);
             }).catch(function () {
@@ -575,15 +581,23 @@
 
     function zlSendImage(file) {
         if (!zlState.sessionId) {
-            // 未选会话则自动新建
+            // 未选会话则自动新建；接口降级（如静态模式 code=5000）与网络异常均给出可见提示
             zlRequest('/api/zl_sessions', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({})
             }).then(function (r) {
-                if (r.code !== 0) return;
+                if (r.code !== 0) {
+                    console.error('【接口降级】/api/zl_sessions', r.msg);
+                    zlShowEmptyTip(false);
+                    zlAppendMessage('assistant', '⚠️ ' + (r.msg || '后端未启动，接口不可用'), false);
+                    return;
+                }
                 zlState.sessionId = r.data.zl_id;
                 zlDoSendImage(file);
+            }).catch(function () {
+                zlShowEmptyTip(false);
+                zlAppendMessage('assistant', '⚠️ 无法连接后端服务，请先启动后端：进入 bilibili-llm/backend 目录执行 npm start，再用 http://localhost:8532/ai.html 访问', false);
             });
         } else {
             zlDoSendImage(file);

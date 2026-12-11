@@ -8,15 +8,27 @@
 var ZL_API_BASE = (location.protocol === 'file:') ? 'http://localhost:8532' : '';
 
 // 统一 fetch 封装：自动携带 token，解析统一响应 { code, msg, data }
+// 后端未启动/网络异常时返回 code=5000 错误，页面渲染空态/重试，不使用本地写死数据
 async function zlFetch(url, options) {
   options = options || {};
   const token = localStorage.getItem('zl_token');
   const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
   if (token) headers['Authorization'] = 'Bearer ' + token;
 
-  const resp = await fetch(ZL_API_BASE + url, Object.assign({}, options, { headers }));
+  let resp = null;
+  try {
+    resp = await fetch(ZL_API_BASE + url, Object.assign({}, options, { headers }));
+  } catch (err) {
+    // 网络层异常：断网、后端未启动、DNS 失败等 → 返回 code=5000，页面自行渲染空态
+    console.warn('接口网络异常（' + url + '）：', err.message);
+    return { code: 5000, msg: '接口请求失败（后端未启动）', data: null };
+  }
+
   let body = null;
-  try { body = await resp.json(); } catch (e) { body = { code: 5000, msg: '响应解析失败', data: null }; }
+  try { body = await resp.json(); } catch (e) {
+    console.warn('接口响应异常（' + url + '，HTTP ' + resp.status + '）');
+    return { code: 5000, msg: '接口响应异常（HTTP ' + resp.status + '）', data: null };
+  }
 
   if (resp.status === 401 || body.code === 401) {
     localStorage.removeItem('zl_token');
@@ -64,3 +76,4 @@ function zlHighlightNav() {
 }
 
 document.addEventListener('DOMContentLoaded', zlHighlightNav);
+

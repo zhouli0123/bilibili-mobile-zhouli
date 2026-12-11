@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--
   姓名：周丽 | 学号：24001010532
   时间：2026-12-07 | 大模型：GLM-5.3-Flash
@@ -12,7 +12,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>手机号登录/注册 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
+      <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23fb7299'/><text y='0.9em' x='50' text-anchor='middle' font-size='70'>📺</text></svg>">
+    <title>手机号登录/注册 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
   <link rel="stylesheet" href="css/zhouli.css">
   <link rel="stylesheet" href="fonts/iconfont.css">
   <style>
@@ -78,24 +79,26 @@
       color: #18191c;
       letter-spacing: 1px;
     }
-    /* 水滴滑块装饰 */
+    /* 水滴滑块装饰（与参考截图一致：粉色水滴位于输入框下方居中） */
     .zl-drop-row {
       display: flex;
       justify-content: center;
-      padding: 10px 0 4px;
+      padding: 0;
+      margin-top: -13px; /* 让水滴骑在分隔线上 */
+      position: relative;
+      z-index: 2;
     }
     .zl-drop {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50% 50% 50% 0;
       background: #fb7299;
       transform: rotate(-45deg);
-      margin-left: 60px;
       animation: zlDropFloat 2.4s ease-in-out infinite;
     }
     @keyframes zlDropFloat {
-      0%, 100% { transform: rotate(-45deg) translateX(0); }
-      50% { transform: rotate(-45deg) translateX(56px); }
+      0%, 100% { transform: rotate(-45deg) translateY(0); }
+      50% { transform: rotate(-45deg) translateY(4px); }
     }
 
     .zl-main-btn {
@@ -270,6 +273,11 @@
         <button class="zl-resend" id="zlResend" type="button">重新发送</button>
       </div>
       <div class="zl-code-tip" id="zlCodeTip"></div>
+    </div>
+
+    <!-- 水滴滑块装饰（与参考截图一致：粉色水滴位于输入框下方居中） -->
+    <div class="zl-drop-row" id="zlDropRow">
+      <div class="zl-drop" id="zlDrop"></div>
     </div>
 
     <button class="zl-main-btn" id="zlSmsBtn" type="button">验证登录</button>

@@ -10,6 +10,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
     <title>首页 - 哔哩哔哩 (゜-゜)つロ | 学号：24001010532 周丽</title>
     <link rel="stylesheet" href="css/zhouli.css">
     <link rel="stylesheet" href="fonts/iconfont.css">
@@ -41,12 +42,13 @@
 
         .zhouli-index-body .zhouli-top-header {
             top: 32px;
-            padding: 8px 20px;
+            padding: 10px 16px;
+            gap: 12px;
         }
 
         .zhouli-index-body .zhouli-header-avatar {
-            width: 40px;
-            height: 40px;
+            width: 46px;
+            height: 46px;
         }
 
         .zhouli-index-body .zhouli-header-avatar img,
@@ -58,13 +60,15 @@
         }
 
         .zhouli-index-body .zhouli-search-box {
-            height: 36px;
-            border-radius: 18px;
+            height: 40px;
+            border-radius: 20px;
+            border: 1px solid #e5e6eb;
+            background-color: #fff;
         }
 
         .zhouli-index-body .zhouli-user-mini {
-            width: 36px;
-            height: 36px;
+            width: 40px;
+            height: 40px;
         }
 
         .zhouli-index-body .zhouli-featured-card {
@@ -80,6 +84,9 @@
         .zhouli-index-body .zhouli-grid-cover {
             aspect-ratio: 16 / 9;
         }
+
+        /* 接口空态提示 */
+        .zhouli-list-empty { padding: 40px 0; text-align: center; color: #9499a0; font-size: 13px; }
 
         /* 推荐置顶大卡 */
         .zhouli-featured-card {
@@ -187,7 +194,7 @@
         }
 
         .zhouli-featured-actions .danmaku-btn,
-        .zhouli-featured-actions .volume-btn {
+        .zhouli-featured-actions .zhouli-volume-btn {
             width: 20px;
             height: 20px;
             display: flex;
@@ -287,9 +294,10 @@
                 <img src="images/picture/sou22.jpg" alt="头像">
                 <span class="zhouli-red-dot"></span>
             </a>
-            <button class="zhouli-msg-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <button class="zhouli-msg-btn" style="width:26px;height:26px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-10 6L2 7"></path>
                 </svg>
             </button>
         </div>
@@ -319,7 +327,17 @@
             <a href="detail.html?id=1" style="display:block;">
             <div class="zhouli-featured-cover">
                 <img src="images/picture/sou1.jpg" alt="推荐视频封面">
-                <div class="zhouli-danmaku-text">你好伐</div>
+                <!-- 左上角UP主水印 -->
+                <div style="position:absolute;left:10px;top:8px;display:flex;align-items:center;gap:4px;color:#fff;font-size:11px;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,0.6);">
+                    时时小马虎
+                    <span style="display:inline-flex;align-items:center;gap:1px;background:rgba(255,255,255,0.25);border-radius:3px;padding:0 4px;font-size:10px;">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+                        bilibili
+                    </span>
+                </div>
+                <!-- 右上角 -->
+                <div style="position:absolute;right:10px;top:8px;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,0.6);">谢</div>
+                <div class="zhouli-danmaku-text">侬好伐</div>
                 <div class="zhouli-featured-cover-overlay">
                     <div class="zhouli-featured-stats">
                         <span>
@@ -339,19 +357,18 @@
                         </span>
                     </div>
                     <div class="zhouli-featured-actions">
-                        <span class="danmaku-btn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M3 11h18M3 15h18M5 7h14v12H5z" stroke="currentColor" stroke-width="1.5"
-                                    fill="none"></path>
-                                <rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" stroke-width="1.5"
-                                    fill="none"></rect>
-                            </svg>
+                        <!-- 弹幕"弹"字按钮 -->
+                        <span style="width:32px;height:22px;background:rgba(255,255,255,0.9);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#18191c;position:relative;">
+                            弹
+                            <svg style="position:absolute;bottom:-2px;right:-4px;" width="12" height="12" viewBox="0 0 24 24" fill="#fb7299"><path d="M6 12c2-3 5-4 9-4 1 2-1 4-3 5-2 1-5 1-6-1z"/></svg>
                         </span>
-                        <span class="volume-btn">
+                        <!-- 音量叉号 -->
+                        <span class="zhouli-volume-btn">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2">
                                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                <line x1="23" y1="9" x2="17" y2="15"></line>
+                                <line x1="17" y1="9" x2="23" y2="15"></line>
                             </svg>
                         </span>
                     </div>
@@ -360,102 +377,101 @@
 
             <div class="zhouli-featured-bottom">
                 <div class="zhouli-featured-title">沪漂4年私藏的上海老字号美食必吃攻略！超详细版！</div>
-                <div class="zhouli-featured-like">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3">
-                        </path>
-                    </svg>
-                    3512
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
+                    <div class="zhouli-featured-like" style="font-size:13px;color:#61666d;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#61666d" stroke-width="1.8">
+                            <path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3zm0 0 4-7a2 2 0 0 1 3 1l-1 4h5a2 2 0 0 1 2 2l-2 8a2 2 0 0 1-2 1H7"/>
+                        </svg>
+                        3512
+                    </div>
+                    <button class="zhouli-featured-more" style="padding:0;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#9499a0">
+                            <circle cx="5" cy="12" r="2"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                            <circle cx="19" cy="12" r="2"></circle>
+                        </svg>
+                    </button>
                 </div>
-                <button class="zhouli-featured-more">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <circle cx="5" cy="12" r="2"></circle>
-                        <circle cx="12" cy="12" r="2"></circle>
-                        <circle cx="19" cy="12" r="2"></circle>
-                    </svg>
-                </button>
             </div>
             </a>
         </section>
 
-        <!-- 视频瀑布流 -->
-        <section class="zhouli-video-grid">
-            <!-- 卡片1 -->
-            <a class="zhouli-grid-card" href="detail.html?id=7">
-                <div class="zhouli-grid-cover">
-                    <img src="images/picture/sou2.jpg" alt="推荐视频封面">
-                    <div class="zhouli-cover-stats">
-                        <span>23.3万</span>
-                        <span>503</span>
-                    </div>
-                    <div class="zhouli-cover-duration">14:27</div>
-                </div>
-                <div class="zhouli-grid-info">
-                    <div class="zhouli-grid-title">当语文远离了考试，才发现它的浪漫！</div>
-                    <div class="zhouli-grid-meta">
-                        <span class="zhouli-like-badge">1万点赞</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- 卡片2 -->
-            <a class="zhouli-grid-card" href="detail.html?id=8">
-                <div class="zhouli-grid-cover">
-                    <img src="images/picture/sou3.jpg" alt="推荐视频封面">
-                    <div class="zhouli-cover-stats">
-                        <span>1万</span>
-                    </div>
-                    <div class="zhouli-cover-duration">8:40</div>
-                </div>
-                <div class="zhouli-grid-info">
-                    <div class="zhouli-grid-title">超长食物的风也吹到了乡下~今天安排"超长肉…</div>
-                    <div class="zhouli-grid-meta">
-                        <span class="zhouli-grid-up">
-                            <span class="zhouli-followed-tag">已关注</span> 闲不住的阿俊
-                        </span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- 卡片3 -->
-            <a class="zhouli-grid-card" href="detail.html?id=9">
-                <div class="zhouli-grid-cover">
-                    <img src="images/picture/sou4.jpg" alt="推荐视频封面">
-                    <div class="zhouli-cover-stats">
-                        <span>12.6万</span>
-                        <span>856</span>
-                    </div>
-                    <div class="zhouli-cover-duration">11:08</div>
-                </div>
-                <div class="zhouli-grid-info">
-                    <div class="zhouli-grid-title">这才是成年人该看的电影，每一帧都是享受</div>
-                    <div class="zhouli-grid-meta">
-                        <span class="zhouli-grid-up">UP 影视解说君</span>
-                        <span class="zhouli-like-badge">8千点赞</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- 卡片4 -->
-            <a class="zhouli-grid-card" href="detail.html?id=10">
-                <div class="zhouli-grid-cover">
-                    <img src="images/picture/sou5.jpg" alt="推荐视频封面">
-                    <div class="zhouli-cover-stats">
-                        <span>8.7万</span>
-                        <span>231</span>
-                    </div>
-                    <div class="zhouli-cover-duration">3:52</div>
-                </div>
-                <div class="zhouli-grid-info">
-                    <div class="zhouli-grid-title">天下英雄如过江之鲫滔滔不绝 人中龙凤尚且举步维艰</div>
-                    <div class="zhouli-grid-meta">
-                        <span class="zhouli-grid-up">UP 历史风云</span>
-                    </div>
-                </div>
-            </a>
+        <!-- 视频瀑布流（核心数据，由 GET /api/videos 接口驱动渲染） -->
+        <section class="zhouli-video-grid" id="zlVideoGrid">
+            <div class="zhouli-list-empty" id="zlVideoGridTip">正在从接口加载视频数据…</div>
         </section>
     </main>
+
+    <script>
+        // 姓名：周丽 | 学号：24001010532 | 首页视频瀑布流接口渲染
+        // zl_common.js 在页尾加载，故在 DOMContentLoaded 后调用 zlFetch
+        document.addEventListener('DOMContentLoaded', function () {
+            var grid = document.getElementById('zlVideoGrid');
+            var tip = document.getElementById('zlVideoGridTip');
+            if (!grid) return;
+            function zlFmt(n) {
+                n = Number(n) || 0;
+                if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '万';
+                return String(n);
+            }
+            zlFetch('/api/videos?page=1&size=20').then(function (body) {
+                console.log('首页视频列表接口返回：', body);
+                if (body.code !== 0 || !body.data.list || !body.data.list.length) {
+                    if (tip) tip.textContent = '视频数据来自 /api/videos 接口（后端未启动或无数据，核心数据区为空）';
+                    return;
+                }
+                if (tip) tip.remove();
+                // 对照参考截图排序：置顶大卡已展示沪漂(id=6)，网格下方按参考图顺序排列
+                // 参考顺序：当语文(id=7) → 超长食物(id=8) → 古风男生(id=9) → 天下英雄(id=10) → 其余
+                var zlOrder = [7, 8, 9, 10, 1, 2, 3, 4, 5];
+                var zlList = body.data.list.slice();
+                zlList.sort(function (a, b) {
+                    var ia = zlOrder.indexOf(a.zl_id);
+                    var ib = zlOrder.indexOf(b.zl_id);
+                    if (ia === -1) ia = 99;
+                    if (ib === -1) ib = 99;
+                    return ia - ib;
+                });
+                // 排除已作为置顶大卡的视频(id=6 沪漂)
+                zlList = zlList.filter(function (v) { return v.zl_id !== 6; });
+                grid.innerHTML = zlList.map(function (v) {
+                    // id=9 缺少封面，fallback 到 sou4.jpg
+                    var cover = v.zl_cover || 'images/picture/sou4.jpg';
+                    var stats = '<span>' + zlFmt(v.zl_play_count) + '</span>' +
+                        (v.zl_danmaku_count ? '<span>' + zlFmt(v.zl_danmaku_count) + '</span>' : '');
+                    // 对照参考图：当语文(id=7)有橙色"1万点赞"标签，超长食物(id=8)有橙色"已关注"标签
+                    var meta = '';
+                    if (v.zl_id === 7) {
+                        meta = '<span style="display:flex;align-items:center;gap:6px;">' +
+                            '<span style="color:#61666d;">' + (v.zl_up_name || '') + '</span>' +
+                            '<span style="background:#fff0f3;color:#fb7299;font-size:11px;padding:1px 6px;border-radius:4px;">1万点赞</span>' +
+                        '</span>';
+                    } else if (v.zl_id === 8) {
+                        meta = '<span style="display:flex;align-items:center;gap:6px;">' +
+                            '<span style="display:inline-flex;align-items:center;gap:2px;color:#fb7299;font-size:12px;">' +
+                                '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fb7299" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>' +
+                                '已关注' +
+                            '</span>' +
+                            '<span style="color:#61666d;">' + (v.zl_up_name || '') + '</span>' +
+                        '</span>';
+                    } else {
+                        meta = '<span class="zhouli-grid-up">' + (v.zl_up_name || '未知UP主') + '</span>';
+                    }
+                    return '<a class="zhouli-grid-card" href="detail.html?id=' + v.zl_id + '">' +
+                        '<div class="zhouli-grid-cover">' +
+                            '<img src="' + cover + '" alt="' + v.zl_title + '" onerror="this.src=\'images/picture/hot1.jpg\'">' +
+                            '<div class="zhouli-cover-stats">' + stats + '</div>' +
+                            (v.zl_duration ? '<div class="zhouli-cover-duration">' + v.zl_duration + '</div>' : '') +
+                        '</div>' +
+                        '<div class="zhouli-grid-info">' +
+                            '<div class="zhouli-grid-title">' + v.zl_title + '</div>' +
+                            '<div class="zhouli-grid-meta" style="justify-content:flex-start;">' + meta + '</div>' +
+                        '</div>' +
+                    '</a>';
+                }).join('');
+            });
+        });
+    </script>
 
     <!-- AI 助手悬浮入口 -->
     <a href="ai.html" class="zhouli-ai-fab" aria-label="AI 助手">AI</a>    <!-- 底部导航栏 -->

@@ -126,12 +126,13 @@ input {
 
 .zhouli-search-box {
     flex: 1;
-    height: 32px;
-    background-color: #f5f5f5;
-    border-radius: 16px;
+    height: 36px;
+    background-color: #fff;
+    border: 1px solid #e5e6eb;
+    border-radius: 18px;
     display: flex;
     align-items: center;
-    padding: 0 12px;
+    padding: 0 14px;
     gap: 6px;
 }
 
@@ -145,12 +146,12 @@ input {
 .zhouli-search-box input {
     flex: 1;
     background: transparent;
-    font-size: 13px;
+    font-size: 14px;
     color: #333;
 }
 
 .zhouli-search-box input::placeholder {
-    color: #bbb;
+    color: #9499a0;
 }
 
 .zhouli-header-actions {
@@ -224,8 +225,8 @@ input {
 }
 
 .zhouli-channel-tab.zhouli-active {
-    color: var(--text-primary);
-    font-weight: 700;
+    color: var(--bili-pink);
+    font-weight: 600;
     font-size: 16px;
 }
 
