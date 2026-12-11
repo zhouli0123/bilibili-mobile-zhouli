@@ -1,7 +1,7 @@
 /**
  * 姓名：周丽 | 学号：24001010532
- * 时间：2026-12-07 | 大模型：GLM-5.3-Flash
- * admin/js/zl_admin.js - 后台管理逻辑：鉴权拦截、Tab 切换、四实体增删改查、ECharts 真实数据图表
+ * 时间：2026-12-11 | 大模型：GLM-5.3-Flash
+ * admin/js/zl_admin.js - 后台管理逻辑：鉴权拦截、Tab 切换、四实体增删改查、Canvas 手绘柱状图（无第三方库）
  */
 
 // ===== 鉴权拦截：未登录跳转后台登录页 =====
@@ -38,9 +38,7 @@ document.querySelectorAll('.zl-side-item').forEach(function (item) {
 var zlVideoPage = 1, zlUserPage = 1;
 var zlVideoKw = '', zlUserKw = '';
 
-// ===== 仪表盘：统计 + 图表（数据来自 /api/admin/stat/overview 真实接口） =====
-var zlChartCategory = null, zlChartHot = null;
-
+// ===== 仪表盘：统计 + 图表（Canvas 手绘柱状图，无第三方库；数据来自 /api/admin/stat/overview） =====
 async function zlLoadDashboard() {
   try {
     var body = await zlFetch('/api/admin/stat/overview');
@@ -49,22 +47,8 @@ async function zlLoadDashboard() {
     document.getElementById('zlStatCards').innerHTML =
       statCard('视频总数', d.totals.video) + statCard('用户总数', d.totals.user) + statCard('评论总数', d.totals.comment);
 
-    if (!zlChartCategory) zlChartCategory = echarts.init(document.getElementById('zlChartCategory'));
-    zlChartCategory.setOption({
-      tooltip: {},
-      xAxis: { type: 'category', data: d.categoryStat.map(function (x) { return x.name; }), axisLabel: { interval: 0 } },
-      yAxis: { type: 'value', minInterval: 1 },
-      series: [{ type: 'bar', data: d.categoryStat.map(function (x) { return x.value; }), itemStyle: { color: '#fb7299' }, barWidth: '45%' }]
-    });
-
-    if (!zlChartHot) zlChartHot = echarts.init(document.getElementById('zlChartHot'));
-    zlChartHot.setOption({
-      tooltip: {},
-      grid: { left: 90 },
-      xAxis: { type: 'value' },
-      yAxis: { type: 'category', data: d.hotVideos.map(function (x) { return x.name; }).reverse(), axisLabel: { width: 80, overflow: 'truncate' } },
-      series: [{ type: 'bar', data: d.hotVideos.map(function (x) { return x.value; }).reverse(), itemStyle: { color: '#00a1d6' }, barWidth: '55%' }]
-    });
+    zlDrawVerticalBar('zlChartCategory', d.categoryStat, '#fb7299');
+    zlDrawHorizontalBar('zlChartHot', d.hotVideos, '#00a1d6');
   } catch (e) {
     console.error('仪表盘加载失败', e);
   }
@@ -72,6 +56,77 @@ async function zlLoadDashboard() {
 
 function statCard(label, num) {
   return '<div class="zl-stat-card"><div class="zl-num">' + num + '</div><div class="zl-label">' + label + '</div></div>';
+}
+
+// 纵向柱状图（各分类视频数量）
+function zlDrawVerticalBar(canvasId, data, color) {
+  var canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  if (!data || !data.length) { ctx.fillStyle = '#9499a0'; ctx.fillText('暂无数据', W / 2 - 30, H / 2); return; }
+
+  var padL = 30, padR = 10, padT = 10, padB = 30;
+  var chartW = W - padL - padR, chartH = H - padT - padB;
+  var maxV = Math.max.apply(null, data.map(function (x) { return x.value; })) || 1;
+  var slot = chartW / data.length;
+  var barW = slot * 0.5;
+
+  // 纵轴刻度
+  ctx.strokeStyle = '#e5e7eb'; ctx.fillStyle = '#9499a0'; ctx.font = '10px sans-serif';
+  for (var i = 0; i <= 4; i++) {
+    var y = padT + chartH * (1 - i / 4);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillText(Math.round(maxV * i / 4), 4, y + 3);
+  }
+
+  // 柱
+  data.forEach(function (x, i) {
+    var h = chartH * (x.value / maxV);
+    var bx = padL + slot * i + (slot - barW) / 2;
+    var by = padT + chartH - h;
+    ctx.fillStyle = color;
+    ctx.fillRect(bx, by, barW, h);
+    // 数值标签
+    ctx.fillStyle = '#5b6068'; ctx.textAlign = 'center';
+    ctx.fillText(x.value, bx + barW / 2, by - 4);
+    // X 轴标签（截断）
+    var name = x.name.length > 4 ? x.name.slice(0, 4) + '…' : x.name;
+    ctx.fillText(name, bx + barW / 2, H - padB + 14);
+    ctx.textAlign = 'start';
+  });
+}
+
+// 横向柱状图（播放量 Top5）
+function zlDrawHorizontalBar(canvasId, data, color) {
+  var canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  if (!data || !data.length) { ctx.fillStyle = '#9499a0'; ctx.fillText('暂无数据', W / 2 - 30, H / 2); return; }
+
+  var padL = 90, padR = 30, padT = 10, padB = 20;
+  var chartW = W - padL - padR, chartH = H - padT - padB;
+  var maxV = Math.max.apply(null, data.map(function (x) { return x.value; })) || 1;
+  var slot = chartH / data.length;
+  var barH = slot * 0.6;
+
+  data.forEach(function (x, i) {
+    var w = chartW * (x.value / maxV);
+    var by = padT + slot * i + (slot - barH) / 2;
+    ctx.fillStyle = color;
+    ctx.fillRect(padL, by, w, barH);
+    // 名称标签（左侧，截断）
+    ctx.fillStyle = '#5b6068'; ctx.textAlign = 'right';
+    var name = x.name.length > 7 ? x.name.slice(0, 7) + '…' : x.name;
+    ctx.fillText(name, padL - 6, by + barH / 2 + 4);
+    // 数值（右侧）
+    ctx.fillStyle = '#5b6068'; ctx.textAlign = 'left';
+    ctx.fillText(zlFormatCount(x.value), padL + w + 6, by + barH / 2 + 4);
+    ctx.textAlign = 'start';
+  });
 }
 
 // ===== 视频管理 =====

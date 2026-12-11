@@ -33,7 +33,7 @@
     .zl-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
     .zl-chart-box { background: #fff; border-radius: 10px; padding: 14px; }
     .zl-chart-box h3 { font-size: 14px; margin-bottom: 10px; color: #18191c; }
-    .zl-chart { width: 100%; height: 260px; }
+    .zl-chart { width: 100%; height: 220px; display: block; }
     .zl-panel { background: #fff; border-radius: 10px; padding: 16px; }
     .zl-panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
     .zl-panel-head h3 { font-size: 15px; }
@@ -92,8 +92,8 @@
       <section id="zlTab-dashboard">
         <div class="zl-stat-cards" id="zlStatCards"></div>
         <div class="zl-charts">
-          <div class="zl-chart-box"><h3>各分类视频数量</h3><div class="zl-chart" id="zlChartCategory"></div></div>
-          <div class="zl-chart-box"><h3>播放量 Top5 视频</h3><div class="zl-chart" id="zlChartHot"></div></div>
+          <div class="zl-chart-box"><h3>各分类视频数量</h3><canvas class="zl-chart" id="zlChartCategory" width="380" height="220"></canvas></div>
+          <div class="zl-chart-box"><h3>播放量 Top5 视频</h3><canvas class="zl-chart" id="zlChartHot" width="380" height="220"></canvas></div>
         </div>
       </section>
 
@@ -183,7 +183,6 @@
   </div>
 
   <script src="../js/zl_common.js"></script>
-  <script src="../js/echarts.min.js"></script>
   <script src="js/zl_admin.js"></script>
 </body>
 

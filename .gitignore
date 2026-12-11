@@ -15,3 +15,6 @@ npm-debug.log*
 .vscode/
 .DS_Store
 Thumbs.db
+
+# 报告素材（本地截图、参考图，不入库）
+report-assets/
