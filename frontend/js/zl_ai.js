@@ -614,7 +614,7 @@
         tail = tail.replace(/^\s*[-*]\s*(.+)$/gm, function (whole, kw) {
             kw = kw.trim().replace(/[*`]/g, '');
             if (!kw || /\]\(http/.test(kw)) return whole; // 已是链接格式则不动
-            return '- [' + kw + '](https://search.bilibili.com/all?keyword=' + encodeURIComponent(kw) + ')';
+            return '- ' + kw; // 纯文字列表，不生成任何外部链接（资源引用必须全部本地）
         });
         return head + tail;
     }

@@ -205,16 +205,28 @@ document.getElementById('zlVideoSearch').onclick = function () { zlVideoKw = doc
 document.getElementById('zlVideoPrev').onclick = function () { if (zlVideoPage > 1) { zlVideoPage--; zlLoadVideos(); } };
 document.getElementById('zlVideoNext').onclick = function () { zlVideoPage++; zlLoadVideos(); };
 
-// ===== 分类管理 =====
+// ===== 分类管理（字典表，前端按名称过滤） =====
+var zlCategoryAll = [];
+var zlCategoryKw = '';
 async function zlLoadCategories() {
   var body = await zlFetch('/api/admin/categories');
   if (body.code !== 0) return;
-  document.getElementById('zlCategoryTbody').innerHTML = body.data.map(function (c) {
+  zlCategoryAll = body.data || [];
+  renderCategoryTable();
+}
+function renderCategoryTable() {
+  var kw = zlCategoryKw.trim();
+  var list = kw ? zlCategoryAll.filter(function (c) { return (c.zl_name || '').indexOf(kw) > -1; }) : zlCategoryAll;
+  document.getElementById('zlCategoryTbody').innerHTML = list.map(function (c) {
     return '<tr><td>' + c.zl_id + '</td><td>' + esc(c.zl_name) + '</td><td>' + c.zl_sort +
       '</td><td><span class="zl-op" data-act="edit" data-id="' + c.zl_id + '">编辑</span><span class="zl-op zl-del" data-act="del" data-id="' + c.zl_id + '">删除</span></td></tr>';
   }).join('') || '<tr><td colspan="4" style="text-align:center;color:#9499a0">暂无数据</td></tr>';
   bindCategoryOps();
 }
+document.getElementById('zlCategorySearch').onclick = function () {
+  zlCategoryKw = document.getElementById('zlCategoryKw').value;
+  renderCategoryTable();
+};
 
 function bindCategoryOps() {
   document.querySelectorAll('#zlCategoryTbody .zl-op').forEach(function (el) {
@@ -315,11 +327,21 @@ document.getElementById('zlUserAdd').onclick = function () {
   };
 };
 
-// ===== 评论管理 =====
+// ===== 评论管理（后台审核删除；前端按内容/评论者过滤） =====
+var zlCommentAll = [];
+var zlCommentKw = '';
 async function zlLoadComments() {
   var body = await zlFetch('/api/admin/comments?page=1&size=50');
   if (body.code !== 0) return;
-  document.getElementById('zlCommentTbody').innerHTML = body.data.list.map(function (c) {
+  zlCommentAll = (body.data && body.data.list) || [];
+  renderCommentTable();
+}
+function renderCommentTable() {
+  var kw = zlCommentKw.trim();
+  var list = kw ? zlCommentAll.filter(function (c) {
+    return (c.zl_content || '').indexOf(kw) > -1 || (c.zl_user_name || '').indexOf(kw) > -1;
+  }) : zlCommentAll;
+  document.getElementById('zlCommentTbody').innerHTML = list.map(function (c) {
     return '<tr><td>' + c.zl_id + '</td><td>' + esc(c.zl_title || '视频#' + c.zl_video_id) + '</td><td>' + esc(c.zl_user_name) +
       '</td><td>' + esc(c.zl_content) + '</td><td>' + zlFormatCount(c.zl_like_count) +
       '</td><td><span class="zl-op zl-del" data-id="' + c.zl_id + '">删除</span></td></tr>';
@@ -331,6 +353,10 @@ async function zlLoadComments() {
     };
   });
 }
+document.getElementById('zlCommentSearch').onclick = function () {
+  zlCommentKw = document.getElementById('zlCommentKw').value;
+  renderCommentTable();
+};
 
 // ===== 弹窗与工具函数 =====
 function modalField(label, control) {
