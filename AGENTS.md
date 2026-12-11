@@ -44,6 +44,7 @@
 │  ├─ zl_db_init.sql         数据库重建脚本
 │  ├─ zl_interface.md        接口文档（追加式）
 │  └─ zl_database.md         数据库文档（追加式）
+├─ zl_static_server.js       零依赖静态演示服务器（无后端/无数据库，端口 8532，与 server.js 二选一启动）
 ├─ AGENTS.md                 本规则文件
 └─ README.md                 项目说明（概况/技术架构/运行步骤）
 ```
@@ -80,3 +81,4 @@
 - 列表页由接口 JSON 驱动渲染；详情页通过 URL 携带 id（`detail.html?id=3`），用 `URLSearchParams` 解析后调用详情接口
 - 登录成功后将 token 存入 `localStorage`，后续请求在请求头携带 token；未登录访问后台跳转登录页
 - 会员购详情页领券、购买等交互需登录态：未登录点击时跳转 `login.html` 完成登录后继续
+- 后端关闭时，页面仍须能在 8532 端口打开并展示 `zl_common.js`（ZL_LOCAL_MOCK）内置的本地写死兜底数据；接口不可用时 `zlFetch` 统一按 code=5000 降级，不得出现浏览器「连接失败」整页打不开的情况

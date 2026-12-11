@@ -311,3 +311,13 @@
 | 涉及文件 | 新增 routes/zl_api.js；删除 routes/zl_biz.js、zl_auth.js、zl_admin.js、zl_ai.js、zl_session.js；修改 server.js |
 | 验证记录 | node --check 语法通过；8533 端口临时实例实测：健康检查/公开列表/详情传参 200，统计与后台管理接口未登录 401，demo 登录后携带 token 访问统计 200，AI 会话列表 200 |
 | 修改时间 | 2026-12-10 |
+
+## 37. 后台管理接口修改（动态更新修复）- 2026-12-10
+
+| 接口路径 | 方法 | 说明 |
+|---|---|---|
+| /api/admin/videos/:id | PUT | 改为动态 UPDATE：只更新传入字段（title/cover/upName/categoryId/desc/duration 任选），未传字段保持原值，修复部分字段更新导致 NOT NULL 列报错 |
+| /api/admin/categories/:id | PUT | 同上（name/sort 任选） |
+| /api/admin/users/:id | PUT | 支持 nickname/avatar/password 任选；password 传入时重新 SHA256 加密 |
+| /api/admin/users | POST | 手机号改为可选（缺省空串），不再因 zl_phone NOT NULL 报错 |
+| 修改时间 | 2026-12-10 | 大模型：GLM-5.3-Flash |

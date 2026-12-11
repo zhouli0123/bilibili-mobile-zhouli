@@ -67,6 +67,19 @@
    - 后台管理：http://localhost:8532/admin/index.html
    - 健康检查：GET http://localhost:8532/api/zl_hello
 
+### 后端关闭时的静态演示模式（无 MySQL / 无接口数据）
+
+后端服务停止后，若只想查看前端静态页面与本地写死的兜底数据，可在**项目根目录**单独启动零依赖静态服务器（与后端同端口 8532，二选一启动，不能同时运行）：
+
+```bash
+node zl_static_server.js
+# 或在 bilibili-llm/backend 目录执行：npm run static
+```
+
+- 启动后访问地址不变，例如个人中心：http://localhost:8532/personal.html
+- 静态模式下 `/api/*` 接口统一返回 `code=5000`，前端 `zlFetch` 自动切换到 `zl_common.js` 内置的本地兜底数据；列表、详情、漫画、搜索等页面仍可看到写死内容，仅动态接口数据不可用。
+- 后端 `server.js` 已做解耦：即使数据库连接失败，进程也不会退出，静态页面仍可通过 8532 端口打开。
+
 ## 五、环境配置项（backend/.env）
 
 | 变量 | 说明 |
