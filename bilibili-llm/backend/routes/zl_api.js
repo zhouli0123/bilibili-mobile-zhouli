@@ -56,6 +56,7 @@ router.delete('/admin/users/:id', admin.zlAdminUserRemove);
 
 // 评论管理（列表/删除）
 router.get('/admin/comments', admin.zlAdminCommentList);
+router.put('/admin/comments/:id', admin.zlAdminCommentUpdate);
 router.delete('/admin/comments/:id', admin.zlAdminCommentRemove);
 
 // ===== 五、AI 大模型接口（对话/流式/语音识别/图像识别） =====

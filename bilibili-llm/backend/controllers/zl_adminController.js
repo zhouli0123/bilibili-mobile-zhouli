@@ -246,9 +246,28 @@ async function zlAdminCommentRemove(req, res) {
   }
 }
 
+// 编辑评论：只允许修改评论内容 zl_content 与点赞数 zl_like_count（动态更新）
+async function zlAdminCommentUpdate(req, res) {
+  try {
+    const id = Number(req.params.id);
+    const { content, likeCount } = req.body || {};
+    if (!content || !String(content).trim()) {
+      return res.json({ code: 4001, msg: '评论内容不能为空', data: null });
+    }
+    const like = Number(likeCount);
+    await zlPool.query(
+      'UPDATE zl_comment SET zl_content=?, zl_like_count=? WHERE zl_id=?',
+      [String(content).trim(), isNaN(like) ? 0 : like, id]
+    );
+    res.json({ code: 0, msg: '评论已更新', data: null });
+  } catch (e) {
+    res.json({ code: 5005, msg: '更新评论失败：' + e.message, data: null });
+  }
+}
+
 module.exports = {
   zlAdminVideoList, zlAdminVideoAdd, zlAdminVideoUpdate, zlAdminVideoRemove,
   zlAdminCategoryList, zlAdminCategoryAdd, zlAdminCategoryUpdate, zlAdminCategoryRemove,
   zlAdminUserList, zlAdminUserAdd, zlAdminUserUpdate, zlAdminUserRemove,
-  zlAdminCommentList, zlAdminCommentRemove
+  zlAdminCommentList, zlAdminCommentRemove, zlAdminCommentUpdate
 };

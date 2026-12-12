@@ -344,14 +344,38 @@ function renderCommentTable() {
   document.getElementById('zlCommentTbody').innerHTML = list.map(function (c) {
     return '<tr><td>' + c.zl_id + '</td><td>' + esc(c.zl_title || '视频#' + c.zl_video_id) + '</td><td>' + esc(c.zl_user_name) +
       '</td><td>' + esc(c.zl_content) + '</td><td>' + zlFormatCount(c.zl_like_count) +
-      '</td><td><span class="zl-op zl-del" data-id="' + c.zl_id + '">删除</span></td></tr>';
+      '</td><td><span class="zl-op zl-edit" data-id="' + c.zl_id + '">编辑</span> <span class="zl-op zl-del" data-id="' + c.zl_id + '">删除</span></td></tr>';
   }).join('') || '<tr><td colspan="6" style="text-align:center;color:#9499a0">暂无数据</td></tr>';
-  document.querySelectorAll('#zlCommentTbody .zl-op').forEach(function (el) {
+  document.querySelectorAll('#zlCommentTbody .zl-del').forEach(function (el) {
     el.onclick = function () {
       if (!confirm('确认删除该评论？')) return;
       zlFetch('/api/admin/comments/' + el.dataset.id, { method: 'DELETE' }).then(function (b) { if (b.code === 0) zlLoadComments(); else alert(b.msg); });
     };
   });
+  document.querySelectorAll('#zlCommentTbody .zl-edit').forEach(function (el) {
+    el.onclick = function () {
+      var row = zlCommentAll.filter(function (c) { return String(c.zl_id) === el.dataset.id; })[0];
+      zlOpenCommentModal(row);
+    };
+  });
+}
+
+// 评论编辑弹窗（只改内容与点赞数）
+function zlOpenCommentModal(row) {
+  document.getElementById('zlModalTitle').textContent = '编辑评论 #' + (row ? row.zl_id : '');
+  document.getElementById('zlModalBody').innerHTML =
+    modalField('评论内容', '<textarea id="mCommentContent">' + esc(row ? row.zl_content || '' : '') + '</textarea>') +
+    modalField('点赞数', '<input id="mCommentLike" value="' + escAttr(row ? String(row.zl_like_count || 0) : '0') + '">');
+  openModal();
+  document.getElementById('zlModalSave').onclick = async function () {
+    var payload = {
+      content: document.getElementById('mCommentContent').value.trim(),
+      likeCount: Number(document.getElementById('mCommentLike').value) || 0
+    };
+    if (!payload.content) { alert('评论内容不能为空'); return; }
+    var body = await zlFetch('/api/admin/comments/' + row.zl_id, { method: 'PUT', body: JSON.stringify(payload) });
+    if (body.code === 0) { closeModal(); zlLoadComments(); } else { alert(body.msg); }
+  };
 }
 document.getElementById('zlCommentSearch').onclick = function () {
   zlCommentKw = document.getElementById('zlCommentKw').value;
