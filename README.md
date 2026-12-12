@@ -18,7 +18,7 @@
 - 后端：Node.js + Express，RESTful + MVC 分层（routes 路由 / controllers 控制器 / config 配置）
 - 数据库：MySQL 8.0，连接池 `mysql2/promise`，后端启动时自动建库建表并写入种子测试数据
 - 大模型：硅基流动 SiliconFlow（后端转发，密钥不暴露到前端）
-- 允许使用的本地库：ECharts（仪表盘图表）、本地下载的 iconfont 字体文件
+- 图表：原生 Canvas 手绘柱状图（仪表盘图表，无第三方图表库）、本地下载的 iconfont 字体文件
 
 ## 三、目录结构
 
@@ -27,7 +27,7 @@
 ├─ frontend/                  前端静态站点（index/hot/follow/detail/login/register/personal/search/ai/comic/mall/mall-detail/settings）
 │  ├─ admin/                  后台管理页（login.html 登录 + index.html 仪表盘与管理）
 │  ├─ css/                    外部样式（zhouli.css 全站共享、ai.css）
-│  ├─ js/                     公共脚本与各页面脚本（zl_common.js、zl_ai.js、zl_markdown.js、echarts.min.js）
+│  ├─ js/                     公共脚本与各页面脚本（zl_common.js、zl_ai.js、zl_markdown.js、zl_admin.js）
 │  ├─ fonts/                  iconfont 字体文件（iconfont.css / .ttf / .woff）
 │  └─ images/
 │     ├─ icon/                本地图标（png）
@@ -35,13 +35,13 @@
 ├─ bilibili-llm/backend/     后端 Express 服务
 │  ├─ config/zl_db.js        MySQL 连接池 + 建库建表 + 种子数据
 │  ├─ routes/  controllers/
-│  ├─ zl_db_init.sql         数据库重建脚本
-│  ├─ zl_interface.md        接口文档
-│  └─ zl_database.md         数据库文档
+│  ├─ 24001010532-周丽.sql    数据库重建脚本（按附录B命名）
+│  ├─ 24001010532-周丽-interface.md    接口文档（追加式）
+│  └─ 24001010532-周丽-database.md    数据库文档（追加式）
 ├─ report-assets/reference/  哔哩哔哩原站参考截图（报告「页面相似度」佐证，不随站点发布）
 ├─ AGENTS.md                 项目规则文件
 ├─ README.md                 本说明
-└─ zhuoli_prompt.md          AI 提示词记录
+└─ bilibili-llm/24001010532-周丽-prompt.md    AI 提示词记录（按附录B命名）
 ```
 
 ## 四、本地运行步骤
